@@ -131,7 +131,7 @@ export interface BackupData { settings: Setting[] }  // Phase 6 adds trades, hol
 export interface BackupSummary { settings: number; exportedAt: number; appVersion: string }
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 const NOW = Date.UTC(2026, 11, 26, 12)
@@ -160,14 +160,14 @@ test('hasUserData is false on a new device and true with one holding', async () 
 })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/data src/platform src/domain`. Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 2: Run** `npx vitest run src/data src/platform src/domain`. Expected: FAIL.
+- [x] **Step 3: Implement.**
   - `db.ts`, version 1: `trades: 'id, planId, symbol, status, plan.entryDate'`, `holdings: 'id, symbol'`, `watchlist: 'symbol'`, `settings: 'key'`, `keys: 'id'`. The entry date is inside the stored plan, so the index is `plan.entryDate`. Only `settings` gets a typed property now. The other types arrive with their phases.
   - `backup/schema.ts`: keep `parseBackup`, the size limit, `clip`, the check for future dates and the check for repeated settings. Delete everything about attempts, cards, writings, mocks and versions 1 to 3. Add `z.config({ jitless: true })` at the top, because the Content-Security-Policy forbids generated code.
   - `import.ts`: keep the merge rule for settings (the newer copy wins, `lastBackupAt` is never taken).
   - `theme.ts`: only the key changes. `THEME_COLOR` stays. In `share.test.ts`, the file name becomes `above-par-2026-12-26.json`. Reword comments that mention a drill or a mock exam.
-- [ ] **Step 4: Run again,** then `npm run verify`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-0): add device storage and backup`
+- [x] **Step 4: Run again,** then `npm run verify`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-0): add device storage and backup`
 
 ---
 
