@@ -228,9 +228,9 @@ webServer: { command: 'npm run build && node scripts/serve-pages.mjs', /* rest u
 - Create (by the script): `public/favicon.svg`, `public/icons/*.png`
 - Modify: `index.html`
 
-- [ ] **Step 1: Adapt the specs.** Delete every test about Swedish content, audio, the microphone, mocks and answers. Use these screens: `./` Today, `trades` Trades, `portfolio` Portfolio, `record` Track record, `more` More, `more/costs` Costs, `more/account` Account, `more/data` Data, `more/about` About. `pwa.spec.ts` expects name `Above Par` and opens `more/data` offline. `hosting.spec.ts` uses `more/data` as the deep link and `/above-par` for the redirect. `theme.spec.ts` uses the key `par.theme`, reads the button "Save backup" on `more/data`, and expects `rgb(108, 196, 255)`. `a11y.spec.ts` scans all nine screens in Night and Day.
-- [ ] **Step 2: Run** `npm run test:e2e`. Expected: FAIL, because the icons do not exist.
-- [ ] **Step 3: Draw the icon:** a grey line for par and a blue price line that ends above it in a white dot. In `generate-icons.mjs`, delete `BLUE` and `YELLOW`, keep `BG = '#142638'`, and set:
+- [x] **Step 1: Adapt the specs.** Delete every test about Swedish content, audio, the microphone, mocks and answers. Use these screens: `./` Today, `trades` Trades, `portfolio` Portfolio, `record` Track record, `more` More, `more/costs` Costs, `more/account` Account, `more/data` Data, `more/about` About. `pwa.spec.ts` expects name `Above Par` and opens `more/data` offline. `hosting.spec.ts` uses `more/data` as the deep link and `/above-par` for the redirect. `theme.spec.ts` uses the key `par.theme`, reads the button "Save backup" on `more/data`, and expects `rgb(108, 196, 255)`. `a11y.spec.ts` scans all nine screens in Night and Day.
+- [x] **Step 2: Run** `npm run test:e2e`. Expected: FAIL, because the icons do not exist.
+- [x] **Step 3: Draw the icon:** a grey line for par and a blue price line that ends above it in a white dot. In `generate-icons.mjs`, delete `BLUE` and `YELLOW`, keep `BG = '#142638'`, and set:
 
 ```js
 const GLYPH = `
@@ -240,9 +240,9 @@ const GLYPH = `
 ```
 
   Run `npm run icons` and paste the printed tags into `index.html` in place of the old ones. Look at `public/icons/icon-192.png`.
-- [ ] **Step 4: Run** `npm run test:e2e && npm run verify`. Expected: PASS at three projects, 0 axe violations.
-- [ ] **Step 5: Check for leftovers.** `git add -A && git grep --cached -niE "sfi[ ._-]|swedish|svenska|workout" -- . ':!docs' ':!package-lock.json'`. Expected: only the line in `backup.test.ts` that refuses another app's file.
-- [ ] **Step 6: Commit** `feat(phase-0): add the icon and the offline start`
+- [x] **Step 4: Run** `npm run test:e2e && npm run verify`. Expected: PASS at three projects, 0 axe violations.
+- [x] **Step 5: Check for leftovers.** `git add -A && git grep --cached -niE "sfi[ ._-]|swedish|svenska|workout" -- . ':!docs' ':!package-lock.json'`. Expected: only the line in `backup.test.ts` that refuses another app's file.
+- [x] **Step 6: Commit** `feat(phase-0): add the icon and the offline start`
 
 ---
 

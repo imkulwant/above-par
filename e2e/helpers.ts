@@ -20,3 +20,16 @@ export async function downloadOnly(page: Page) {
     })
   })
 }
+
+/** Every screen of Phase 0: its address and its heading. */
+export const SCREENS: readonly (readonly [string, string])[] = [
+  ['./', 'Today'],
+  ['trades', 'Trades'],
+  ['portfolio', 'Portfolio'],
+  ['record', 'Track record'],
+  ['more', 'More'],
+  ['more/costs', 'Costs'],
+  ['more/account', 'Account'],
+  ['more/data', 'Data'],
+  ['more/about', 'About'],
+]
