@@ -250,7 +250,7 @@ const GLYPH = `
 
 **Files:** Copy `.github/workflows/verify.yml`. Phase 1 splits it into three workflows.
 
-- [ ] **Step 1: Change it.** `refs/heads/master` becomes `refs/heads/main` in both places, and the comment says `main`. After `setup-node`, add:
+- [x] **Step 1: Change it.** (Kul kept `master`: see `docs/DECISIONS.md`, row 5. Only the Python step was added.) `refs/heads/master` becomes `refs/heads/main` in both places, and the comment says `main`. After `setup-node`, add:
 
 ```yaml
       - uses: actions/setup-python@v7
@@ -259,8 +259,8 @@ const GLYPH = `
 ```
 
   The versions `checkout@v7`, `setup-node@v7`, `setup-python@v7`, `upload-pages-artifact@v5` and `deploy-pages@v5` existed on 26 Dec 2026.
-- [ ] **Step 2: Check** with `git grep -n master .github`. Expected: no output.
-- [ ] **Step 3: Commit** `ci(phase-0): verify and deploy from main`
+- [x] **Step 2: Check** with `git grep -n master .github`. Expected: no output. (With `master` kept: only the two `refs/heads/master` lines and the comment.)
+- [x] **Step 3: Commit** `ci(phase-0): verify and deploy from main` (committed as `… from master`)
 
 ---
 

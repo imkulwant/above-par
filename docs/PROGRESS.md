@@ -3,8 +3,8 @@
 ## Current state
 
 - Phase: 0, an installable app on both devices.
-- Done: Tasks 0.1 to 0.5.
-- Next task: 0.6, the check and deploy workflow.
+- Done: Tasks 0.1 to 0.6.
+- Next task: 0.7, publish. It starts with [HUMAN] steps.
 
 ## Known issues and open items
 
