@@ -3,8 +3,8 @@
 ## Current state
 
 - Phase: 0, an installable app on both devices.
-- Done: Tasks 0.1 to 0.3.
-- Next task: 0.4, the shell at both sizes.
+- Done: Tasks 0.1 to 0.4.
+- Next task: 0.5, icon, manifest and offline start.
 
 ## Known issues and open items
 

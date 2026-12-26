@@ -189,14 +189,14 @@ export const heading: (page: Page, name: string | RegExp) => Locator
 export const firstScreen: (page: Page) => Locator
 ```
 
-- [ ] **Step 1: Write the failing tests.** `tabFor`: `/`, `/stock/ALFA` and `/watchlist` give `today`; `/trades/t1` gives `trades`; `/more/costs` gives `more`; `/nothing` gives `null`. `e2e/shell.spec.ts`, at all three projects:
+- [x] **Step 1: Write the failing tests.** `tabFor`: `/`, `/stock/ALFA` and `/watchlist` give `today`; `/trades/t1` gives `trades`; `/more/costs` gives `more`; `/nothing` gives `null`. `e2e/shell.spec.ts`, at all three projects:
   1. The five links in the navigation named "Main" open screens with the headings Today, Trades, Portfolio, Track record and More, and the open one has `aria-current="page"`.
   2. On the iPhone project the navigation is at the bottom: its box touches the lower edge. On the desktop projects it is at the left and 224 px wide.
   3. At 1023 px wide the tab bar shows, and at 1024 px the sidebar shows. Exactly one navigation is visible each time.
   4. At 390 px no screen scrolls sideways: `document.documentElement.scrollWidth` is 390 on all nine addresses.
   5. More links to Costs, Account, Data and About. `/more/data` shows "Never backed up". Saving a backup downloads `above-par-<date>.json`. First remove `navigator.share`, as `downloadOnly` does in `../learn-swedish/e2e/settings.spec.ts`, because WebKit may open the share sheet instead.
   6. `/nothing` shows "Not found".
-- [ ] **Step 2: Set the Playwright projects** and run `npx playwright install webkit chromium`:
+- [x] **Step 2: Set the Playwright projects** and run `npx playwright install webkit chromium`:
 
 ```ts
 projects: [
@@ -208,7 +208,7 @@ webServer: { command: 'npm run build && node scripts/serve-pages.mjs', /* rest u
 ```
 
   Run `npx vitest run src/app && npx playwright test e2e/shell.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 3: Implement.**
   - `AppShell`: one `<main>`. From Tailwind's `lg` (1024 px) the layout is a row with `<Sidebar className="hidden lg:flex w-56" />` first. Below it, `<TabBar className="lg:hidden" />` comes last. Both read `NAV_ITEMS` and mark the tab from `tabFor`, not from NavLink, because `/stock/ALFA` belongs to Today. The sidebar shows the name "Above Par" at the top.
   - `NavIcon` paths, in the `Icon` frame of the old `TabBar`. Today: the old house. Trades: `M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4`. Portfolio: `M4 8h16v11H4zM9 8V5h6v3`. Record: `M5 21V11M12 21V4M19 21v-7`. More: `M5 12h.01M12 12h.01M19 12h.01`.
   - Routes: `/`, `/trades`, `/portfolio`, `/record`, `/more`, `/more/costs`, `/more/account`, `/more/data`, `/more/about` and `*`. Later phases add the others. Today, Trades, Portfolio, Track record, Costs and Account use `ComingSoonScreen`.
@@ -216,8 +216,8 @@ webServer: { command: 'npm run build && node scripts/serve-pages.mjs', /* rest u
   - `bootstrap.ts`: `hasProgress` becomes `hasUserData`. `APP_VERSION` is `'0.1.0'`.
   - Texts: `ErrorBoundary` "Your trades and settings are still stored on this device."; `RestoreScreen` "Your data is missing" and "This device held trades or settings before, but they are gone."; `UpdateBanner` "Your data is kept."; `StorageStatus` "The browser may clear your data"; `AppearanceSection` "Match my device"; `BackupSection` "Your trades, holdings and settings live only on this device. To move them, save a backup here and open it on the other device."; `ImportBackup` shows one count, Settings.
   - `ImportBackup` must not copy the old rule for the data marker, which looks at the counts. After an import, call `dataMarker.mark()` if `await hasUserData()`. Otherwise, after a replace, call `dataMarker.clear()`. Test it in `settings.spec.ts`: import a backup that holds only `lastBackupAt`, reload, and the app opens normally instead of "Your data is missing".
-- [ ] **Step 4: Run at three projects.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-0): add the shell with a sidebar and a tab bar`
+- [x] **Step 4: Run at three projects.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-0): add the shell with a sidebar and a tab bar`
 
 ---
 
