@@ -1,0 +1,50 @@
+/* Design tokens. `static` emits every variable, so SVG and plain CSS can use
+   var(--color-accent) even where no Tailwind utility mentions it.
+   These are the Night (dark) colours. The Day (light) colours override them
+   below, under `data-theme='light'`, which src/platform/theme.ts sets. */
+@theme static {
+  --color-bg: #142638;
+  --color-surface: #1b3248;
+  --color-surface-2: #234059;
+  --color-border: #38546f;
+  --color-text: #f2f4f7;
+  --color-muted: #a9b9ca;
+  /* The blue: buttons and other fills. */
+  --color-accent: #6cc4ff;
+  --color-accent-strong: #4fb0f0;
+  --color-on-accent: #06223a;
+  /* The blue where it is text, a border or a control's tick: it must stay
+     readable on the page, which Day mode needs a darker colour for. */
+  --color-accent-fg: #6cc4ff;
+  --color-danger: #ff6b6b;
+  --color-warning: #f5b84b;
+
+  /* System fonts only: nothing is fetched at runtime. */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'SF Pro Text', 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+
+  /* Screen transitions stay well under the plan's 200 ms limit. */
+  --duration-screen: 150ms;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Day mode. Unlayered, so it beats the theme layer above. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f3f6f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #e5ecf3;
+  --color-border: #b9c7d5;
+  --color-text: #142638;
+  --color-muted: #475b6f;
+  --color-accent-fg: #0b5a94;
+  --color-danger: #b3261e;
+  --color-warning: #8a5a00;
+}
