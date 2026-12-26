@@ -87,7 +87,7 @@ printf "import 'dexie'\n" | npx eslint --stdin --stdin-filename src/features/pro
 
 **Interfaces:** Produces `Bar`, `Plan` and `Outcome` exactly as in the master plan's "Trade rule".
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 import unittest
@@ -100,10 +100,10 @@ class TypesTest(unittest.TestCase):
         self.assertEqual(Outcome._fields, ('status', 'fill', 'exit', 'exit_date', 'reason', 'r', 'session'))
 ```
 
-- [ ] **Step 2: Add `test:engine`** to `package.json`, and `npm run test:engine` to `verify` after `npm run test`. Run it. Expected: FAIL with `ModuleNotFoundError: No module named 'swing.types'`.
-- [ ] **Step 3: Write `types.py`** with the three `NamedTuple`s, and `THIRD_PARTY.md` with the text of `../day-trader-skill/LICENSE`, the project's address, commit `3d0f4ef`, and the line "Functions copied from it name their source file in the module header."
-- [ ] **Step 4: Run `npm run verify`.** Expected: PASS, including `Ran 1 test`.
-- [ ] **Step 5: Commit** `feat(phase-0): add the engine layout`
+- [x] **Step 2: Add `test:engine`** to `package.json`, and `npm run test:engine` to `verify` after `npm run test`. Run it. Expected: FAIL with `ModuleNotFoundError: No module named 'swing.types'`.
+- [x] **Step 3: Write `types.py`** with the three `NamedTuple`s, and `THIRD_PARTY.md` with the text of `../day-trader-skill/LICENSE`, the project's address, commit `3d0f4ef`, and the line "Functions copied from it name their source file in the module header."
+- [x] **Step 4: Run `npm run verify`.** Expected: PASS, including `Ran 1 test`.
+- [x] **Step 5: Commit** `feat(phase-0): add the engine layout`
 
 ---
 

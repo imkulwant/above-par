@@ -3,8 +3,8 @@
 ## Current state
 
 - Phase: 0, an installable app on both devices.
-- Done: Task 0.1, the repository and configuration.
-- Next task: 0.2, the Python engine layout.
+- Done: Tasks 0.1 and 0.2.
+- Next task: 0.3, device storage, platform and backup.
 
 ## Known issues and open items
 

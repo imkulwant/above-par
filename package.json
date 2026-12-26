@@ -10,10 +10,11 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:engine": "PYTHONPATH=engine python3 -m unittest discover -s engine/tests -t engine",
     "icons": "node scripts/generate-icons.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "npm run lint && npm run typecheck && npm run test && npm run build && node scripts/check-bundle-size.mjs"
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run test:engine && npm run build && node scripts/check-bundle-size.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
