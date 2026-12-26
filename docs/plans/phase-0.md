@@ -266,17 +266,17 @@ const GLYPH = `
 
 ### Task 0.7: Publish
 
-- [ ] **Step 1: Look for private text.** `git grep -nEi "[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|passphrase *[:=]|account number"`. Show Kul every hit.
-- [ ] **Step 2: [HUMAN] Read `docs/` before it becomes public.** GitHub Pages on a free account needs a public repository, and a pushed file stays in its history. Kul looks once more at `docs/`, also at `DECISIONS.md` and `PROGRESS.md`, and says "go". If something private is found now, it is also in earlier commits: stop, and ask Kul before rewriting them.
-- [ ] **Step 3: [HUMAN] Create the repository and turn on Pages, before the first push:**
+- [x] **Step 1: Look for private text.** `git grep -nEi "[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|passphrase *[:=]|account number"`. Show Kul every hit.
+- [x] **Step 2: [HUMAN] Read `docs/` before it becomes public.** GitHub Pages on a free account needs a public repository, and a pushed file stays in its history. Kul looks once more at `docs/`, also at `DECISIONS.md` and `PROGRESS.md`, and says "go". If something private is found now, it is also in earlier commits: stop, and ask Kul before rewriting them.
+- [x] **Step 3: [HUMAN] Create the repository and turn on Pages, before the first push:**
 
 ```bash
 gh repo create imkulwant/above-par --public --source . --remote origin
 ```
 
   Then on github.com: the repository, Settings, Pages, Source: **GitHub Actions**. Check: `gh api repos/imkulwant/above-par/pages --jq .build_type` prints `workflow`.
-- [ ] **Step 4: [HUMAN] Push:** `git push -u origin main`
-- [ ] **Step 5: Check.** `gh run watch "$(gh run list --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status` ends with success. `curl -s https://imkulwant.github.io/above-par/ | grep -c "<title>Above Par</title>"` prints `1`.
+- [x] **Step 4: [HUMAN] Push:** `git push -u origin main` (pushed as `master`, see `docs/DECISIONS.md`, row 5)
+- [x] **Step 5: Check.** `gh run watch "$(gh run list --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status` ends with success. `curl -s https://imkulwant.github.io/above-par/ | grep -c "<title>Above Par</title>"` prints `1`.
 
 ---
 

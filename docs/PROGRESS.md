@@ -3,8 +3,8 @@
 ## Current state
 
 - Phase: 0, an installable app on both devices.
-- Done: Tasks 0.1 to 0.6.
-- Next task: 0.7, publish. It starts with [HUMAN] steps.
+- Done: Tasks 0.1 to 0.7. The app is live at https://imkulwant.github.io/above-par/.
+- Next task: 0.8, install and accept. It starts with [HUMAN] steps.
 
 ## Known issues and open items
 
