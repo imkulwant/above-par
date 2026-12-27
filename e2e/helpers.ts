@@ -1,12 +1,30 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 // Locators and flows shared by the specs.
 
 export const heading = (page: Page, name: string | RegExp) =>
   page.getByRole('heading', { name, level: 1 })
 
-/** The first screen of the app. Phase 1 adds the lock, Phase 5 the welcome. */
-export const firstScreen = (page: Page) => heading(page, /^Today$/)
+/** The first screen of the app: the lock on a new device, Today after. */
+export const firstScreen = (page: Page) =>
+  heading(page, /^(Today|Unlock Above Par)$/)
+
+/**
+ * The key takes 600,000 rounds to derive, on purpose. With many browsers
+ * doing it at once that can take longer than the usual 5 seconds.
+ */
+export const UNLOCK_TIMEOUT = 20_000
+
+/** Opens Today, unlocking this device first if it is locked. */
+export async function unlock(page: Page, passphrase = 'above-par-example') {
+  await page.goto('./')
+  await expect(firstScreen(page)).toBeVisible()
+  if (await heading(page, 'Unlock Above Par').isVisible()) {
+    await page.getByLabel('Passphrase').fill(passphrase)
+    await page.getByRole('button', { name: 'Unlock' }).click()
+  }
+  await expect(heading(page, 'Today')).toBeVisible({ timeout: UNLOCK_TIMEOUT })
+}
 
 /**
  * Removes the share sheet, so a saved backup is a plain download. WebKit may

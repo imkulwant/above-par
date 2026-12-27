@@ -3,6 +3,7 @@ import { AboutScreen } from '../features/more/AboutScreen'
 import { DataScreen } from '../features/more/DataScreen'
 import { MoreScreen } from '../features/more/MoreScreen'
 import { ComingSoonScreen } from '../features/placeholder/ComingSoonScreen'
+import { UnlockGate } from '../features/unlock/UnlockGate'
 import { EmptyState } from '../ui/EmptyState'
 import { Screen } from '../ui/Screen'
 import { AppShell } from './AppShell'
@@ -29,42 +30,45 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route
-          index
-          element={
-            <ComingSoonScreen
-              title="Today"
-              description="The ranked list of today's chances arrives here."
-            />
-          }
-        />
-        <Route
-          path="trades"
-          element={
-            <ComingSoonScreen
-              title="Trades"
-              description="Your paper and real trades, with their exit plans, arrive here."
-            />
-          }
-        />
-        <Route
-          path="portfolio"
-          element={
-            <ComingSoonScreen
-              title="Portfolio"
-              description="Your holdings and their value arrive here."
-            />
-          }
-        />
-        <Route
-          path="record"
-          element={
-            <ComingSoonScreen
-              title="Track record"
-              description="How earlier chances turned out arrives here."
-            />
-          }
-        />
+        {/* The screens with data wait for the passphrase. More does not. */}
+        <Route element={<UnlockGate />}>
+          <Route
+            index
+            element={
+              <ComingSoonScreen
+                title="Today"
+                description="The ranked list of today's chances arrives here."
+              />
+            }
+          />
+          <Route
+            path="trades"
+            element={
+              <ComingSoonScreen
+                title="Trades"
+                description="Your paper and real trades, with their exit plans, arrive here."
+              />
+            }
+          />
+          <Route
+            path="portfolio"
+            element={
+              <ComingSoonScreen
+                title="Portfolio"
+                description="Your holdings and their value arrive here."
+              />
+            }
+          />
+          <Route
+            path="record"
+            element={
+              <ComingSoonScreen
+                title="Track record"
+                description="How earlier chances turned out arrives here."
+              />
+            }
+          />
+        </Route>
         <Route path="more" element={<MoreScreen />} />
         <Route
           path="more/costs"

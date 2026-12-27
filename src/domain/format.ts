@@ -37,3 +37,26 @@ export function formatBytes(bytes: number): string {
   }
   return `${value.toFixed(1)} ${units[unit]}`
 }
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+/** A day with its weekday: "Thu 24 Dec". Read from the text, so no time zone can shift it. */
+export function formatWeekdayDay(date: LocalDate): string {
+  const [year, month, day] = date.split('-').map(Number) as [
+    number,
+    number,
+    number,
+  ]
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay()
+  return `${WEEKDAYS[weekday]} ${day} ${MONTHS[month - 1]}`
+}
+
+const PRICE = new Intl.NumberFormat('en-GB', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
+/** A share price with two decimals: 1,234.50. */
+export function formatPrice(price: number): string {
+  return PRICE.format(price)
+}

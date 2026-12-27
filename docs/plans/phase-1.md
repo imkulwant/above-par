@@ -233,7 +233,7 @@ export const dataClient: DataClient
 
 **Interfaces:** Produces `UnlockGate`, a layout route around Today, Trades, Portfolio and Record. `/more` and its pages stay outside it, so backup and settings work while locked. In `e2e/helpers.ts`: `export async function unlock(page: Page, passphrase = 'above-par-example'): Promise<void>`, which ends on Today.
 
-- [ ] **Step 1: Write the failing e2e spec,** at three projects:
+- [x] **Step 1: Write the failing e2e spec,** at three projects:
   1. The first visit shows the heading "Unlock Above Par", a field "Passphrase" and the text "You enter it once on this device."
   2. A wrong passphrase shows "This passphrase does not open the data. Check it and try again." and keeps the field filled.
   3. The right one opens Today. After a reload, Today opens directly.
@@ -241,10 +241,10 @@ export const dataClient: DataClient
   5. After unlocking, reloading and going offline, another reload still shows ALFA there.
   6. "Lock this device" asks "Lock this device? Your trades and settings stay." and returns to the unlock screen. `more/data` still opens and still offers a backup.
   7. The unlock screen and the data page have 0 axe violations in Night and Day.
-- [ ] **Step 2: Run** `npx playwright test e2e/unlock.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** The field has `type="password"`, `autocomplete="current-password"` and a "Show" switch. Other texts: "The passphrase was changed. Enter the new one. Your trades and settings are still here."; "No connection. Connect once to unlock this device."; "No data has been published yet."; and for `saved: true`, "The newest data could not be loaded. This is the last saved copy." A button "Check for new data" calls `refresh()`.
-- [ ] **Step 4: Run** `npm run test:e2e`. Expected: PASS at three projects.
-- [ ] **Step 5: Commit** `feat(phase-1): add the unlock screen and the data status`
+- [x] **Step 2: Run** `npx playwright test e2e/unlock.spec.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** The field has `type="password"`, `autocomplete="current-password"` and a "Show" switch. Other texts: "The passphrase was changed. Enter the new one. Your trades and settings are still here."; "No connection. Connect once to unlock this device."; "No data has been published yet."; and for `saved: true`, "The newest data could not be loaded. This is the last saved copy." A button "Check for new data" calls `refresh()`.
+- [x] **Step 4: Run** `npm run test:e2e`. Expected: PASS at three projects.
+- [x] **Step 5: Commit** `feat(phase-1): add the unlock screen and the data status`
 
 ---
 
