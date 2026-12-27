@@ -2,7 +2,7 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, test } from 'vitest'
-import { checkFolder } from './check-data.ts'
+import { checkFolder, MAX_PRICES_GZIP, sizeOf } from './check-data.ts'
 
 let dir: string
 
@@ -45,4 +45,18 @@ test('an empty folder is a problem', async () => {
   const empty = await mkdtemp(join(tmpdir(), 'check-data-empty-'))
   expect(await checkFolder(empty)).toEqual(['no data files'])
   await rm(empty, { recursive: true })
+})
+
+test('prices may not be larger than 2.5 MB compressed', () => {
+  const noise = new Uint8Array(MAX_PRICES_GZIP + 1000)
+  let x = 7
+  for (let i = 0; i < noise.length; i++) {
+    x ^= x << 13
+    x ^= x >>> 17
+    x ^= x << 5
+    noise[i] = x & 255
+  }
+  expect(sizeOf('prices', noise).problem).toMatch(/above 2\.5 MB/)
+  expect(sizeOf('latest', noise).problem).toBeUndefined()
+  expect(sizeOf('prices', new Uint8Array(1000)).problem).toBeUndefined()
 })

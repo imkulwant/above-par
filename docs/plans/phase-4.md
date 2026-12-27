@@ -160,7 +160,7 @@ def prices_file(rows: list[dict]) -> dict
 def write_files(raw: Path, files: dict[str, dict]) -> None
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. For signal date `2027-01-11`: `entryDate` `2027-01-12` and `lastExitDate` `2027-01-18`, `2027-01-25`, `2027-02-09`, `2027-03-09`, `2027-04-09`. The entry session counts as session 1.
   2. `sessions` holds the last 250, including the signal date, and the next 65.
   3. `provisionalFrom` is the first listed session after `official_until`, and is absent when there is none.
@@ -169,10 +169,10 @@ def write_files(raw: Path, files: dict[str, dict]) -> None
   6. `prices` has at most 250 bars per stock, each `[open, high, low, close, volume]` with a whole number for volume, and as many `sessions` as `bars`.
   7. If writing the third file fails, all old files are still complete. `latest` is replaced last.
   8. Output of `latest_file` and `prices_file` for three invented stocks passes `npm run check:data`.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Write each file under a temporary name in the same folder, then rename. In `check-data.ts`, also print the gzipped size of each file and fail when `prices` is above 2.5 MB. The spec expects about 1.2 MB.
-- [ ] **Step 4: Run** `npm run test:engine && npx vitest run scripts`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-4): write latest, prices and the record`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** Write each file under a temporary name in the same folder, then rename. In `check-data.ts`, also print the gzipped size of each file and fail when `prices` is above 2.5 MB. The spec expects about 1.2 MB.
+- [x] **Step 4: Run** `npm run test:engine && npx vitest run scripts`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-4): write latest, prices and the record`
 
 ---
 

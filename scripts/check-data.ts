@@ -1,10 +1,11 @@
 // Checks the readable data files in a folder against the contract the app
 // uses, and also reports fields the app does not know, which it would ignore.
 // Run as: node scripts/check-data.ts <folder>. Prints names and problems only,
-// never the data.
+// never the data, and the compressed size of each file.
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { gzipSync } from 'node:zlib'
 import { schemaFor } from '../src/domain/contract.ts'
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -26,6 +27,20 @@ function unknownFields(input: unknown, parsed: unknown, path = ''): string[] {
   return []
 }
 
+/** The spec expects about 1.2 MB; above this, Today would load too slowly on the phone. */
+export const MAX_PRICES_GZIP = 2.5 * 1000 * 1000
+
+/** The compressed size, and a problem when `prices` is too large. */
+export function sizeOf(
+  name: string,
+  bytes: Uint8Array,
+): { gzip: number; problem?: string } {
+  const gzip = gzipSync(bytes).length
+  return name === 'prices' && gzip > MAX_PRICES_GZIP
+    ? { gzip, problem: `prices.json: ${gzip} bytes compressed, above 2.5 MB` }
+    : { gzip }
+}
+
 /** One line per problem, in file order. Empty when every file fits. */
 export async function checkFolder(dir: string): Promise<string[]> {
   const names = (await readdir(dir)).filter((n) => n.endsWith('.json')).sort()
@@ -37,9 +52,12 @@ export async function checkFolder(dir: string): Promise<string[]> {
       problems.push(`${file}: unknown data file`)
       continue
     }
+    const bytes = await readFile(join(dir, file))
+    const size = sizeOf(file.slice(0, -'.json'.length), bytes)
+    if (size.problem) problems.push(size.problem)
     let json: unknown
     try {
-      json = JSON.parse(await readFile(join(dir, file), 'utf8'))
+      json = JSON.parse(bytes.toString('utf8'))
     } catch {
       problems.push(`${file}: not JSON`)
       continue
@@ -70,6 +88,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     for (const line of problems) console.error(line)
     process.exit(1)
   }
-  const count = (await readdir(dir)).filter((n) => n.endsWith('.json')).length
-  console.log(`${count} files fit the contract`)
+  const names = (await readdir(dir)).filter((n) => n.endsWith('.json')).sort()
+  for (const file of names) {
+    const { gzip } = sizeOf(file.slice(0, -5), await readFile(join(dir, file)))
+    console.log(`${file}: ${(gzip / 1000).toFixed(1)} kB compressed`)
+  }
+  console.log(`${names.length} files fit the contract`)
 }
