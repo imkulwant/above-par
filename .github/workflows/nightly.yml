@@ -1,0 +1,53 @@
+name: nightly
+on:
+  schedule:
+    - cron: '17 17 * * *'
+      timezone: 'Asia/Kolkata'
+    - cron: '17 20 * * *'
+      timezone: 'Asia/Kolkata'
+  workflow_dispatch:
+concurrency: { group: nightly, cancel-in-progress: false }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write, actions: write }
+    outputs: { deploy: '${{ steps.publish.outputs.deploy }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: data, path: .data }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: npm ci
+      - name: Keep the schedule alive
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/enable"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      # Only the two steps that need the passphrase receive it.
+      - run: node scripts/unseal.mjs .data .data-raw
+        env: { ABOVE_PAR_PASSPHRASE: '${{ secrets.ABOVE_PAR_PASSPHRASE }}' }
+      - run: PYTHONPATH=engine python3 -m swing.scan --raw .data-raw
+      - run: npm run check:data -- .data-raw
+      - run: node scripts/seal.mjs .data-raw .data
+        env: { ABOVE_PAR_PASSPHRASE: '${{ secrets.ABOVE_PAR_PASSPHRASE }}' }
+      - run: node scripts/scan-leaks.mjs .data --symbols .data-raw
+      # Comparing with the live manifest lets the second run repair a failed deploy.
+      - id: publish
+        working-directory: .data
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "data: $(date -u +%F)"
+            git push -q origin HEAD:data
+          fi
+          live="https://${GITHUB_REPOSITORY_OWNER}.github.io/above-par/data/manifest.json"
+          if curl -fsS --max-time 20 "$live" | cmp -s - manifest.json; then deploy=false; else deploy=true; fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: scan
+    if: needs.scan.outputs.deploy == 'true'
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/deploy.yml

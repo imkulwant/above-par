@@ -314,7 +314,7 @@ self.assertEqual(signal_day(['2026-12-24', '2026-12-23', '2026-12-24']), '2026-1
 
 Facts checked on 26 Dec 2026 in GitHub's documentation: [schedules accept `timezone`, may be delayed or dropped, and stop after 60 days without activity in a public repository](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule); [a workflow is re-enabled through the API](https://docs.github.com/en/rest/actions/workflows#enable-a-workflow), which needs `actions: write`; [a push with the workflow's own token starts no other workflow](https://docs.github.com/en/actions/concepts/security/github_token). That is why both workflows call `deploy.yml`.
 
-- [ ] **Step 1: Write `deploy.yml`**
+- [x] **Step 1: Write `deploy.yml`** (with `ref: master`, see `docs/DECISIONS.md`, row 5)
 
 ```yaml
 name: deploy
@@ -348,8 +348,8 @@ jobs:
         uses: actions/deploy-pages@v5
 ```
 
-- [ ] **Step 2: Change `verify.yml`.** Remove the upload step. The `deploy` job keeps `needs: verify`, its `if` and its permissions, gets `contents: read`, and its body becomes `uses: ./.github/workflows/deploy.yml`.
-- [ ] **Step 3: Write `nightly.yml`.** It runs every day, because some full sessions are on a weekend. On a day without a session it finds nothing new.
+- [x] **Step 2: Change `verify.yml`.** Remove the upload step. The `deploy` job keeps `needs: verify`, its `if` and its permissions, gets `contents: read`, and its body becomes `uses: ./.github/workflows/deploy.yml`.
+- [x] **Step 3: Write `nightly.yml`.** It runs every day, because some full sessions are on a weekend. On a day without a session it finds nothing new.
 
 ```yaml
 name: nightly
@@ -406,8 +406,8 @@ jobs:
 ```
 
   Only the two steps that need the passphrase receive it, so no install script or action can read it. Comparing with the live manifest means that the second run also repairs a deploy that failed.
-- [ ] **Step 4: Check the files** with `npx prettier --check .github/workflows/*.yml`. Expected: `All matched files use Prettier code style!`
-- [ ] **Step 5: Commit** `ci(phase-1): publish encrypted data every trading day`. Do not push yet: `deploy.yml` needs the `data` branch.
+- [x] **Step 4: Check the files** with `npx prettier --check .github/workflows/*.yml`. Expected: `All matched files use Prettier code style!`
+- [x] **Step 5: Commit** `ci(phase-1): publish encrypted data every trading day`. Do not push yet: `deploy.yml` needs the `data` branch.
 
 ---
 

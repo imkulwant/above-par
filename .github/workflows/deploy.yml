@@ -1,0 +1,30 @@
+name: deploy
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency: { group: pages, cancel-in-progress: false }
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # The default branch is master (docs/DECISIONS.md, row 5).
+      - uses: actions/checkout@v7
+        with: { ref: master }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/checkout@v7
+        with: { ref: data, path: dist/data }
+      - run: rm -rf dist/data/.git && node scripts/scan-leaks.mjs dist
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - id: deployment
+        uses: actions/deploy-pages@v5
