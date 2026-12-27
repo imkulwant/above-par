@@ -247,16 +247,16 @@ Only `no_price` and `mismatch` count towards the 30%. If `sec_list.csv` or `SEKI
 - Consumes: `run`, `FakeWeb`.
 - Produces: the proof that the record is right over time.
 
-- [ ] **Step 1: Make the fixture once.** 12 invented stocks and an index, 340 sessions, from a random walk with `random.Random(7)`, named `ALFA` to `MU`. Real prices are never committed. At least one stock has a split and one a missing session in the last 90.
-- [ ] **Step 2: Write the test.** Run `run` for 90 sessions in order, each time with the bars known that evening. Add a price break in `BETA` on day 30 and a late holiday on day 45. Then check:
+- [x] **Step 1: Make the fixture once.** 12 invented stocks and an index, 340 sessions, from a random walk with `random.Random(7)`, named `ALFA` to `MU`. Real prices are never committed. At least one stock has a split and one a missing session in the last 90.
+- [x] **Step 2: Write the test.** Run `run` for 90 sessions in order, each time with the bars known that evening. Add a price break in `BETA` on day 30 and a late holiday on day 45. Then check:
   1. Every plan's outcome equals `trade.follow` called directly on the full bars.
   2. Every holding time has at least one plan that is `closed` and one that is `not_filled`.
   3. After each run, no published value of an older plan has changed.
   4. `BETA`'s open plans are `paused` from day 30. After the break is added as `cut`, they are `void`.
   5. Day 45 published nothing, and day 46 continued.
   6. Each finished signal day has exactly one average for each holding time.
-- [ ] **Step 3: Run** `npm run test:engine`. Expected: PASS, in under a minute. A failure here is a bug in Tasks 4.2 to 4.6. Fix it there, with a small test of its own.
-- [ ] **Step 4: Commit** `test(phase-4): simulate 90 sessions`
+- [x] **Step 3: Run** `npm run test:engine`. Expected: PASS, in under a minute. A failure here is a bug in Tasks 4.2 to 4.6. Fix it there, with a small test of its own.
+- [x] **Step 4: Commit** `test(phase-4): simulate 90 sessions`
 
 ---
 
