@@ -417,9 +417,9 @@ npm run research && shasum engine/model/* engine/tests/fixtures/score_cases.json
 
 ### Task 3.9: [HUMAN] Decide
 
-- [ ] **Step 1: The agent helps Kul work out the cost per side.** It is the total cost of a trade ÷ (2 × the amount bought) × 100, from the broker's answers and the spec's Costs section. For the spec's example of ₹50,625: without commission ₹127.93, so **0.13%** per side. For the example of a non-resident account ₹549.68, so **0.54%**. Smaller orders cost more.
-- [ ] **Step 2: Kul finds that cost in table 6 of `REPORT.md`** and reads the answer at the top.
-- [ ] **Step 3: Kul decides, and the agent writes it in `docs/DECISIONS.md`** with the date, whether the method makes money at Kul's cost (yes or no, without the figure, because the file is public), and the reason. Never choose for Kul, and never recommend going on because work has already been done.
+- [x] **Step 1: The agent helps Kul work out the cost per side.** It is the total cost of a trade ÷ (2 × the amount bought) × 100, from the broker's answers and the spec's Costs section. For the spec's example of ₹50,625: without commission ₹127.93, so **0.13%** per side. For the example of a non-resident account ₹549.68, so **0.54%**. Smaller orders cost more.
+- [x] **Step 2: Kul finds that cost in table 6 of `REPORT.md`** and reads the answer at the top.
+- [x] **Step 3: Kul decides, and the agent writes it in `docs/DECISIONS.md`** with the date, whether the method makes money at Kul's cost (yes or no, without the figure, because the file is public), and the reason. Never choose for Kul, and never recommend going on because work has already been done.
 
 | Outcome | What the later phases do |
 | --- | --- |
@@ -429,19 +429,19 @@ npm run research && shasum engine/model/* engine/tests/fixtures/score_cases.json
 | **3. Stop** | No later phase is built. Write the reason in `docs/PROGRESS.md`. Kul may switch off the nightly run with `gh workflow disable nightly.yml`. The agent does not. |
 
   A method that beats par but loses money at Kul's cost counts as **not** beating it: Kul then chooses between 1, 2 and 3. A cheaper account may help more than a better method.
-- [ ] **Step 4:** If Task 3.5 found a clearly better exit, or the replay check failed, Kul decides about that too, in its own row.
+- [x] **Step 4:** If Task 3.5 found a clearly better exit, or the replay check failed, Kul decides about that too, in its own row.
 
 ---
 
 ## Phase 3 is done when
 
-- [ ] One command reproduces the report exactly: Task 3.8, step 3, prints `same`.
-- [ ] It states whether anything beats par, by how much, and how uncertain that is: the first section of `engine/model/REPORT.md`, with a 95% range.
-- [ ] No input uses anything after the signal day: `test_inputs_and_plans_do_not_know_the_future` in `npm run test:research`.
-- [ ] 2026 was opened once, after the choice was committed: `git log --format='%h %ad %s' -- engine/research/choose.py engine/model/holdout-2026.json` shows the code first.
-- [ ] Par at 20 sessions is within 0.5 points of 46.8%, or the report explains the difference.
-- [ ] `fixtures/replay/cases.json` and `engine/tests/fixtures/score_cases.json` exist, and `npm run test:engine` passes without `numpy`: `python3 -c "import numpy"` fails on the machine or in the clean environment of Phase 2, and the tests pass there.
-- [ ] No price is in the repository: `git ls-files | grep -c '^\.research'` prints `0`.
-- [ ] `npm run verify` and `npm run test:research` pass.
-- [ ] Kul's decision is in `docs/DECISIONS.md`.
-- [ ] Update `docs/PROGRESS.md`, commit `docs(phase-3): record the decision`, and stop for Kul's go-ahead.
+- [x] One command reproduces the report exactly: Task 3.8, step 3, prints `same`.
+- [x] It states whether anything beats par, by how much, and how uncertain that is: the first section of `engine/model/REPORT.md`, with a 95% range.
+- [x] No input uses anything after the signal day: `test_inputs_and_plans_do_not_know_the_future` in `npm run test:research`.
+- [x] 2026 was opened once, after the choice was committed: `git log --format='%h %ad %s' -- engine/research/choose.py engine/model/holdout-2026.json` shows the code first.
+- [x] Par at 20 sessions is within 0.5 points of 46.8%, or the report explains the difference.
+- [x] `fixtures/replay/cases.json` and `engine/tests/fixtures/score_cases.json` exist, and `npm run test:engine` passes without `numpy`: `python3 -c "import numpy"` fails on the machine or in the clean environment of Phase 2, and the tests pass there.
+- [x] No price is in the repository: `git ls-files | grep -c '^\.research'` prints `0`.
+- [x] `npm run verify` and `npm run test:research` pass.
+- [x] Kul's decision is in `docs/DECISIONS.md`.
+- [x] Update `docs/PROGRESS.md`, commit `docs(phase-3): record the decision`, and stop for Kul's go-ahead.
