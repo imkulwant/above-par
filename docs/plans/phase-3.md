@@ -240,7 +240,7 @@ def test_2026_is_closed(self):
 
 Both watch from session 1, but sell from session 3, like the rule.
 
-- [ ] **Step 1: Write the failing tests,** with the plan 1,012.5 / 950 / 1,075, ATR 25, `hold` 20, and `q = [1000, 1010, 990, 1005]`:
+- [x] **Step 1: Write the failing tests,** with the plan 1,012.5 / 950 / 1,075, ATR 25, `hold` 20, and `q = [1000, 1010, 990, 1005]`:
 
 | Sessions | `swing-v1` | `entry_stop` | `trail` |
 | --- | --- | --- | --- |
@@ -250,10 +250,10 @@ Both watch from session 1, but sell from session 3, like the rule.
 | `q`, `q`, `[930, 960, 925, 955]` | 930, r −1.4 | the same | the same |
 
   `entry_stop` also equals `follow` in every case of `fixtures/rule/cases.json` whose highs before the exit stay below fill + 50.
-- [ ] **Step 2: Run** (FAIL), **implement,** and run again. Expected: PASS.
-- [ ] **Step 3: Measure** with `PYTHONPATH=engine engine/.venv/bin/python -m research.exits` on the signal days of 2020 to 2025, for 20 and 40 sessions: profit rate and average R after costs, and the difference from `swing-v1` with its month range. `gap_share` is the share of stop exits more than half an ATR below the planned stop.
-- [ ] **Step 4: Judge by this rule.** A variant is *clearly better* only if its average R is at least 0.02 higher at 20 sessions, and the low end of the range is above 0 at both 20 and 40. **Even then, change nothing.** Report it to Kul in Task 3.8. Another exit is a new rule, `swing-v2`: every chance is computed again, and a trailing stop has to be moved at the broker by hand.
-- [ ] **Step 5: Commit** `feat(phase-3): compare other exits`
+- [x] **Step 2: Run** (FAIL), **implement,** and run again. Expected: PASS.
+- [x] **Step 3: Measure** with `PYTHONPATH=engine engine/.venv/bin/python -m research.exits` on the signal days of 2020 to 2025, for 20 and 40 sessions: profit rate and average R after costs, and the difference from `swing-v1` with its month range. `gap_share` is the share of stop exits more than half an ATR below the planned stop.
+- [x] **Step 4: Judge by this rule.** A variant is *clearly better* only if its average R is at least 0.02 higher at 20 sessions, and the low end of the range is above 0 at both 20 and 40. **Even then, change nothing.** Report it to Kul in Task 3.8. Another exit is a new rule, `swing-v2`: every chance is computed again, and a trailing stop has to be moved at the broker by hand.
+- [x] **Step 5: Commit** `feat(phase-3): compare other exits`
 
 ---
 

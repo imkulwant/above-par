@@ -46,7 +46,7 @@ class Data(NamedTuple):
     fill: ndarray
 
 
-def _tick(bars, i: int, entry: str) -> float:
+def tick_at(bars, i: int, entry: str) -> float:
     try:
         return entry_tick(bars[max(i + 1 - TICK_WINDOW, 0) : i + 1], entry)
     except ValueError:
@@ -68,7 +68,7 @@ def rows_for(symbol: str, quotes: Quotes, index_closes, sessions) -> list[tuple]
         known = bars[i + 1 - MIN_BARS : i + 1]
         values = inputs(known, index_closes[k + 1 - MIN_BARS : k + 1])
         atr = atr14(known)
-        tick = _tick(bars, i, sessions[k + 1])
+        tick = tick_at(bars, i, sessions[k + 1])
         labels, rs, fills = [], [], []
         for hold in HOLDS:
             plan = make_plan(bars[i].close, atr, tick, hold)
