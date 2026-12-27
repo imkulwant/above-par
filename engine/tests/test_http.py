@@ -86,3 +86,10 @@ class GetTest(unittest.TestCase):
             http.get('https://example.com/a')
             http.get('https://example.com/b')
         self.assertEqual(self.sleeps, [0.5])
+
+    def test_thirty_requests_make_twenty_nine_pauses(self):
+        self.answers(*[b'x'] * 30)
+        with mock.patch.object(http, 'clock', lambda: 0.0):
+            for i in range(30):
+                http.get(f'https://example.com/{i}')
+        self.assertEqual(self.sleeps, [0.5] * 29)

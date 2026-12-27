@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import http
 from .http import SourceError
-from .prices import chart_url, fetch_chart, last_trade_time, nse_url, parse_chart, parse_nse
+from .prices import PriceError, fetch_chart, last_trade_time, nse_url, parse_chart, parse_nse
 
 INDIA = timezone(timedelta(hours=5, minutes=30))
 # The day's bar is taken as final from 16:00 Indian time. Phase 1 measures when it really is.
@@ -76,7 +76,7 @@ def run(raw: Path, now: datetime, get: Callable[[str], bytes]) -> int:
         except SourceError as error:
             status = error.status
             continue
-        except (ValueError, KeyError, IndexError, TypeError):
+        except (PriceError, ValueError, KeyError, IndexError, TypeError):
             continue
         # An unfinished bar of today is not a price yet.
         bars = [b for b in bars if b.date < today or (b.date == today and final)]

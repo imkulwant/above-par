@@ -10,13 +10,31 @@ import io
 import json
 import urllib.parse
 import zipfile
-from collections.abc import Callable
-from datetime import datetime, timezone
+from bisect import bisect_right
+from collections.abc import Callable, Sequence
+from datetime import date, datetime, timezone
+from typing import NamedTuple
 
 from .http import SourceError
 from .types import Bar
 
 YAHOO_HOSTS = ('https://query2.finance.yahoo.com', 'https://query1.finance.yahoo.com')
+INDEX = '^NSEI'
+RATE = 'SEKINR=X'
+DECIMALS = 4
+# The NSE renamed its daily file after this day.
+LAST_OLD_NSE_FILE = '2024-07-05'
+MONTHS = ('JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC')
+
+
+class PriceError(Exception):
+    """An answer that holds no prices: an error, an empty result or an HTML page."""
+
+
+class Quotes(NamedTuple):
+    bars: list[Bar]
+    splits: list[tuple[str, float]]  # (date, new shares for one old share)
+    dividends: list[tuple[str, float]]  # (date, amount per share)
 
 
 def chart_url(symbol: str, range_: str = '2y') -> str:
@@ -39,31 +57,56 @@ def fetch_chart(get: Callable[[str], bytes], symbol: str, range_: str = '2y') ->
 
 
 def _result(body: bytes) -> dict:
-    chart = json.loads(body)['chart']
+    try:
+        chart = json.loads(body)['chart']
+    except (ValueError, KeyError, TypeError) as error:
+        raise PriceError('the answer is not a chart') from error
     if chart.get('error') or not chart.get('result'):
-        raise ValueError('no chart in the answer')
+        raise PriceError('no chart in the answer')
     return chart['result'][0]
 
 
-def parse_chart(body: bytes) -> list[Bar]:
-    """Yahoo's daily bars, dated in the exchange's own time. Leaves out empty
-    bars, and bars with volume 0 and four equal prices, which are no trading."""
+def _valid(o, h, l, c) -> bool:
+    return None not in (o, h, l, c) and min(o, h, l, c) > 0 and h >= l
+
+
+def parse_quotes(body: bytes) -> Quotes:
+    """Yahoo's daily bars, splits and dividends, dated in the exchange's own
+    time. Leaves out empty and impossible bars, and bars with volume 0 and four
+    equal prices, which are no trading. Prices keep 4 decimals."""
     result = _result(body)
     offset = result['meta'].get('gmtoffset', 0)
-    quote = result['indicators']['quote'][0]
+
+    def day_of(stamp: int) -> str:
+        return datetime.fromtimestamp(stamp + offset, timezone.utc).date().isoformat()
+
+    try:
+        quote = result['indicators']['quote'][0]
+    except (KeyError, IndexError, TypeError) as error:
+        raise PriceError('no prices in the chart') from error
     bars: dict[str, Bar] = {}
     for i, stamp in enumerate(result.get('timestamp') or []):
         o, h, l, c = (quote[k][i] for k in ('open', 'high', 'low', 'close'))
-        if None in (o, h, l, c):
+        if not _valid(o, h, l, c):
             continue
-        # Yahoo's floats carry noise such as 1215.8000001, so compare rounded prices.
-        o, h, l, c = (round(x, 2) for x in (o, h, l, c))
+        o, h, l, c = (round(x, DECIMALS) for x in (o, h, l, c))
         volume = int(quote['volume'][i] or 0)
         if volume == 0 and o == h == l == c:
             continue
-        day = datetime.fromtimestamp(stamp + offset, timezone.utc).date().isoformat()
+        day = day_of(stamp)
         bars[day] = Bar(day, o, h, l, c, volume)
-    return [bars[day] for day in sorted(bars)]
+    events = result.get('events') or {}
+    splits = sorted(
+        (day_of(s['date']), s['numerator'] / s['denominator'])
+        for s in (events.get('splits') or {}).values()
+        if s.get('numerator') and s.get('denominator')
+    )
+    dividends = sorted((day_of(d['date']), d['amount']) for d in (events.get('dividends') or {}).values())
+    return Quotes([bars[day] for day in sorted(bars)], splits, dividends)
+
+
+def parse_chart(body: bytes) -> list[Bar]:
+    return parse_quotes(body).bars
 
 
 def last_trade_time(body: bytes) -> int | None:
@@ -71,29 +114,55 @@ def last_trade_time(body: bytes) -> int | None:
     return _result(body)['meta'].get('regularMarketTime')
 
 
+def closes_on(bars: Sequence[Bar], sessions: Sequence[str]) -> list[float]:
+    """For an index or a rate: the last known close on each session. A session
+    before the first bar takes the first close."""
+    dates = [bar.date for bar in bars]
+    return [bars[max(bisect_right(dates, session) - 1, 0)].close for session in sessions]
+
+
 def nse_url(day: str) -> str:
+    """The NSE's daily file. It has another name up to 5 Jul 2024."""
+    if day <= LAST_OLD_NSE_FILE:
+        d = date.fromisoformat(day)
+        month = MONTHS[d.month - 1]
+        return (
+            'https://nsearchives.nseindia.com/content/historical/EQUITIES/'
+            f'{d.year}/{month}/cm{d.day:02d}{month}{d.year}bhav.csv.zip'
+        )
     return (
         'https://nsearchives.nseindia.com/content/cm/'
         f'BhavCopy_NSE_CM_0_0_0_{day.replace("-", "")}_F_0000.csv.zip'
     )
 
 
+def _old_date(text: str) -> str:
+    """03-NOV-2023 to 2023-11-03, with a fixed month table."""
+    day, month, year = text.strip().split('-')
+    return f'{year}-{MONTHS.index(month.upper()) + 1:02d}-{int(day):02d}'
+
+
 def parse_nse(body: bytes) -> dict[str, Bar]:
-    """The NSE's daily file: one bar per stock of series EQ."""
+    """The NSE's daily file, in either format: one bar per stock of series EQ."""
     with zipfile.ZipFile(io.BytesIO(body)) as archive:
         name = next(n for n in archive.namelist() if n.lower().endswith('.csv'))
         text = archive.read(name).decode('utf-8-sig')
+    reader = csv.DictReader(io.StringIO(text))
+    old = 'TckrSymb' not in (reader.fieldnames or [])
     bars = {}
-    for row in csv.DictReader(io.StringIO(text)):
-        if row.get('SctySrs', '').strip() != 'EQ' or row.get('Sgmt', 'CM').strip() != 'CM':
-            continue
-        symbol = row['TckrSymb'].strip()
-        bars[symbol] = Bar(
-            row['TradDt'].strip(),
-            float(row['OpnPric']),
-            float(row['HghPric']),
-            float(row['LwPric']),
-            float(row['ClsPric']),
-            int(float(row['TtlTradgVol'] or 0)),
-        )
+    for row in reader:
+        if old:
+            if row['SERIES'].strip() != 'EQ':
+                continue
+            symbol, day = row['SYMBOL'].strip(), _old_date(row['TIMESTAMP'])
+            prices = (row['OPEN'], row['HIGH'], row['LOW'], row['CLOSE'])
+            volume = row['TOTTRDQTY']
+        else:
+            if row['SctySrs'].strip() != 'EQ' or row.get('Sgmt', 'CM').strip() != 'CM':
+                continue
+            symbol, day = row['TckrSymb'].strip(), row['TradDt'].strip()
+            prices = (row['OpnPric'], row['HghPric'], row['LwPric'], row['ClsPric'])
+            volume = row['TtlTradgVol']
+        o, h, l, c = (round(float(p), DECIMALS) for p in prices)
+        bars[symbol] = Bar(day, o, h, l, c, int(float(volume or 0)))
     return bars

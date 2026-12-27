@@ -262,7 +262,7 @@ def closes_on(bars, sessions) -> list[float]       # index or rate: the last kno
 class PriceError(Exception)
 ```
 
-- [ ] **Step 1: Write the failing tests.** Build Yahoo's answer in the test: `chart(rows, splits={}, dividends={})` with `meta.gmtoffset` 19800 and timestamps at 09:15 in India.
+- [x] **Step 1: Write the failing tests.** Build Yahoo's answer in the test: `chart(rows, splits={}, dividends={})` with `meta.gmtoffset` 19800 and timestamps at 09:15 in India.
 
 ```python
 q = parse_quotes(chart(ROWS, splits={'2026-06-04': (3, 2)}, dividends={'2026-07-16': 2.0}))
@@ -276,11 +276,11 @@ self.assertEqual(closes_on([Bar('2026-01-30', 1, 1, 1, 7.5, 0)], ['2026-01-29', 
 ```
 
   Also: a bar with a missing value, a price of 0 or below, or a high below its low is left out. Yahoo's error answer, an empty result and an HTML page raise `PriceError`. In `test_http.py`: 30 requests make 29 pauses of 0.5 s, and a 404 raises `SourceError` with `status` 404 after one request.
-- [ ] **Step 2: Write `nse_day_old.csv`:** the header `SYMBOL,SERIES,OPEN,HIGH,LOW,CLOSE,LAST,PREVCLOSE,TOTTRDQTY,TOTTRDVAL,TIMESTAMP,TOTALTRADES,ISIN,` with the row `ALFA` / `EQ` above (`TIMESTAMP` is `03-NOV-2023`) and one `BETA` / `BE` row that must be ignored.
-- [ ] **Step 3: Run** `npm run test:engine`. Expected: FAIL, `cannot import name 'parse_quotes'`.
-- [ ] **Step 4: Implement.** `nse_url` uses the old name up to 5 Jul 2024 and the new one after. `parse_nse` tells the formats apart by the header. New columns: `TradDt`, `TckrSymb`, `SctySrs`, `OpnPric`, `HghPric`, `LwPric`, `ClsPric`, `TtlTradgVol`. Month names come from a fixed table. Round prices to 4 decimals. A date in `closes_on` before the first bar takes the first close.
-- [ ] **Step 5: Run again.** Expected: PASS.
-- [ ] **Step 6: Commit** `feat(phase-2): read splits, dividends and older NSE files`
+- [x] **Step 2: Write `nse_day_old.csv`:** the header `SYMBOL,SERIES,OPEN,HIGH,LOW,CLOSE,LAST,PREVCLOSE,TOTTRDQTY,TOTTRDVAL,TIMESTAMP,TOTALTRADES,ISIN,` with the row `ALFA` / `EQ` above (`TIMESTAMP` is `03-NOV-2023`) and one `BETA` / `BE` row that must be ignored.
+- [x] **Step 3: Run** `npm run test:engine`. Expected: FAIL, `cannot import name 'parse_quotes'`.
+- [x] **Step 4: Implement.** `nse_url` uses the old name up to 5 Jul 2024 and the new one after. `parse_nse` tells the formats apart by the header. New columns: `TradDt`, `TckrSymb`, `SctySrs`, `OpnPric`, `HghPric`, `LwPric`, `ClsPric`, `TtlTradgVol`. Month names come from a fixed table. Round prices to 4 decimals. A date in `closes_on` before the first bar takes the first close.
+- [x] **Step 5: Run again.** Expected: PASS.
+- [x] **Step 6: Commit** `feat(phase-2): read splits, dividends and older NSE files`
 
 ---
 
