@@ -92,7 +92,7 @@ export function sealFolder(o: { rawDir; outDir; passphrase: string; newPassphras
 export function unsealFolder(o: { dataDir; rawDir; passphrase: string }): Promise<{ files: string[] }>
 ```
 
-- [ ] **Step 1: Write `known.json`,** which pins the format for the scripts and, in Task 1.4, for the app. The bytes were made with Node 26 while writing this plan:
+- [x] **Step 1: Write `known.json`,** which pins the format for the scripts and, in Task 1.4, for the app. The bytes were made with Node 26 while writing this plan:
 
 ```json
 {
@@ -105,7 +105,7 @@ export function unsealFolder(o: { dataDir; rawDir; passphrase: string }): Promis
 }
 ```
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```ts
 import known from '../fixtures/crypto/known.json' with { type: 'json' }
@@ -126,10 +126,10 @@ test('opens a known file, and only under its own name', async () => {
   6. Without `record-2026-12.json` in the input it rejects with `record-2026-12 is published but missing here. Run unseal first.` Other missing names leave the manifest.
   7. `notes.json` in the input rejects with `Unknown data file: notes.json`. A passphrase under 16 characters rejects with `The passphrase needs at least 16 characters.`
   8. `unsealFolder` gives back the same JSON for every file. In a folder without a manifest it returns `{ files: [] }`.
-- [ ] **Step 3: Run** `npx vitest run scripts/seal.test.ts`. Expected: FAIL.
-- [ ] **Step 4: Implement** as in the master's "Encrypted files". Normalise the passphrase with `.normalize('NFC').trim()` on both sides. Write the new `.bin` files first, then the manifest through a temporary file and a rename, and delete old `.bin` files last. Never touch `.git`. Print names and sizes only.
-- [ ] **Step 5: Run again,** and `npm run example`. Expected: PASS, and `.data/` holds a manifest and 5 `.bin` files.
-- [ ] **Step 6: Commit** `feat(phase-1): encrypt the data files`
+- [x] **Step 3: Run** `npx vitest run scripts/seal.test.ts`. Expected: FAIL.
+- [x] **Step 4: Implement** as in the master's "Encrypted files". Normalise the passphrase with `.normalize('NFC').trim()` on both sides. Write the new `.bin` files first, then the manifest through a temporary file and a rename, and delete old `.bin` files last. Never touch `.git`. Print names and sizes only.
+- [x] **Step 5: Run again,** and `npm run example`. Expected: PASS, and `.data/` holds a manifest and 5 `.bin` files.
+- [x] **Step 6: Commit** `feat(phase-1): encrypt the data files`
 
 ---
 

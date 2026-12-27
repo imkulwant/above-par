@@ -1,0 +1,8 @@
+{
+  "passphrase": "above-par-example",
+  "salt": "AQEBAQEBAQEBAQEBAQEBAQ==",
+  "iterations": 600000,
+  "name": "latest",
+  "bytes": "AgICAgICAgICAgICWE07/05mk9mFbzQnGeXK+eUziGnywuvSzjcFEkiNoMaCL2SUHHh7PLKlDxCl7WA=",
+  "json": "{\"ok\":true}"
+}
