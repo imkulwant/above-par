@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -59,6 +59,38 @@ function securityMeta(): Plugin {
   }
 }
 
+/**
+ * Serves `.data/` at `/data/` on the development server, so `npm run dev`
+ * shows the example data or the last scan. Only the manifest and the
+ * encrypted files are answered; anything else is a 404.
+ */
+function serveData(): Plugin {
+  const ALLOWED = /^(manifest\.json|[a-z0-9-]+\.[0-9a-f]{16}\.bin)$/
+  return {
+    name: 'serve-data',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/data', (req, res) => {
+        const name = (req.url ?? '').split('?')[0]!.replace(/^\//, '')
+        const file = join('.data', name)
+        if (!ALLOWED.test(name) || !existsSync(file)) {
+          res.statusCode = 404
+          res.end('Not found')
+          return
+        }
+        res.setHeader(
+          'content-type',
+          name.endsWith('.json')
+            ? 'application/json'
+            : 'application/octet-stream',
+        )
+        res.setHeader('cache-control', 'no-cache')
+        res.end(readFileSync(file))
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, isPreview }) => {
   // The dev server stays at the root, so localhost:5173 just works. Builds and
@@ -67,6 +99,8 @@ export default defineConfig(({ command, isPreview }) => {
     command === 'build' || isPreview
       ? (process.env.BASE_PATH ?? PAGES_BASE)
       : '/'
+  // The base with RegExp characters escaped, for the caching rules below.
+  const escaped = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
   return {
     base,
@@ -112,14 +146,49 @@ export default defineConfig(({ command, isPreview }) => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,json}'],
           // iOS fetches startup images itself, not through the service worker.
-          globIgnores: ['icons/startup-*.png'],
+          // Data files are never precached: they change every trading day.
+          globIgnores: ['icons/startup-*.png', 'data/**'],
           // Relative to the service worker, so it follows the base.
           navigateFallback: 'index.html',
           cleanupOutdatedCaches: true,
+          // So the data of the very first visit is saved too. Updates still
+          // wait for a tap, because the new worker waits to be activated.
+          clientsClaim: true,
+          // Cache names start with `par-`, because all of Kul's apps share one
+          // origin. Each rule's pattern is a RegExp, not a function: the
+          // service worker gets a copy without the variables around it.
+          runtimeCaching: [
+            {
+              // GitHub Pages lets browsers keep a file for 10 minutes, so the
+              // manifest is fetched with no-cache, and the saved copy is used
+              // only when the network fails or is slower than 5 seconds.
+              urlPattern: new RegExp(`${escaped}data/manifest\\.json$`),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'par-manifest-v1',
+                networkTimeoutSeconds: 5,
+                fetchOptions: { cache: 'no-cache' },
+                cacheableResponse: { statuses: [200] },
+              },
+            },
+            {
+              // A hashed path never changes its content, so it is kept.
+              urlPattern: new RegExp(
+                `${escaped}data/[a-z0-9-]+\\.[0-9a-f]{16}\\.bin$`,
+              ),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'par-data-v1',
+                cacheableResponse: { statuses: [200] },
+                expiration: { maxEntries: 60, purgeOnQuotaError: true },
+              },
+            },
+          ],
         },
       }),
       spaFallback404(),
       securityMeta(),
+      serveData(),
     ],
     build: {
       // The CSP allows no data: URIs, so never inline assets into CSS or JS.

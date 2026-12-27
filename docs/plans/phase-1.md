@@ -142,7 +142,7 @@ test('opens a known file, and only under its own name', async () => {
 
 **Interfaces:** Produces `findLeaks(files: { path: string; bytes: Uint8Array }[], symbols: string[]): string[]`, run as `node scripts/scan-leaks.mjs <folder> [--symbols <folder with readable JSON>]`. It exits with 1 if it finds anything.
 
-- [ ] **Step 1: Write the failing tests.** Clean input gives `[]`. The others give exactly:
+- [x] **Step 1: Write the failing tests.** Clean input gives `[]`. The others give exactly:
 
 | Input | Result |
 | --- | --- |
@@ -152,9 +152,9 @@ test('opens a known file, and only under its own name', async () => {
 | `assets/a.js` with `"avgR": 0.08` | `assets/a.js: readable data` |
 | `assets/a.js` with `"ALFA","BETA"`, symbols `['ALFA','BETA']` | `assets/a.js: a list of stocks` |
 
-- [ ] **Step 2: Run,** see it fail, then implement. "Readable data" is a quoted key `symbol`, `signalDate`, `nseClose`, `avgR` or `timeQ` followed by a value. "A list of stocks" is two or more different symbols of at least three letters, each in quotes. A folder with `manifest.json` at its root is treated as `data/`. Skip `.git`.
-- [ ] **Step 3: Serve `.data/` in development.** Add a Vite plugin `serveData()` with `apply: 'serve'`, which answers `/data/<file>` from `.data/`, only for `manifest.json` and the `.bin` pattern, and 404 otherwise. `copy-data.mjs` copies `.data/` to `dist/data/`, and stops with "Run npm run example first." if there is none. The Playwright command becomes `npm run example && npm run build && node scripts/copy-data.mjs && node scripts/serve-pages.mjs`.
-- [ ] **Step 4: Set up the service worker** in `workbox`. The cache names start with `par-`, because all of Kul's apps share one origin. `escaped` is `base` with the RegExp characters escaped, as in `learn-swedish`:
+- [x] **Step 2: Run,** see it fail, then implement. "Readable data" is a quoted key `symbol`, `signalDate`, `nseClose`, `avgR` or `timeQ` followed by a value. "A list of stocks" is two or more different symbols of at least three letters, each in quotes. A folder with `manifest.json` at its root is treated as `data/`. Skip `.git`.
+- [x] **Step 3: Serve `.data/` in development.** Add a Vite plugin `serveData()` with `apply: 'serve'`, which answers `/data/<file>` from `.data/`, only for `manifest.json` and the `.bin` pattern, and 404 otherwise. `copy-data.mjs` copies `.data/` to `dist/data/`, and stops with "Run npm run example first." if there is none. The Playwright command becomes `npm run example && npm run build && node scripts/copy-data.mjs && node scripts/serve-pages.mjs`.
+- [x] **Step 4: Set up the service worker** in `workbox`. The cache names start with `par-`, because all of Kul's apps share one origin. `escaped` is `base` with the RegExp characters escaped, as in `learn-swedish`:
 
 ```ts
 globIgnores: ['icons/startup-*.png', 'data/**'],
@@ -168,8 +168,8 @@ runtimeCaching: [
 ```
 
   `no-cache` matters: GitHub Pages lets browsers keep a file for 10 minutes.
-- [ ] **Step 5: Run** `npm run verify`, then `grep -c "par-data-v1" dist/sw.js`. Expected: PASS and `1`.
-- [ ] **Step 6: Commit** `feat(phase-1): serve encrypted data and scan for leaks`
+- [x] **Step 5: Run** `npm run verify`, then `grep -c "par-data-v1" dist/sw.js`. Expected: PASS and `1`.
+- [x] **Step 6: Commit** `feat(phase-1): serve encrypted data and scan for leaks`
 
 ---
 

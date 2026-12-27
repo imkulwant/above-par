@@ -39,7 +39,8 @@ export default defineConfig({
   // that behaves like GitHub Pages (real 404s, no index fallback, a fixed
   // 10 minute cache), not by `vite preview`, which hides all of that.
   webServer: {
-    command: 'npm run build && node scripts/serve-pages.mjs',
+    command:
+      'npm run example && npm run build && node scripts/copy-data.mjs && node scripts/serve-pages.mjs',
     url: SITE,
     reuseExistingServer: !process.env.CI,
   },
