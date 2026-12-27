@@ -300,7 +300,7 @@ def agrees(yahoo: Bar, nse: Bar) -> bool                        # closes at most
 def on_sessions(bars, sessions) -> list[Bar | None]             # what follow needs
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 | Case | Expected |
 | --- | --- |
@@ -316,10 +316,10 @@ def on_sessions(bars, sessions) -> list[Bar | None]             # what follow ne
 | `agrees`: closes 100.5 and 100, then 100.51 and 100 | `True`, `False` |
 | `on_sessions` with bars on the 5th and 7th, sessions 5th to 7th | `[bar, None, bar]` |
 
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Volume is multiplied by the ratio and rounded down. The result of `fill_from_nse` is sorted by date. `real_bars` is only for stocks: the index has real days with volume 0.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-2): repair missing and false prices`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** Volume is multiplied by the ratio and rounded down. The result of `fill_from_nse` is sorted by date. `real_bars` is only for stocks: the index has real days with volume 0.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-2): repair missing and false prices`
 
 ---
 

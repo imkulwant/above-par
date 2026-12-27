@@ -11,10 +11,12 @@ import json
 import urllib.parse
 import zipfile
 from bisect import bisect_right
-from collections.abc import Callable, Sequence
+import math
+from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timezone
 from typing import NamedTuple
 
+from .calendar import Calendar
 from .http import SourceError
 from .types import Bar
 
@@ -22,6 +24,10 @@ YAHOO_HOSTS = ('https://query2.finance.yahoo.com', 'https://query1.finance.yahoo
 INDEX = '^NSEI'
 RATE = 'SEKINR=X'
 DECIMALS = 4
+# A session is thin when this share of the stocks that existed has no bar.
+THIN_SHARE = 0.1
+# Yahoo and the NSE agree when the closes are at most this far apart.
+AGREE_LIMIT = 0.005
 # The NSE renamed its daily file after this day.
 LAST_OLD_NSE_FILE = '2024-07-05'
 MONTHS = ('JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC')
@@ -166,3 +172,47 @@ def parse_nse(body: bytes) -> dict[str, Bar]:
         o, h, l, c = (round(float(p), DECIMALS) for p in prices)
         bars[symbol] = Bar(day, o, h, l, c, int(float(volume or 0)))
     return bars
+
+
+def real_bars(bars: Sequence[Bar], calendar: Calendar) -> list[Bar]:
+    """Only for stocks: drops volume 0 and every day that is not a session.
+    A bar with one price and volume is kept, because it is locked, not missing.
+    The index has real days with volume 0, so it does not use this."""
+    return [bar for bar in bars if bar.volume > 0 and calendar.is_session(bar.date)]
+
+
+def thin_sessions(by_symbol: Mapping[str, Sequence[Bar]], sessions: Sequence[str]) -> list[str]:
+    """Sessions where 10% or more of the stocks that already existed have no bar.
+    A stock counts from its first bar."""
+    firsts = {symbol: bars[0].date for symbol, bars in by_symbol.items() if bars}
+    dates = {symbol: {bar.date for bar in bars} for symbol, bars in by_symbol.items()}
+    thin = []
+    for session in sessions:
+        existing = [symbol for symbol, first in firsts.items() if first <= session]
+        lacking = sum(1 for symbol in existing if session not in dates[symbol])
+        if existing and lacking >= THIN_SHARE * len(existing) - 1e-9:
+            thin.append(session)
+    return thin
+
+
+def fill_from_nse(bars: Sequence[Bar], day: str, nse: Bar | None, splits: Sequence[tuple[str, float]]) -> list[Bar]:
+    """Adds the NSE's bar for a day Yahoo lacks. Yahoo's prices are adjusted for
+    later splits, so the NSE's are too: prices divided by, and volume multiplied
+    by, the splits after that day."""
+    if nse is None or any(bar.date == day for bar in bars):
+        return list(bars)
+    ratio = math.prod(r for date_, r in splits if date_ > day)
+    o, h, l, c = (round(x / ratio, DECIMALS) for x in (nse.open, nse.high, nse.low, nse.close))
+    added = Bar(day, o, h, l, c, math.floor(nse.volume * ratio))
+    return sorted([*bars, added], key=lambda bar: bar.date)
+
+
+def agrees(yahoo: Bar, nse: Bar) -> bool:
+    """The closes are at most 0.5% apart, measured from the NSE's close."""
+    return abs(yahoo.close - nse.close) <= AGREE_LIMIT * nse.close + 1e-9
+
+
+def on_sessions(bars: Sequence[Bar], sessions: Sequence[str]) -> list[Bar | None]:
+    """One entry per session, None where there is no bar: what follow needs."""
+    by_date = {bar.date: bar for bar in bars}
+    return [by_date.get(session) for session in sessions]

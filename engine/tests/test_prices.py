@@ -5,17 +5,23 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from swing.calendar import Calendar
 from swing.prices import (
     INDEX,
     RATE,
     PriceError,
+    agrees,
     chart_url,
     closes_on,
+    fill_from_nse,
     last_trade_time,
     nse_url,
+    on_sessions,
     parse_chart,
     parse_nse,
     parse_quotes,
+    real_bars,
+    thin_sessions,
 )
 from swing.types import Bar
 
@@ -149,3 +155,61 @@ class PricesTest(unittest.TestCase):
         self.assertEqual((INDEX, RATE), ('^NSEI', 'SEKINR=X'))
         self.assertIn('/chart/^NSEI?', chart_url(INDEX))
         self.assertIn('/chart/SEKINR=X?', chart_url(RATE))
+
+
+def b(day, close=100.0, volume=1000, o=None, h=None, l=None):
+    return Bar(day, o or close, h or close + 1, l or close - 1, close, volume)
+
+
+class RepairTest(unittest.TestCase):
+    def test_real_bars(self):
+        cal = Calendar.load()
+        kept = b('2026-01-05')
+        locked = Bar('2026-01-09', 50, 50, 50, 50, 300)
+        bars = [
+            kept,
+            Bar('2026-01-15', 100, 100, 100, 100, 0),  # a holiday, one price, volume 0
+            Bar('2026-01-16', 100, 102, 98, 101, 0),  # volume 0 and four different prices
+            locked,  # locked, not missing
+            b('2026-11-08'),  # the Diwali session, with volume
+        ]
+        self.assertEqual(real_bars(bars, cal), [kept, locked])
+
+    def test_thin_sessions(self):
+        sessions = ['2026-01-05', '2026-01-06', '2026-01-07']
+
+        def stocks(count):
+            by = {f'S{i}': [b('2026-01-05'), b('2026-01-07')] for i in range(count)}  # all lack the 6th
+            by['S0'] = [b('2026-01-02'), b('2026-01-07')]  # one also lacks the 5th
+            return by
+
+        self.assertEqual(thin_sessions(stocks(10), sessions), ['2026-01-05', '2026-01-06'])  # 10% is thin
+        self.assertEqual(thin_sessions(stocks(11), sessions), ['2026-01-06'])
+
+    def test_a_stock_that_starts_later_lacks_nothing(self):
+        sessions = ['2026-01-05', '2026-01-06']
+        by = {f'S{i}': [b('2026-01-05'), b('2026-01-06')] for i in range(9)}
+        by['NEW'] = [b('2026-01-06')]  # listed on the 6th
+        self.assertEqual(thin_sessions(by, sessions), [])
+
+    def test_fill_from_nse_scales_by_later_splits_only(self):
+        bars = [b('2026-01-30', 2480), b('2026-02-02', 2490)]
+        nse = Bar('2026-02-01', 3785.5, 3804.9, 3695, 3729, 610655)
+        filled = fill_from_nse(bars, '2026-02-01', nse, [('2025-05-02', 2), ('2026-06-04', 1.5)])
+        self.assertEqual([x.date for x in filled], ['2026-01-30', '2026-02-01', '2026-02-02'])
+        added = filled[1]
+        self.assertEqual((added.close, added.open, added.volume), (2486.0, 2523.6667, 915982))
+
+    def test_fill_from_nse_changes_nothing_when_not_needed(self):
+        bars = [b('2026-02-01', 2480)]
+        nse = Bar('2026-02-01', 3785.5, 3804.9, 3695, 3729, 610655)
+        self.assertEqual(fill_from_nse(bars, '2026-02-01', nse, []), bars)
+        self.assertEqual(fill_from_nse([b('2026-01-30')], '2026-02-01', None, []), [b('2026-01-30')])
+
+    def test_agrees(self):
+        self.assertTrue(agrees(b('d', 100.5), b('d', 100)))
+        self.assertFalse(agrees(b('d', 100.51), b('d', 100)))
+
+    def test_on_sessions(self):
+        fifth, seventh = b('2026-01-05'), b('2026-01-07')
+        self.assertEqual(on_sessions([fifth, seventh], ['2026-01-05', '2026-01-06', '2026-01-07']), [fifth, None, seventh])
