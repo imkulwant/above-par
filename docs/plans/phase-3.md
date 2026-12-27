@@ -291,8 +291,8 @@ def main() -> int                                                               
   - `score_cases.json` always holds a fitted C, also when C lost: `{ model, cases }` with 20 invented rows and scikit-learn's chances, in the shape of Task 4.1.
   - Write numbers with 10 significant digits, keys in the order of the master plan, and a line break at the end.
 - [x] **Step 3: Before the first real run, commit everything.** The choice must be fixed in git before 2026 is seen: `feat(phase-3): fix the choice before looking at 2026`. The two files in `engine/model/` do not exist yet, so `test_model.py` skips with that reason until step 4.
-- [ ] **Step 4: Run it once** with the real data, `PYTHONPATH=engine engine/.venv/bin/python -m research.choose`, then `npm run verify`. Expected: PASS, no test skipped.
-- [ ] **Step 5: Commit** `feat(phase-3): write the model`
+- [x] **Step 4: Run it once** with the real data, `PYTHONPATH=engine engine/.venv/bin/python -m research.choose`, then `npm run verify`. Expected: PASS, no test skipped.
+- [x] **Step 5: Commit** `feat(phase-3): write the model`
 
 ---
 

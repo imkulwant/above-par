@@ -15,6 +15,7 @@
   - Task 3.1 done. The frozen cache: `asOf` 2026-12-24, fingerprint `6f93bc434e8046d9277b23c6bbbe7f61da64c8a2f2a948d9b84d00e08eba1ad6`. 496 stocks from 2017-01-02, the seven expected sessions filled from the NSE file, 62 fills left out because they were on another scale than Yahoo (`docs/DECISIONS.md`, row 9). Keep `.research/` until the next training.
   - Task 3.2 done: 878,901 rows of 489 stocks, signal days 2017-10-24 to 2026-12-23. The probe check passes: profit rate at 20 sessions 46.5% at 0.1112% per side, all years, against 46.8% in the spec and 46.4% in the plan's table.
   - Tasks 3.3 to 3.5 done. Task 3.5 found no clearly better exit: at 20 sessions, moving the stop to the fill makes 0.011R less per trade, and a trailing stop 0.023R less, both with the whole 95% range below 0. The rule stays `swing-v1`.
+  - Task 3.6 done. The choice was committed first (`feat(phase-3): fix the choice before looking at 2026`), then 2026 was opened once, on 2026-12-27. No method passed all three tests on 2020 to 2025, so the model is method B with `beatsPar: false`. In 2026, B's log loss at 20 sessions was 1.0607 against par's 1.0603.
 
 ## Known issues and open items
 
