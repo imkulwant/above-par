@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetDb } from '../../test/db'
 import { db } from '../db'
 import { getSetting, setSetting } from '../repositories/settings'
@@ -24,7 +24,15 @@ const parsed = (text: string): Backup => {
   return result.backup
 }
 
-beforeEach(resetDb)
+beforeEach(async () => {
+  // setSetting stamps the real time, so the clock is fixed at NOW.
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(NOW)
+  await resetDb()
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 describe('backup', () => {
   it('names and builds a backup', async () => {
