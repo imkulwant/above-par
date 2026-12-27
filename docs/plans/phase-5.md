@@ -158,7 +158,7 @@ export function shareAbove(timeQ: readonly number[], x: number): number   // sha
 export function compareChances(a: Chance, b: Chance): number              // best first
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 const timeQ = [-0.95, -0.62, -0.41, -0.22, -0.05, 0.1, 0.28, 0.47, 0.7, 0.98, 1.45]
@@ -185,10 +185,10 @@ test('sorts by chance, then by average result', () => {
 })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/odds.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** `timeQ[i]` is the `i × 10`th percentile. Interpolate linearly between neighbours. `profit = target + time × shareAbove(timeQ, costR)`. `par` uses the same formula, the par odds and the **same** `costR`. The range is `profit ± 1.64 × se`, limited to 0 and 1.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): turn odds and costs into a chance`
+- [x] **Step 2: Run** `npx vitest run src/domain/odds.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** `timeQ[i]` is the `i × 10`th percentile. Interpolate linearly between neighbours. `profit = target + time × shareAbove(timeQ, costR)`. `par` uses the same formula, the par odds and the **same** `costR`. The range is `profit ± 1.64 × se`, limited to 0 and 1.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-5): turn odds and costs into a chance`
 
 ---
 
