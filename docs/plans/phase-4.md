@@ -81,16 +81,16 @@ def pick(rows: list[dict], par: dict[str, dict], signal_date: str, entry_date: s
 
 Items look like `{ "symbol", "company", "purpose", "bm_desc", "date": "12-Jan-2027" }`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. `12-Jan-2027` becomes `2027-01-12`. Month names are read from a fixed table, not from the computer's language.
   2. "Financial Results", "Financial Results/Dividend" and "Financial Results/Other business matters" count. "Dividend", "Fund Raising" and "Other business matters" do not.
   3. Two meetings for one stock: the earliest that is not before `today`. A past date is dropped.
   4. An HTML page, a list without the expected keys, or an empty list raises `EventsError`.
   5. In Vitest, as a check of Task 1.1 that may pass at once: `LatestSchema` refuses a file without `resultsChecked`, and `PricesSchema` accepts a row with and without `leftOn`.
-- [ ] **Step 2: Run** `npm run test:engine && npx vitest run src/domain/contract.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Never estimate a date.
-- [ ] **Step 4: Run both again,** and `npm run check:data -- fixtures/contract`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-4): read announced result dates`
+- [x] **Step 2: Run** `npm run test:engine && npx vitest run src/domain/contract.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** Never estimate a date.
+- [x] **Step 4: Run both again,** and `npm run check:data -- fixtures/contract`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-4): read announced result dates`
 
 ---
 

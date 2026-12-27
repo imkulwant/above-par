@@ -7,6 +7,7 @@ import record from '../../fixtures/contract/record-2026-12.json'
 import {
   LatestSchema,
   ManifestSchema,
+  PricesSchema,
   ProbeSchema,
   RecordSchema,
   schemaFor,
@@ -94,4 +95,20 @@ test('a manifest names each file by its hashed path', () => {
   expect(
     ManifestSchema.safeParse({ ...manifest, salt: 'c2FsdA==' }).success,
   ).toBe(false)
+})
+
+test('latest says whether the result dates were read', () => {
+  const without: Record<string, unknown> = structuredClone(latest)
+  delete without.resultsChecked
+  expect(LatestSchema.safeParse(without).success).toBe(false)
+  expect(LatestSchema.safeParse(latest).success).toBe(true)
+})
+
+test('a price row may say when its stock left the index', () => {
+  const row = structuredClone(prices.rows[0]!)
+  expect(PricesSchema.safeParse({ rows: [row] }).success).toBe(true)
+  expect(
+    PricesSchema.safeParse({ rows: [{ ...row, leftOn: '2026-12-01' }] })
+      .success,
+  ).toBe(true)
 })

@@ -1,0 +1,58 @@
+[
+  {
+    "symbol": "ALFA",
+    "company": "Alfa Industries Limited",
+    "purpose": "Financial Results",
+    "bm_desc": "To consider and approve the financial results",
+    "date": "12-Jan-2027"
+  },
+  {
+    "symbol": "ALFA",
+    "company": "Alfa Industries Limited",
+    "purpose": "Financial Results/Dividend",
+    "bm_desc": "Results and an interim dividend",
+    "date": "20-Apr-2027"
+  },
+  {
+    "symbol": "BETA",
+    "company": "Beta Foods Limited",
+    "purpose": "Dividend",
+    "bm_desc": "To consider an interim dividend",
+    "date": "14-Jan-2027"
+  },
+  {
+    "symbol": "GAMA",
+    "company": "Gama Power Limited",
+    "purpose": "Financial Results/Other business matters",
+    "bm_desc": "Results and other matters",
+    "date": "28-Jan-2027"
+  },
+  {
+    "symbol": "DELT",
+    "company": "Delta Steel Limited",
+    "purpose": "Fund Raising",
+    "bm_desc": "To consider raising funds",
+    "date": "15-Jan-2027"
+  },
+  {
+    "symbol": "EPSI",
+    "company": "Epsilon Bank Limited",
+    "purpose": "Financial Results",
+    "bm_desc": "Results",
+    "date": "05-Jan-2027"
+  },
+  {
+    "symbol": "EPSI",
+    "company": "Epsilon Bank Limited",
+    "purpose": "Financial Results",
+    "bm_desc": "Results",
+    "date": "18-Jan-2027"
+  },
+  {
+    "symbol": "ZETA",
+    "company": "Zeta Motors Limited",
+    "purpose": "Other business matters",
+    "bm_desc": "Other matters",
+    "date": "13-Jan-2027"
+  }
+]
