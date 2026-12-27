@@ -181,7 +181,7 @@ class Calendar:
     def without(self, days: Iterable[str]) -> 'Calendar'  # for a holiday found by the nightly job
 ```
 
-- [ ] **Step 1: Write `holidays.json`** with exactly these lists
+- [x] **Step 1: Write `holidays.json`** with exactly these lists
 
 ```text
 officialUntil   2027-12-31
@@ -204,7 +204,7 @@ shortSessions   2017-10-19 2018-11-07 2019-10-27 2020-11-14 2021-11-04 2022-10-2
 
   In the file, dates are written in full, grouped as `{ "officialUntil", "sources", "holidays": [], "extraSessions": [], "shortSessions": [] }`. Holidays on a Saturday or Sunday are left out. The dates up to 2025 come from the data: Yahoo has no prices on them, and the NSE has no daily file. A short session is a Diwali session or one of the two short test sessions of 2024. It never counts, on any weekday.
 
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 ```python
 cal = Calendar.load()
@@ -236,10 +236,10 @@ def test_a_late_holiday(self):
 ```
 
   `test_calendar_horizon.py` is the only test that reads the real clock, because the spec asks for it: `official_left(today)` must be at least 10. Its message is "Add next year's NSE holidays to engine/data/holidays.json. The circular is normally published in December."
-- [ ] **Step 3: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.calendar'`.
-- [ ] **Step 4: Implement.** `last_ended` refuses a time without a time zone with `ValueError`. `load` raises `ValueError` for a date listed twice or in two lists.
-- [ ] **Step 5: Run again.** Expected: PASS.
-- [ ] **Step 6: Commit** `feat(phase-2): add the NSE calendar for 2017 to 2027`
+- [x] **Step 3: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.calendar'`.
+- [x] **Step 4: Implement.** `last_ended` refuses a time without a time zone with `ValueError`. `load` raises `ValueError` for a date listed twice or in two lists.
+- [x] **Step 5: Run again.** Expected: PASS.
+- [x] **Step 6: Commit** `feat(phase-2): add the NSE calendar for 2017 to 2027`
 
 ---
 
