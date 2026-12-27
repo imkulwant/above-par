@@ -214,7 +214,7 @@ export function parNotice(market: MarketInfo): string | null      // null when t
 export function averageNotice(avgR: number): string | null        // null from 0 upwards
 ```
 
-- [ ] **Step 1: Write the failing tests.** `resident` and `nri` are the first two cases of `fixtures/costs/cases.json`.
+- [x] **Step 1: Write the failing tests.** `resident` and `nri` are the first two cases of `fixtures/costs/cases.json`.
 
 ```ts
 const plan = { limit: 1012.5, stop: 950, target: 1075, atr: 25, hold: 20 as const }
@@ -255,10 +255,10 @@ expect(averageNotice(-0.0504)).toBe('At your costs, trades like this lose 0.05R 
 expect(averageNotice(0)).toBeNull()
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/sizing.test.ts src/domain/planView.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** `lossAtStop = shares × (limit − stop) + tradeCosts at sellPrice = stop`. Find the largest whole number that keeps rules 1 to 3 of the spec. The loss grows with the number of shares, so search by halving. `limitedBy` names the rule that stops one more share, in the order loss, position, cash. With a given `shares`, `planView` uses it for everything. Without it, `chanceShares` is used for `costR` and the chance, and `size.shares` (or `chanceShares` when that is 0) for amounts.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): work out shares and the full plan`
+- [x] **Step 2: Run** `npx vitest run src/domain/sizing.test.ts src/domain/planView.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** `lossAtStop = shares × (limit − stop) + tradeCosts at sellPrice = stop`. Find the largest whole number that keeps rules 1 to 3 of the spec. The loss grows with the number of shares, so search by halving. `limitedBy` names the rule that stops one more share, in the order loss, position, cash. With a given `shares`, `planView` uses it for everything. Without it, `chanceShares` is used for `costR` and the chance, and `size.shares` (or `chanceShares` when that is 0) for amounts.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-5): work out shares and the full plan`
 
 ---
 
