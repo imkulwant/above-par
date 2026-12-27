@@ -520,13 +520,13 @@ PASS  TCS: Yahoo and the NSE agree on 1 Feb 2026 after filling, and every gap ov
 
 Nothing in the code waits for this. The chances hold for every account, because the rule waits until session 3. The answers decide which costs you type in Phase 5, and whether the app's exit advice can be followed at your broker.
 
-- [ ] The agent asks Kul to send these questions to the broker:
+- [x] ~~The agent asks Kul to send these questions to the broker:~~ Dropped by Kul, `docs/DECISIONS.md` row 8.
   1. Which account type do I have: resident, NRE or NRO, PIS or non-PIS?
   2. If I buy a share for delivery on Monday, on which day may I sell it first?
   3. Can I place a standing sell order with a stop and a target (GTT OCO) on shares I bought the day before, and does it work before they are delivered?
   4. Is DDPI active, so a sale needs no extra approval on the day?
   5. What do you charge for one delivery purchase and one sale: commission in % or fixed, lowest and highest, GST, DP charge, currency exchange, custody per year?
-- [ ] The agent writes only two answers in `docs/DECISIONS.md`: the first day a bought share may be sold, and whether standing sell orders work. The account type and the charges stay with Kul, because the file is public. If the answer to question 2 is later than session 3, stop: the rule would then promise exits that Kul cannot make.
+- [x] Dropped with the questions. ~~The agent writes only two answers in `docs/DECISIONS.md`: the first day a bought share may be sold, and whether standing sell orders work. The account type and the charges stay with Kul, because the file is public. If the answer to question 2 is later than session 3, stop: the rule would then promise exits that Kul cannot make.~~
 
 ---
 

@@ -9,10 +9,9 @@
   - First run on GitHub on 2026-12-27 (run 52159254541): all six sources answered GitHub's servers, 25 of 25 stocks, NSE check 25 of 25 within 0.5%, Yahoo's last trade 15:38 India time.
   - Step 4: Kul reported that More → Data shows the published data with Yahoo and NSE prices. The report did not say whether both devices were checked.
   - Still open: Steps 5, 6 and 8. Watch three trading sessions from Mon 2026-12-28, with one extra run at about 16:45 India time, record the outcome in `docs/DECISIONS.md`, and commit. Task 1.9 is only needed if Yahoo refuses GitHub on all three days.
-- Phase 2 started before Phase 1 was accepted, on Kul's instruction (`docs/DECISIONS.md`, row 6), and is done on 2026-12-27 except Task 2.10.
+- Phase 2 started before Phase 1 was accepted, on Kul's instruction (`docs/DECISIONS.md`, row 6), and is done on 2026-12-27. Task 2.10 (the broker questions) was dropped by Kul (`docs/DECISIONS.md`, row 8).
   - Acceptance checked the same day: 71 engine tests with the 29 rule cases, `npm run check:prices` six PASS lines, 31 breaks with a reason and a source, the engine tests pass in a clean virtual environment, nothing from `.research/` in git, `npm run verify`, and the 25-stock job from scratch (25 of 25, NSE check 25 of 25 within 0.5%).
-  - Open for Kul: the five broker questions of Task 2.10. Only two answers go into `docs/DECISIONS.md`: the first day a bought share may be sold, and whether standing sell orders work.
-- Next: Kul's go-ahead for Phase 3.
+- Phase 3: Kul gave the go-ahead on 2026-12-27.
 
 ## Known issues and open items
 
