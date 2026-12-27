@@ -1,0 +1,29 @@
+{
+  "chart": {
+    "result": [
+      {
+        "meta": {
+          "currency": "INR",
+          "symbol": "ALFA.NS",
+          "regularMarketTime": 1798106400,
+          "gmtoffset": 19800,
+          "timezone": "IST",
+          "exchangeTimezoneName": "Asia/Kolkata"
+        },
+        "timestamp": [1797911100, 1797997500, 1798083900],
+        "indicators": {
+          "quote": [
+            {
+              "open": [1210.0, null, 1228.0],
+              "high": [1222.5, null, 1240.0],
+              "low": [1205.1, null, 1221.3],
+              "close": [1215.8000001, null, 1234.5],
+              "volume": [412000, null, 455000]
+            }
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

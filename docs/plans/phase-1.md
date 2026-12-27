@@ -272,7 +272,7 @@ def signal_day(last_dates: Sequence[str]) -> str               # the most common
 def run(raw: Path, now: datetime, get: Callable[[str], bytes]) -> int
 ```
 
-- [ ] **Step 1: Write the failing tests,** with `sleep` and the network replaced:
+- [x] **Step 1: Write the failing tests,** with `sleep` and the network replaced:
 
 ```python
 self.assertEqual(nse_url('2026-12-24'), 'https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv.zip')
@@ -290,8 +290,8 @@ self.assertEqual(signal_day(['2026-12-24', '2026-12-23', '2026-12-24']), '2026-1
   4. With the NSE down, every `nseClose` is null and it returns 0.
   5. With 8 of 25 stocks missing it returns 1 and writes nothing. With 7 it publishes.
   6. The output contains no symbol and no price.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Copy the host order of `yahoo_get` from `../day-trader-skill/trader-scanner/scan.py` (query2, then query1) and name the source in the header. The 25 symbols are a constant `PROBE` in `scan.py`, because a fixed list of large companies says nothing about chances: RELIANCE, TCS, HDFCBANK, ICICIBANK, INFY, SBIN, BHARTIARTL, ITC, LT, HINDUNILVR, KOTAKBANK, AXISBANK, BAJFINANCE, MARUTI, ASIANPAINT, SUNPHARMA, TITAN, ULTRACEMCO, NESTLEIND, WIPRO, NTPC, POWERGRID, ONGC, TATASTEEL, HCLTECH. Also request each other source once and record only whether it answered:
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** Copy the host order of `yahoo_get` from `../day-trader-skill/trader-scanner/scan.py` (query2, then query1) and name the source in the header. The 25 symbols are a constant `PROBE` in `scan.py`, because a fixed list of large companies says nothing about chances: RELIANCE, TCS, HDFCBANK, ICICIBANK, INFY, SBIN, BHARTIARTL, ITC, LT, HINDUNILVR, KOTAKBANK, AXISBANK, BAJFINANCE, MARUTI, ASIANPAINT, SUNPHARMA, TITAN, ULTRACEMCO, NESTLEIND, WIPRO, NTPC, POWERGRID, ONGC, TATASTEEL, HCLTECH. Also request each other source once and record only whether it answered:
 
 | Name in `sources` | Address |
 | --- | --- |
@@ -303,8 +303,8 @@ self.assertEqual(signal_day(['2026-12-24', '2026-12-23', '2026-12-24']), '2026-1
 | `nse_results` | `https://www.nseindia.com/api/event-calendar`. On 26 Dec 2026 it redirected to `www.nseindia.in`, so follow redirects. |
 
   Print one line per source with its status and seconds, then the time of Yahoo's last trade (`meta.regularMarketTime`) and the time of reading, both in Indian time, then `NSE check: 25 of 25 within 0.5%`.
-- [ ] **Step 4: Run the tests** (PASS), then `rm -rf .data && npm run scan` once with a passphrase of your own in `.env`. `.data/` still holds the example files under another passphrase, and `seal.mjs` refuses to mix them. `npm run example` brings them back. Expected: 25 rows, and `NSE check: 25 of 25 within 0.5%`.
-- [ ] **Step 5: Commit** `feat(phase-1): fetch 25 stocks and measure the sources`
+- [x] **Step 4: Run the tests** (PASS), then `rm -rf .data && npm run scan` once with a passphrase of your own in `.env`. `.data/` still holds the example files under another passphrase, and `seal.mjs` refuses to mix them. `npm run example` brings them back. Expected: 25 rows, and `NSE check: 25 of 25 within 0.5%`.
+- [x] **Step 5: Commit** `feat(phase-1): fetch 25 stocks and measure the sources`
 
 ---
 
