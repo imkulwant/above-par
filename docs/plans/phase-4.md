@@ -56,16 +56,16 @@ def plan_id(entry_date: str, symbol: str, hold: int) -> str
 def pick(rows: list[dict], par: dict[str, dict], signal_date: str, entry_date: str) -> list[dict]
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. `cost_r(1012.5, 25)` is 0.06075.
   2. With the odds and par of Task 5.3 (`timeQ` −0.95 … 1.45), a cost of 0.06075 gives `profit` 0.472065 and `par` 0.453337. A cost of 0.051172 gives 0.473789, the number the app's own test expects.
   3. 12 rows give 50 plans: ranks 1 to 10 for each holding time, all `waiting`, with ids such as `2027-01-12-ALFA-20`.
   4. Equal chances: the higher `avgR` minus cost comes first, then the symbol from A to Z.
   5. A row with `oldSignalDate` is never picked.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** `profit` and `par` have 4 decimals. Rank before rounding them.
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-4): pick the top 10 for each holding time`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** `profit` and `par` have 4 decimals. Rank before rounding them.
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-4): pick the top 10 for each holding time`
 
 ---
 
