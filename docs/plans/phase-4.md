@@ -25,17 +25,17 @@
 - Consumes: `model.json`.
 - Produces: `score(model, setups, values) -> dict[str, dict]`, as in the master plan.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. Method A gives par for all five holding times, whatever the setups are.
   2. Method B with `breakout_20d` (`n` 300, target 0.36) and `reclaim_ma20` (`n` 100, target 0.32) gives target 0.35. `stop`, `time`, `avgR`, `se` and each point of `timeQ` are averaged the same way. `n` is not in the result.
   3. Method B without a setup gives par.
   4. Method C with all coefficients and intercepts 0 gives three equal chances. With `avgRByClass` 1.4, −1.05 and 0.1, `avgR` is 0.15.
   5. Every case in `score_cases.json` matches to 6 decimals.
   6. Very large inputs do not overflow: the three chances still add up to 1.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.score'`.
-- [ ] **Step 3: Implement** with `math` only. Subtract the largest value before the softmax.
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-4): score a stock with the model`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.score'`.
+- [x] **Step 3: Implement** with `math` only. Subtract the largest value before the softmax.
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-4): score a stock with the model`
 
 ---
 
