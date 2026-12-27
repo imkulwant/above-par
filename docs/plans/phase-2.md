@@ -532,12 +532,12 @@ Nothing in the code waits for this. The chances hold for every account, because 
 
 ## Phase 2 is done when
 
-- [ ] All rule tests pass, including gaps, stop and target on one day, a split, a missing session, and a limit filled during the day: `npm run test:engine`, 29 cases in `fixtures/rule/cases.json`.
-- [ ] With real prices, 15 Jan 2026 is dropped, 1 Feb 2026 is filled from the NSE file, and no trade crosses the `VEDL`, `TMPV` or `TRENT` break: `npm run check:prices` lines 1 to 4.
-- [ ] Setups match the skill's own output on the same prices: `test_same_as_the_skill`, and `npm run check:prices` line 5.
-- [ ] Every known price break has a kind, a reason and a source: `python3 -c "import json; b=json.load(open('engine/data/breaks.json')); print(len(b), all(x['why'] and x['source'] for x in b))"` prints `31 True`.
-- [ ] The engine needs only the standard library: `python3 -m venv /tmp/par-clean && PYTHONPATH=engine /tmp/par-clean/bin/python -m unittest discover -s engine/tests -t engine` passes.
-- [ ] No real price is in the repository: `git ls-files | grep -c '^\.research'` prints `0`.
-- [ ] `npm run verify` passes, and the 25-stock job of Phase 1 still works: `rm -rf .data && npm run scan`.
-- [ ] Kul has the broker's answers, or `docs/PROGRESS.md` lists them as open.
-- [ ] Update `docs/PROGRESS.md`, commit `docs(phase-2): record progress`, and stop for Kul's go-ahead.
+- [x] All rule tests pass, including gaps, stop and target on one day, a split, a missing session, and a limit filled during the day: `npm run test:engine`, 29 cases in `fixtures/rule/cases.json`.
+- [x] With real prices, 15 Jan 2026 is dropped, 1 Feb 2026 is filled from the NSE file, and no trade crosses the `VEDL`, `TMPV` or `TRENT` break: `npm run check:prices` lines 1 to 4.
+- [x] Setups match the skill's own output on the same prices: `test_same_as_the_skill`, and `npm run check:prices` line 5.
+- [x] Every known price break has a kind, a reason and a source: `python3 -c "import json; b=json.load(open('engine/data/breaks.json')); print(len(b), all(x['why'] and x['source'] for x in b))"` prints `31 True`.
+- [x] The engine needs only the standard library: `python3 -m venv /tmp/par-clean && PYTHONPATH=engine /tmp/par-clean/bin/python -m unittest discover -s engine/tests -t engine` passes.
+- [x] No real price is in the repository: `git ls-files | grep -c '^\.research'` prints `0`.
+- [x] `npm run verify` passes, and the 25-stock job of Phase 1 still works: `rm -rf .data && npm run scan`.
+- [x] Kul has the broker's answers, or `docs/PROGRESS.md` lists them as open.
+- [x] Update `docs/PROGRESS.md`, commit `docs(phase-2): record progress`, and stop for Kul's go-ahead.
