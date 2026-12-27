@@ -17,6 +17,7 @@
   - Tasks 3.3 to 3.5 done. Task 3.5 found no clearly better exit: at 20 sessions, moving the stop to the fill makes 0.011R less per trade, and a trailing stop 0.023R less, both with the whole 95% range below 0. The rule stays `swing-v1`.
   - Task 3.6 done. The choice was committed first (`feat(phase-3): fix the choice before looking at 2026`), then 2026 was opened once, on 2026-12-27. No method passed all three tests on 2020 to 2025, so the model is method B with `beatsPar: false`. In 2026, B's log loss at 20 sessions was 1.0607 against par's 1.0603.
   - Task 3.7 done. The replay check failed: 17,376 checks of open trades, and the predicted chance of a profit was 2 to 8 points below what happened, more than 5 points in four tenths. The algorithm was not adjusted. Kul decides in Task 3.9 whether Phase 6 shows updated chances.
+  - Task 3.8 done: `npm run research` wrote `engine/model/REPORT.md` and `backtest.json`, and two runs gave the same bytes. Next: Task 3.9, Kul's decision.
 
 ## Known issues and open items
 

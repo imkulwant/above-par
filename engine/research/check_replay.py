@@ -63,13 +63,13 @@ def _checks(symbol, quotes, sessions) -> list[tuple]:
     return out
 
 
-def main() -> int:
+def measure(folder) -> dict:
     import numpy as np
 
-    from research.download import FOLDER, load
+    from research.download import load
     from research.walkforward import tenths
 
-    quotes, _, sessions = load(FOLDER)
+    quotes, _, sessions = load(folder)
     jobs = [(symbol, quotes[symbol], sessions) for symbol in sorted(quotes)]
     with multiprocessing.get_context('spawn').Pool(os.cpu_count()) as pool:
         parts = pool.starmap(_checks, jobs, chunksize=1)
@@ -77,16 +77,22 @@ def main() -> int:
     predicted = np.array([c[2] for c in checks])
     won = np.array([c[3] for c in checks])
     groups = tenths(predicted, won)
-    ok = all(abs(p - a) <= LIMIT for _, p, a in groups)
-    result = {'checks': len(checks), 'runs': RUNS, 'tenths': groups, 'withinFivePoints': ok,
-              'byAfter': {str(a): int(sum(1 for c in checks if c[1] == a)) for a in AFTER}}
+    return {'checks': len(checks), 'runs': RUNS, 'from': YEARS[0], 'to': YEARS[1], 'tenths': groups,
+            'withinFivePoints': all(abs(p - a) <= LIMIT for _, p, a in groups),
+            'byAfter': {str(a): int(sum(1 for c in checks if c[1] == a)) for a in AFTER}}
+
+
+def main() -> int:
+    from research.download import FOLDER
+
+    result = measure(FOLDER)
     (FOLDER / 'check_replay.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(f'{len(checks)} checks of open trades, {YEARS[0]} to {YEARS[1]}, {RUNS} runs each')
+    print(f'{result["checks"]} checks of open trades, {YEARS[0]} to {YEARS[1]}, {RUNS} runs each')
     print('| Tenth | Trades | Predicted | Actual |')
-    for n, (count, p, a) in enumerate(groups, start=1):
+    for n, (count, p, a) in enumerate(result['tenths'], start=1):
         print(f'| {n} | {count} | {p:.1%} | {a:.1%} |')
-    print(f'{"PASS" if ok else "FAIL"} every tenth within 5 points')
-    return 0 if ok else 1
+    print(f'{"PASS" if result["withinFivePoints"] else "FAIL"} every tenth within 5 points')
+    return 0 if result['withinFivePoints'] else 1
 
 
 if __name__ == '__main__':

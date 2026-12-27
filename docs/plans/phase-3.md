@@ -400,9 +400,9 @@ def history():
 8. **What this cannot say.** Today's 500 members are used for all years, so companies that failed or left are missing, and real results would be somewhat worse. Dividends are ignored. 2026 was partly known. Taxes on profit are not included.
 9. **How to repeat it:** `asOf`, fingerprint, config key, package versions, and the earliest date for the next training, three months after `asOf`.
 
-- [ ] **Step 1: Write the failing tests** with invented results: both versions of the answer. 16 rows in the cost table. No symbol of the stock list in the text. No "safe", "sure", "guaranteed" or "winner". The same input gives the same bytes: the report holds no time of day and no running time. `backtest.json` has five rows. With a new fingerprint, a normal run raises `HoldoutError`, while `--retrain` succeeds, keeps `method` and `beatsPar`, and leaves `holdout-2026.json` byte-identical.
-- [ ] **Step 2: Run** `npm run test:research` (FAIL), **implement,** and run again. Expected: PASS.
-- [ ] **Step 3: Run it twice**
+- [x] **Step 1: Write the failing tests** with invented results: both versions of the answer. 16 rows in the cost table. No symbol of the stock list in the text. No "safe", "sure", "guaranteed" or "winner". The same input gives the same bytes: the report holds no time of day and no running time. `backtest.json` has five rows. With a new fingerprint, a normal run raises `HoldoutError`, while `--retrain` succeeds, keeps `method` and `beatsPar`, and leaves `holdout-2026.json` byte-identical.
+- [x] **Step 2: Run** `npm run test:research` (FAIL), **implement,** and run again. Expected: PASS.
+- [x] **Step 3: Run it twice**
 
 ```bash
 npm run research && shasum engine/model/* engine/tests/fixtures/score_cases.json > /tmp/first.txt
@@ -410,8 +410,8 @@ npm run research && shasum engine/model/* engine/tests/fixtures/score_cases.json
 ```
 
   Expected: `same`. If scikit-learn differs in the last digits between runs, set `OMP_NUM_THREADS=1` in the npm script. Do not round until it fits.
-- [ ] **Step 4: Read the report as Kul would.** Every number needs a unit and something to compare it with.
-- [ ] **Step 5: Commit** `feat(phase-3): report what the test found`
+- [x] **Step 4: Read the report as Kul would.** Every number needs a unit and something to compare it with.
+- [x] **Step 5: Commit** `feat(phase-3): report what the test found`
 
 ---
 
