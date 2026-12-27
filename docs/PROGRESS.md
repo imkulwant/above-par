@@ -12,6 +12,7 @@
 - Phase 2 started before Phase 1 was accepted, on Kul's instruction (`docs/DECISIONS.md`, row 6), and is done on 2026-12-27. Task 2.10 (the broker questions) was dropped by Kul (`docs/DECISIONS.md`, row 8).
   - Acceptance checked the same day: 71 engine tests with the 29 rule cases, `npm run check:prices` six PASS lines, 31 breaks with a reason and a source, the engine tests pass in a clean virtual environment, nothing from `.research/` in git, `npm run verify`, and the 25-stock job from scratch (25 of 25, NSE check 25 of 25 within 0.5%).
 - Phase 3: Kul gave the go-ahead on 2026-12-27.
+  - Task 3.1 done. The frozen cache: `asOf` 2026-12-24, fingerprint `6f93bc434e8046d9277b23c6bbbe7f61da64c8a2f2a948d9b84d00e08eba1ad6`. 496 stocks from 2017-01-02, the seven expected sessions filled from the NSE file, 62 fills left out because they were on another scale than Yahoo (`docs/DECISIONS.md`, row 9). Keep `.research/` until the next training.
 
 ## Known issues and open items
 

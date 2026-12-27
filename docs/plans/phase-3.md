@@ -39,10 +39,11 @@ Tests that need `numpy` live in `engine/research/tests/`. They are not part of `
 ```python
 def download(folder: Path, today: str, get: Callable[[str], bytes], *, at_least: int = 400) -> dict   # returns the manifest. at_least: fewest stocks in the list
 def load(folder: Path) -> tuple[dict[str, Quotes], list[float], list[str]]        # repaired bars, index closes, sessions
-# manifest.json: { asOf, firstSession, lastSession, stocks, failed: [], filledSessions: [], sha256: { <path>: <hash> }, fingerprint }
+# manifest.json: { asOf, firstSession, lastSession, stocks, failed: [], filledSessions: [], skippedFills: [[symbol, date]], sha256: { <path>: <hash> }, fingerprint }
+# skippedFills: fills left out because they would open a break, docs/DECISIONS.md row 9
 ```
 
-- [ ] **Step 1: Write `requirements.txt`.** Newest versions for Python 3.13 on 26 Dec 2026, from PyPI:
+- [x] **Step 1: Write `requirements.txt`.** Newest versions for Python 3.13 on 26 Dec 2026, from PyPI:
 
 ```text
 numpy==2.5.5
@@ -53,18 +54,18 @@ narwhals
 threadpoolctl
 ```
 
-  After installing, replace the last three names with the versions `pip freeze` prints. All of them are BSD or MIT licensed.
-- [ ] **Step 2: Write the failing tests,** with a fake `get` and three invented stocks:
+  After installing, replace the last three names with the versions `pip freeze` prints. All of them are BSD or MIT licensed. `pip freeze` also lists `cloudpickle`, which `joblib` needs (BSD-3-Clause).
+- [x] **Step 2: Write the failing tests,** with a fake `get` and three invented stocks:
   1. Stopped after stock 2, a second call asks only for stock 3. The result is the same as from one uninterrupted call.
   2. A chart that cannot be parsed is listed in `failed`, is not saved, and is asked for again next time.
   3. More than 2% failed: exit 1 with the count.
   4. A session that 10% or more of the stocks lack is fetched once from the NSE and filled. If the NSE answers 404, the run stops with "`<date>` is not a session. Correct `engine/data/holidays.json`."
   5. An opening gap over 20% that is not in `breaks.json` stops the run and names the stock and the day. Classify it as in Task 2.6.
   6. A complete cache makes no request, and `fingerprint` stays the same. It is the SHA-256 of all hashes in sorted order.
-- [ ] **Step 3: Run** `npm run test:engine` (FAIL), **implement,** and run again. Expected: PASS. Use `range=10y`. Write each file under a temporary name and rename it. `load` applies `real_bars`, `fill_from_nse` and `after_cut`, in that order.
-- [ ] **Step 4: Run** `npm run research:setup && npm run research:download`. Expected: about 6 minutes, 496 stocks or close to it, and `filledSessions` with 2019-02-13, 2019-03-29, 2020-02-01, 2024-01-15, 2024-01-20, 2025-03-18 and 2026-02-01. Another date is possible. Look at it before going on.
-- [ ] **Step 5: Freeze it.** Yahoo's ten years move forward every day, so a new download gives slightly other results. Keep this cache until the next training. Copy `asOf` and `fingerprint` to `docs/PROGRESS.md`.
-- [ ] **Step 6: Commit** `feat(phase-3): download ten years of prices`
+- [x] **Step 3: Run** `npm run test:engine` (FAIL), **implement,** and run again. Expected: PASS. Use `range=10y`. Write each file under a temporary name and rename it. `load` applies `real_bars`, `fill_from_nse` and `after_cut`, in that order.
+- [x] **Step 4: Run** `npm run research:setup && npm run research:download`. Expected: about 6 minutes, 496 stocks or close to it, and `filledSessions` with 2019-02-13, 2019-03-29, 2020-02-01, 2024-01-15, 2024-01-20, 2025-03-18 and 2026-02-01. Another date is possible. Look at it before going on.
+- [x] **Step 5: Freeze it.** Yahoo's ten years move forward every day, so a new download gives slightly other results. Keep this cache until the next training. Copy `asOf` and `fingerprint` to `docs/PROGRESS.md`.
+- [x] **Step 6: Commit** `feat(phase-3): download ten years of prices`
 
 ---
 
