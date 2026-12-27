@@ -72,16 +72,26 @@ def _fit_setups(data: Data, rows: ndarray, labels: ndarray, r: ndarray) -> dict:
     return {'par': par, 'setups': setups}
 
 
-def _fit_regression(data: Data, rows: ndarray, labels: ndarray, r: ndarray) -> dict:
+def regression_model(x: ndarray, labels: ndarray):
+    """scikit-learn's scaler and model, fitted. Uses no random numbers."""
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
 
-    x = data.x[rows]
     scaler = StandardScaler().fit(x)
     model = LogisticRegression(alpha=ALPHA, solver='lbfgs', max_iter=1000, tol=1e-6)
     model.fit(scaler.transform(x), labels)
     if list(model.classes_) != [0, 1, 2]:
         raise ValueError(f'the training rows lack a class: {list(model.classes_)}')
+    return scaler, model
+
+
+def known_rows(data: Data, rows: ndarray, hold: int) -> tuple[ndarray, ndarray, ndarray]:
+    """The rows with label 0, 1 or 2, their labels and their r."""
+    return _known(data, rows, hold)
+
+
+def _fit_regression(data: Data, rows: ndarray, labels: ndarray, r: ndarray) -> dict:
+    scaler, model = regression_model(data.x[rows], labels)
     return {
         'inputs': list(INPUTS),
         'mean': [float(v) for v in scaler.mean_],

@@ -281,16 +281,16 @@ def main() -> int                                                               
 2. 2026 is opened once, for A, B and the candidates, trained on everything before it with the usual gap. `holdout-2026.json` stores the date, the key, the candidates and the log losses.
 3. The first candidate with a lower log loss than every simpler method in 2026 wins, with `beatsPar: true`. If there is none, it is method B with `beatsPar: false`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. `open_holdout` with no file writes one. With a file and the **same** key it opens again, so the report can be repeated. With **another** key it raises `HoldoutError`: "2026 was already used on `<date>`. New ideas can only be judged on sessions after that report."
   2. `choose`: C passes and wins in 2026 → `('C', True)`. C passes and loses, B passes and wins → `('B', True)`. Nothing passes → `('B', False)`, whatever 2026 says.
   3. `test_model.py`, standard library only: `model.json` has the five holding times everywhere. Every chance triple adds up to 1 within 1e-9. `timeQ` has 11 values that never fall. `setups` has all five names with `n`. `regression` is `null` unless the method is C, and then has 14 inputs in the order of `INPUTS`, 3 × 14 coefficients and 3 intercepts. `beatsPar: true` never comes with method A.
-- [ ] **Step 2: Run** `npm run test:research` (FAIL), and **implement.** Details:
+- [x] **Step 2: Run** `npm run test:research` (FAIL), and **implement.** Details:
   - The published model is trained on **all** rows, 2026 included. `trainedTo` is the last signal day used at 20 sessions.
   - `se` is the standard error from `month_range` of the profit rate after costs: for par over all rows, for a setup over its own rows times its `w`, but never below par's, and for C of `actual − predicted` over the test years.
   - `score_cases.json` always holds a fitted C, also when C lost: `{ model, cases }` with 20 invented rows and scikit-learn's chances, in the shape of Task 4.1.
   - Write numbers with 10 significant digits, keys in the order of the master plan, and a line break at the end.
-- [ ] **Step 3: Before the first real run, commit everything.** The choice must be fixed in git before 2026 is seen: `feat(phase-3): fix the choice before looking at 2026`. The two files in `engine/model/` do not exist yet, so `test_model.py` skips with that reason until step 4.
+- [x] **Step 3: Before the first real run, commit everything.** The choice must be fixed in git before 2026 is seen: `feat(phase-3): fix the choice before looking at 2026`. The two files in `engine/model/` do not exist yet, so `test_model.py` skips with that reason until step 4.
 - [ ] **Step 4: Run it once** with the real data, `PYTHONPATH=engine engine/.venv/bin/python -m research.choose`, then `npm run verify`. Expected: PASS, no test skipped.
 - [ ] **Step 5: Commit** `feat(phase-3): write the model`
 
