@@ -7,3 +7,4 @@
 | 3 | 2026-12-26 | The accent colour is blue instead of the yellow of `learn-swedish`. | Green and red will mean profit and loss, and yellow sits too close to a warning. |
 | 4 | 2026-12-26 | Commits use Kul's existing git identity, not GitHub's noreply address. | Kul's choice. The repository is public, so the author address of every commit is public too. |
 | 5 | 2026-12-27 | The default branch is `master`, not `main`. Every `main` in the plans means `master`. | Kul created the repository on GitHub with `master` and chose to keep it. |
+| 6 | 2026-12-27 | Phase 2 starts before Phase 1 is accepted. Task 1.8, Steps 5, 6 and 8 (watching three trading sessions and recording them) stay open and are finished when the sessions have happened. | Kul's choice: development should not wait for the calendar. The first nightly run on GitHub already showed that every source answers, so Task 1.9 is unlikely to be needed. |

@@ -22,7 +22,7 @@
 **Interfaces:**
 - Produces: `tick_for`, `round_to` and `entry_tick`, as in the master plan.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 class TicksTest(unittest.TestCase):
@@ -46,10 +46,10 @@ class TicksTest(unittest.TestCase):
             entry_tick(bars, '2026-12-31')                             # no close before December
 ```
 
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.ticks'`.
-- [ ] **Step 3: Implement.** Count steps as `price ÷ tick`, allow an error of 1e-9 before rounding, round halves up, and return 2 decimals. The table is in the spec. It was checked against [NSE/CMTR/67133](https://nsearchives.nseindia.com/content/circulars/CMTR67133.pdf): a new step applies from the first session of a month and comes from the close of the last session of the month before. Put that link in the module header. Use the table for all ten years, although the NSE had other steps before April 2025.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-2): add the NSE price steps`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.ticks'`.
+- [x] **Step 3: Implement.** Count steps as `price ÷ tick`, allow an error of 1e-9 before rounding, round halves up, and return 2 decimals. The table is in the spec. It was checked against [NSE/CMTR/67133](https://nsearchives.nseindia.com/content/circulars/CMTR67133.pdf): a new step applies from the first session of a month and comes from the close of the last session of the month before. Put that link in the module header. Use the table for all ten years, although the NSE had other steps before April 2025.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-2): add the NSE price steps`
 
 ---
 
