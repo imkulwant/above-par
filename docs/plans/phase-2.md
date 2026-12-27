@@ -499,7 +499,7 @@ def test_inputs(self):
 - Consumes: every module of this phase. Standard library only.
 - Produces: a check to run by hand. It saves the 10-year charts of `TCS`, `TRENT`, `VEDL` and `TMPV` and the NSE file of 1 Feb 2026 in `.research/check/`, and reads them from there the next time. It is not part of `verify`, because it needs the network.
 
-- [ ] **Step 1: Write the script.** It prints one line for each check and exits with 1 if any fails:
+- [x] **Step 1: Write the script.** It prints one line for each check and exits with 1 if any fails:
 
 ```text
 PASS  15 Jan 2026 is in Yahoo's answer for TCS and not in the cleaned bars
@@ -511,8 +511,8 @@ PASS  TCS: Yahoo and the NSE agree on 1 Feb 2026 after filling, and every gap ov
 ```
 
   For the setups, load `../day-trader-skill/trader-scanner/scan.py` with `importlib` and set `sys.dont_write_bytecode = True` first, so nothing is written there. TRENT's 1 Feb close is the NSE's 3,729.00 divided by 1.5, the split of 4 Jun 2026. A later split would change both figures: then check by hand and correct the line.
-- [ ] **Step 2: Run** `npm run check:prices`. Expected: six lines with `PASS`, exit 0. Run `git status --short`. Expected: nothing from `.research/`, and `git -C ../day-trader-skill status --short` is the same as before.
-- [ ] **Step 3: Commit** `feat(phase-2): check the engine with real prices`
+- [x] **Step 2: Run** `npm run check:prices`. Done on 2026-12-27: six PASS lines. VEDL has only 163 sessions since its cut, so line 4 has no signal to check for it yet. The file map and command table already listed the check. Expected: six lines with `PASS`, exit 0. Run `git status --short`. Expected: nothing from `.research/`, and `git -C ../day-trader-skill status --short` is the same as before.
+- [x] **Step 3: Commit** `feat(phase-2): check the engine with real prices`
 
 ---
 

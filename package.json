@@ -12,6 +12,7 @@
     "test:e2e": "playwright test",
     "test:engine": "PYTHONPATH=engine python3 -m unittest discover -s engine/tests -t engine",
     "check:data": "node scripts/check-data.ts",
+    "check:prices": "PYTHONPATH=engine python3 -m research.check_prices",
     "example": "rm -rf .data && ABOVE_PAR_PASSPHRASE=above-par-example node scripts/seal.mjs fixtures/contract .data",
     "scan": "PYTHONPATH=engine python3 -m swing.scan --raw .data-raw && node scripts/check-data.ts .data-raw && node --env-file-if-exists=.env scripts/seal.mjs .data-raw .data",
     "icons": "node scripts/generate-icons.mjs",
