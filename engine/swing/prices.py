@@ -14,6 +14,7 @@ from bisect import bisect_right
 import math
 from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timezone
+from pathlib import Path
 from typing import NamedTuple
 
 from .calendar import Calendar
@@ -24,6 +25,12 @@ YAHOO_HOSTS = ('https://query2.finance.yahoo.com', 'https://query1.finance.yahoo
 INDEX = '^NSEI'
 RATE = 'SEKINR=X'
 DECIMALS = 4
+# An open this far from the previous close is a break. engine/data/breaks.json
+# says for the known ones whether the price really moved ('real') or the
+# history before it cannot be compared ('cut').
+BREAK = 0.20
+BREAKS = Path(__file__).parent.parent / 'data' / 'breaks.json'
+BREAK_KINDS = ('real', 'cut')
 # A session is thin when this share of the stocks that existed has no bar.
 THIN_SHARE = 0.1
 # Yahoo and the NSE agree when the closes are at most this far apart.
@@ -216,3 +223,46 @@ def on_sessions(bars: Sequence[Bar], sessions: Sequence[str]) -> list[Bar | None
     """One entry per session, None where there is no bar: what follow needs."""
     by_date = {bar.date: bar for bar in bars}
     return [by_date.get(session) for session in sessions]
+
+
+def load_breaks(path: Path = BREAKS) -> dict[str, list[tuple[str, str]]]:
+    """symbol -> [(date, 'real' | 'cut')], sorted by date."""
+    breaks: dict[str, list[tuple[str, str]]] = {}
+    seen = set()
+    for row in json.loads(path.read_text()):
+        if row['kind'] not in BREAK_KINDS:
+            raise ValueError(f'unknown kind of break: {row["kind"]}')
+        key = (row['symbol'], row['date'])
+        if key in seen:
+            raise ValueError(f'a break is listed twice: {row["symbol"]} {row["date"]}')
+        seen.add(key)
+        breaks.setdefault(row['symbol'], []).append((row['date'], row['kind']))
+    return {symbol: sorted(rows) for symbol, rows in breaks.items()}
+
+
+def open_gaps(bars: Sequence[Bar]) -> list[str]:
+    """Days that open more than 20% from the previous close. Exactly 20%, the
+    daily limit, is not a break."""
+    return [
+        bar.date
+        for before, bar in zip(bars, bars[1:])
+        if abs(bar.open / before.close - 1) > BREAK + 1e-9
+    ]
+
+
+def price_breaks(
+    symbol: str, bars: Sequence[Bar], breaks: Mapping[str, Sequence[tuple[str, str]]]
+) -> list[tuple[str, str | None]]:
+    """open_gaps with their kind. None means not classified yet."""
+    kinds = dict(breaks.get(symbol, ()))
+    return [(day, kinds.get(day)) for day in open_gaps(bars)]
+
+
+def after_cut(symbol: str, bars: Sequence[Bar], breaks: Mapping[str, Sequence[tuple[str, str]]]) -> list[Bar]:
+    """The bars from the day of the last cut on. Prices before a cut cannot be
+    compared with those after it."""
+    cuts = [day for day, kind in breaks.get(symbol, ()) if kind == 'cut']
+    if not cuts:
+        return list(bars)
+    last = max(cuts)
+    return [bar for bar in bars if bar.date >= last]

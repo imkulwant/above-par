@@ -1,0 +1,219 @@
+[
+  {
+    "symbol": "ABREL",
+    "date": "2019-10-11",
+    "kind": "cut",
+    "why": "Demerger. Yahoo's gap -56%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/OCT/cm11OCT2019bhav.csv.zip, https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/stock-exchange-communication/Century%20Allotment.pdf"
+  },
+  {
+    "symbol": "AIAENG",
+    "date": "2020-03-23",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap -20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/MAR/cm23MAR2020bhav.csv.zip"
+  },
+  {
+    "symbol": "ANANTRAJ",
+    "date": "2020-10-06",
+    "kind": "cut",
+    "why": "Demerger that Yahoo corrected wrongly. Yahoo's gap +27%, the NSE's -47%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/OCT/cm06OCT2020bhav.csv.zip, https://archives.nseindia.com/corporate/ANANTRAJ_25082020170725_IntimationNCLTjudgement25082020.pdf"
+  },
+  {
+    "symbol": "ASTERDM",
+    "date": "2024-04-23",
+    "kind": "cut",
+    "why": "Special dividend of Rs 118. Yahoo's gap -23%, the NSE's -23%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/APR/cm23APR2024bhav.csv.zip, https://www.asterdmhealthcare.in/newsroom/detail/aster-dm-healthcare-announced-a-large-special-dividend-of-rs118-per-share-to-its-shareholders"
+  },
+  {
+    "symbol": "CDSL",
+    "date": "2017-07-03",
+    "kind": "cut",
+    "why": "The first day of trading was not corrected. Yahoo's gap -50%, the NSE's +0.2%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2017/JUL/cm03JUL2017bhav.csv.zip"
+  },
+  {
+    "symbol": "CGCL",
+    "date": "2024-01-01",
+    "kind": "cut",
+    "why": "Yahoo corrected a later split or bonus only from 1 January. Yahoo's gap -75%, the NSE's none.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JAN/cm01JAN2024bhav.csv.zip"
+  },
+  {
+    "symbol": "CGPOWER",
+    "date": "2019-02-14",
+    "kind": "real",
+    "why": "Yahoo has no prices for the session before. Yahoo's gap -35%, the NSE's under 8%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/FEB/cm14FEB2019bhav.csv.zip"
+  },
+  {
+    "symbol": "COHANCE",
+    "date": "2020-03-24",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap -20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/MAR/cm24MAR2020bhav.csv.zip"
+  },
+  {
+    "symbol": "CONCOR",
+    "date": "2025-01-01",
+    "kind": "cut",
+    "why": "Yahoo corrected a later split or bonus only from 1 January. Yahoo's gap -20%, the NSE's -0.1%.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250101_F_0000.csv.zip"
+  },
+  {
+    "symbol": "FINCABLES",
+    "date": "2026-11-09",
+    "kind": "real",
+    "why": "The price moved in the Diwali session, which does not count. Yahoo's gap +21%, the NSE's +1.1%.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261109_F_0000.csv.zip"
+  },
+  {
+    "symbol": "FORCEMOT",
+    "date": "2024-02-14",
+    "kind": "real",
+    "why": "False bars before it. Yahoo's gap +31%, the NSE's under 7%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/FEB/cm14FEB2024bhav.csv.zip"
+  },
+  {
+    "symbol": "GPIL",
+    "date": "2024-01-01",
+    "kind": "cut",
+    "why": "Yahoo corrected a later split or bonus only from 1 January. Yahoo's gap -80%, the NSE's none.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JAN/cm01JAN2024bhav.csv.zip"
+  },
+  {
+    "symbol": "HEGAM",
+    "date": "2026-09-07",
+    "kind": "cut",
+    "why": "Demerger with a new symbol. Yahoo's gap -64%, not found under this symbol in the NSE's file.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260907_F_0000.csv.zip, notice not found, reported in https://www.kotakneo.com/news/stocks/heg-demerger-record-date-september-7-2026/"
+  },
+  {
+    "symbol": "IFCI",
+    "date": "2024-01-23",
+    "kind": "real",
+    "why": "Yahoo has no prices for the session before. Yahoo's gap +29%, the NSE's under 8%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JAN/cm23JAN2024bhav.csv.zip"
+  },
+  {
+    "symbol": "IRCON",
+    "date": "2024-01-23",
+    "kind": "real",
+    "why": "Yahoo has no prices for the session before. Yahoo's gap +21%, the NSE's under 8%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JAN/cm23JAN2024bhav.csv.zip"
+  },
+  {
+    "symbol": "IRFC",
+    "date": "2024-01-16",
+    "kind": "real",
+    "why": "False bars before it. Yahoo's gap +22%, the NSE's under 7%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JAN/cm16JAN2024bhav.csv.zip"
+  },
+  {
+    "symbol": "KFINTECH",
+    "date": "2025-04-07",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap -20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250407_F_0000.csv.zip"
+  },
+  {
+    "symbol": "KPRMILL",
+    "date": "2020-08-31",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap +20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/AUG/cm31AUG2020bhav.csv.zip"
+  },
+  {
+    "symbol": "KPRMILL",
+    "date": "2026-02-03",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap +20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260203_F_0000.csv.zip"
+  },
+  {
+    "symbol": "MOTHERSON",
+    "date": "2022-01-14",
+    "kind": "cut",
+    "why": "Demerger that Yahoo corrected wrongly. Yahoo's gap +35%, the NSE's -17%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/JAN/cm14JAN2022bhav.csv.zip, https://www.motherson.com/storage/Corporate%20Announcements/FY%202021-22/Disclosure_Record_Date.pdf"
+  },
+  {
+    "symbol": "MOTILALOFS",
+    "date": "2024-01-01",
+    "kind": "cut",
+    "why": "Yahoo corrected a later split or bonus only from 1 January. Yahoo's gap -75%, the NSE's none.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JAN/cm01JAN2024bhav.csv.zip"
+  },
+  {
+    "symbol": "NEULANDLAB",
+    "date": "2019-02-14",
+    "kind": "real",
+    "why": "Yahoo has no prices for the session before. Yahoo's gap +25%, the NSE's under 8%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/FEB/cm14FEB2019bhav.csv.zip"
+  },
+  {
+    "symbol": "PATANJALI",
+    "date": "2020-01-27",
+    "kind": "cut",
+    "why": "New shares after insolvency (then Ruchi Soya). Yahoo's gap -95%, the NSE's previous close 3.35, open 16.20.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/JAN/cm27JAN2020bhav.csv.zip, https://nsearchives.nseindia.com/content/circulars/CML43342.pdf"
+  },
+  {
+    "symbol": "PIRAMALFIN",
+    "date": "2026-09-24",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap -20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260924_F_0000.csv.zip"
+  },
+  {
+    "symbol": "PNBHOUSING",
+    "date": "2021-11-12",
+    "kind": "real",
+    "why": "False bars before it. Yahoo's gap -20%, the NSE's under 7%.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/NOV/cm12NOV2021bhav.csv.zip"
+  },
+  {
+    "symbol": "SCI",
+    "date": "2023-03-31",
+    "kind": "cut",
+    "why": "Demerger. Yahoo's gap -22%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/MAR/cm31MAR2023bhav.csv.zip, https://www.shipindia.com/investors/scheme_of_arrangement_for_demerger"
+  },
+  {
+    "symbol": "STLTECH",
+    "date": "2025-04-24",
+    "kind": "cut",
+    "why": "Demerger. Yahoo's gap -30%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250424_F_0000.csv.zip, https://nsearchives.nseindia.com/corporate/STLTECH_01042025080546_SEintimationPRdemerger_signed.pdf"
+  },
+  {
+    "symbol": "TMPV",
+    "date": "2025-10-14",
+    "kind": "cut",
+    "why": "Demerger. Yahoo's gap -39%, the NSE's the same (TMPV is TATAMOTORS in that file).",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20251014_F_0000.csv.zip, notice not found, reported in https://www.business-standard.com/markets/news/tata-motors-fixes-october-14-as-record-date-for-demerger-stock-rallies-5-125100100609_1.html"
+  },
+  {
+    "symbol": "TRENT",
+    "date": "2026-01-01",
+    "kind": "cut",
+    "why": "Yahoo corrected a later split or bonus only from 1 January. Yahoo's gap -33%, the NSE's none.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260101_F_0000.csv.zip"
+  },
+  {
+    "symbol": "VBL",
+    "date": "2020-03-23",
+    "kind": "real",
+    "why": "Opened at the daily limit. Yahoo's gap -20%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2020/MAR/cm23MAR2020bhav.csv.zip"
+  },
+  {
+    "symbol": "VEDL",
+    "date": "2026-04-30",
+    "kind": "cut",
+    "why": "Demerger. Yahoo's gap -63%, the NSE's the same.",
+    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260430_F_0000.csv.zip, notice not found, reported in https://zerodha.com/marketintel/bulletin/446716/scheme-of-arrangement-in-vedanta-limited-vedl"
+  }
+]

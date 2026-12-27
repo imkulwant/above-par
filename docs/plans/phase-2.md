@@ -341,7 +341,7 @@ def price_breaks(symbol, bars, breaks) -> list[tuple[str, str | None]]       # o
 def after_cut(symbol, bars, breaks) -> list[Bar]                             # from the day of the last cut
 ```
 
-- [ ] **Step 1: Write `breaks.json`** as `{ symbol, date, kind, why, source }[]`, sorted by symbol and date. These 31 were classified by comparing Yahoo with the NSE's own file of that day. `source` is the `nse_url` of the day, plus the notice of step 2.
+- [x] **Step 1: Write `breaks.json`** as `{ symbol, date, kind, why, source }[]`, sorted by symbol and date. These 31 were classified by comparing Yahoo with the NSE's own file of that day. `source` is the `nse_url` of the day, plus the notice of step 2.
 
 | Kind | Symbol and date | Yahoo's gap | NSE's gap | Why |
 | --- | --- | --- | --- | --- |
@@ -361,8 +361,8 @@ def after_cut(symbol, bars, breaks) -> list[Bar]                             # f
   Compare gaps with a tolerance of 1e-9, so a stock that opens exactly at its 20% limit is not a break. Some `real` rows are such cases, and it does no harm that they are listed.
 
   The spec counts 35. The other four are INDIAMART around the Diwali sessions of 2019 and 2020. They disappear with `real_bars`, so they are not in the file.
-- [ ] **Step 2: Confirm the company actions.** For each `cut` with the reason demerger, insolvency or special dividend, find the NSE or company notice and put its address in `source`. The kinds come from prices, but these reasons come from general knowledge. If a notice contradicts a reason, correct `why`. If it shows that nothing was split off or paid, make it `real` and add a row to `docs/DECISIONS.md`. If you cannot find a notice, write `"source": "<nse_url>, notice not found"`.
-- [ ] **Step 3: Write the failing test**
+- [x] **Step 2: Confirm the company actions.** Done on 2026-12-27 from web searches: no notice contradicted a reason. VEDL, TMPV and HEGAM have news reports only, marked "notice not found". For each `cut` with the reason demerger, insolvency or special dividend, find the NSE or company notice and put its address in `source`. The kinds come from prices, but these reasons come from general knowledge. If a notice contradicts a reason, correct `why`. If it shows that nothing was split off or paid, make it `real` and add a row to `docs/DECISIONS.md`. If you cannot find a notice, write `"source": "<nse_url>, notice not found"`.
+- [x] **Step 3: Write the failing test**
 
 ```python
 def test_the_file(self):
@@ -379,8 +379,8 @@ def test_gaps(self):
 ```
 
   If step 2 changed a kind, change the counts here too.
-- [ ] **Step 4: Run** `npm run test:engine` (FAIL), **implement**, and run again. Expected: PASS. `load_breaks` refuses an unknown kind and a row that is there twice.
-- [ ] **Step 5: Commit** `feat(phase-2): classify the known price breaks`
+- [x] **Step 4: Run** `npm run test:engine` (FAIL), **implement**, and run again. Expected: PASS. `load_breaks` refuses an unknown kind and a row that is there twice.
+- [x] **Step 5: Commit** `feat(phase-2): classify the known price breaks`
 
 ---
 
