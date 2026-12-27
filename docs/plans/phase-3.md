@@ -161,15 +161,15 @@ def profit_chance(rates: Rates, cost_r: ndarray) -> ndarray         # target + t
 
 Why these constants: 5,000 rows are about one tenth of the most common setup, so rare setups move clearly towards par. Neighbouring days and stocks move together, so 100 rows count as about one independent row, and `alpha=100` is then the usual strength of 1. In scikit-learn 1.10 the old parameter `C` is deprecated: `alpha` is `1 ÷ C`. The `lbfgs` solver uses no random numbers, so it needs no seed.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. A: 10 rows with labels 0, 0, 0, 1, 1, 1, 1, 2, 2, 2 give 0.3, 0.4, 0.3.
   2. B: a setup with `n` 5,000, target rate 0.40 and par 0.30 gives 0.35. With `n` 0 it gives 0.30.
   3. B: two setups with `n` 300 and 100 and targets 0.36 and 0.32 give 0.35, the same case as Task 4.1.
   4. `profit_chance` with target 0.33, time 0.27 and `timeQ` −0.95, −0.62, −0.41, −0.22, −0.05, 0.1, 0.28, 0.47, 0.7, 0.98, 1.45 gives 0.473789 for a cost of 0.051172, the number of the app's own test. Below the lowest point the share is 1. From the highest point on it is 0.
   5. C: on 20,000 invented rows where only `ret20` matters, the coefficient of `ret20` for `target` is the largest of its row, all chances add up to 1, and two fits give identical numbers.
   6. C: `predict` computed from the JSON of `fit` alone equals `predict_proba` to 12 decimals.
-- [ ] **Step 2: Run** `npm run test:research` (FAIL), **implement,** and run again. Expected: PASS.
-- [ ] **Step 3: Commit** `feat(phase-3): add par, setups and regression`
+- [x] **Step 2: Run** `npm run test:research` (FAIL), **implement,** and run again. Expected: PASS.
+- [x] **Step 3: Commit** `feat(phase-3): add par, setups and regression`
 
 ---
 
