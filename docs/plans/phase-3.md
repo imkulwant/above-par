@@ -92,7 +92,7 @@ def build(folder: Path) -> Data
 
 **A row** exists for each session on which the stock has a price and at least 200 bars up to that day, and a session follows. The plan uses `entry_tick`: the close of the last session before the month of the entry session. Its sessions are the calendar's next `hold + 5`, with `None` where the stock has no price. **The label is −2 when fewer than `hold` sessions follow the signal day,** even if the trade has already ended, because counting only quick endings would distort the result.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_inputs_and_plans_do_not_know_the_future(self):
@@ -114,10 +114,10 @@ def test_inputs_and_plans_do_not_know_the_future(self):
   2. A missing price in the entry session gives label −1.
   3. The label, `r` and `fill` of ten rows equal a direct call to `follow`.
   4. Two builds of the same cache give the same bytes in every array.
-- [ ] **Step 2: Run** `npm run test:research`. Expected: FAIL, `No module named 'research.dataset'`.
-- [ ] **Step 3: Implement** with one process per core (`multiprocessing`), and sort at the end, so the order never depends on timing.
-- [ ] **Step 4: Run the tests** (PASS), then build with `PYTHONPATH=engine engine/.venv/bin/python -m research.dataset`. Expected: 850,000 to 900,000 rows in a few minutes.
-- [ ] **Step 5: Compare with the earlier probes.** They used the same rule, so these numbers are known already and give nothing away. Costs are 0.1112% per side here, all years, all stocks:
+- [x] **Step 2: Run** `npm run test:research`. Expected: FAIL, `No module named 'research.dataset'`.
+- [x] **Step 3: Implement** with one process per core (`multiprocessing`), and sort at the end, so the order never depends on timing.
+- [x] **Step 4: Run the tests** (PASS), then build with `PYTHONPATH=engine engine/.venv/bin/python -m research.dataset`. Expected: 850,000 to 900,000 rows in a few minutes.
+- [x] **Step 5: Compare with the earlier probes.** They used the same rule, so these numbers are known already and give nothing away. Costs are 0.1112% per side here, all years, all stocks:
 
 | Hold | Target | Stop | Last day | Profit | Average R |
 | --- | --- | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ def test_inputs_and_plans_do_not_know_the_future(self):
 
   0.79% of the plans were not filled. This table started at 200 bars and left missing sessions empty. The first probe, in the spec, started at 64 bars and found 46.8% at 20 sessions.
   **The check, as a printed line:** the profit rate at 20 sessions is within 0.5 points of 46.8%. If it is not, stop. Look for the cause in this order: sessions, breaks, missing days, ticks, `follow`. Do not go on with a dataset you cannot explain.
-- [ ] **Step 6: Commit** `feat(phase-3): build the dataset`
+- [x] **Step 6: Commit** `feat(phase-3): build the dataset`
 
 ---
 
