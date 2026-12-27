@@ -339,7 +339,7 @@ def random_from(seed):
 5. `follow(plan, sessions + simulated, fill)` gives reason and `r`. If it is still open after the 5 extra sessions, count it as `time` at the last close.
 6. `target`, `stop` and `time` are shares of the runs. `timeQ` are the 11 percentiles of `r` among `time`, linear, or eleven zeros. `avgR` is the mean `r`. `se = √(p(1 − p) ÷ runs)`, where `p` is the share of runs with `r > 0`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 def test_the_generator(self):
@@ -366,13 +366,13 @@ def history():
 | 15 quiet | `2026-12-28-ALFA-20\|2027-01-15` | 0.0035 | 0.0605 | 0.936 | −0.098589 | 0.011087 | −1.080891, −0.052878, 1.199628 |
 | 18 quiet, then `None` | `2026-12-28-ALFA-20\|2027-01-21` | 0 | 0 | 1 | −0.101374 | 0.010828 | −0.602902, −0.098141, 0.362209 |
 
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.replay'`.
-- [ ] **Step 3: Implement,** and run again. Expected: PASS.
-- [ ] **Step 4: Write `fixtures/replay/cases.json`** from these three cases: `{ name, plan, fill, sessions, history, key, runs, expected }[]`, with bars as objects like in `fixtures/rule/cases.json`. The Python test reads the file too, so both languages are held to the same numbers.
-- [ ] **Step 5: Check it against what really happened** with `PYTHONPATH=engine engine/.venv/bin/python -m research.check_replay`. It takes every 60th signal day from 2020 to 2025 for each stock, `hold` 20, and trades still open after 5, 10 and 15 sessions. It replays each with 500 runs, using only bars up to that session, and compares the chance of `r > 0` with the outcome, in tenths. Expected: a few minutes with one process per core.
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.replay'`.
+- [x] **Step 3: Implement,** and run again. Expected: PASS.
+- [x] **Step 4: Write `fixtures/replay/cases.json`** from these three cases: `{ name, plan, fill, sessions, history, key, runs, expected }[]`, with bars as objects like in `fixtures/rule/cases.json`. The Python test reads the file too, so both languages are held to the same numbers.
+- [x] **Step 5: Check it against what really happened** with `PYTHONPATH=engine engine/.venv/bin/python -m research.check_replay`. It takes every 60th signal day from 2020 to 2025 for each stock, `hold` 20, and trades still open after 5, 10 and 15 sessions. It replays each with 500 runs, using only bars up to that session, and compares the chance of `r > 0` with the outcome, in tenths. Expected: a few minutes with one process per core.
   - Every tenth within 5 points: Phase 6 shows updated chances as planned.
   - Otherwise: write the table in the report and ask Kul in Task 3.8 whether Phase 6 shows them at all. Do not adjust the algorithm to fit.
-- [ ] **Step 6: Commit** `feat(phase-3): replay open trades`
+- [x] **Step 6: Commit** `feat(phase-3): replay open trades`
 
 ---
 
