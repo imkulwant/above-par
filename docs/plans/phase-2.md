@@ -69,7 +69,7 @@ def follow(plan, sessions, filled_at: float | None = None) -> Outcome   # filled
 def rescale(plan: Plan, ratio: float) -> Plan                           # new shares for one old share, not rounded to a tick
 ```
 
-- [ ] **Step 1: Write `fixtures/rule/cases.json`** by running this once from the repository root. Do not commit the script.
+- [x] **Step 1: Write `fixtures/rule/cases.json`** by running this once from the repository root. Do not commit the script.
 
 ```python
 import json
@@ -119,7 +119,7 @@ open('fixtures/rule/cases.json', 'w').write('[\n' + ',\n'.join(json.dumps(r) for
 
   Expected: 29 cases. A test asserts that number, so none can disappear unnoticed.
 
-- [ ] **Step 2: Write the failing test.** Run every case, comparing `r` to 6 decimals and the rest exactly. Then:
+- [x] **Step 2: Write the failing test.** Run every case, comparing `r` to 6 decimals and the rest exactly. Then:
 
 ```python
 def test_plans(self):
@@ -144,8 +144,8 @@ def test_the_five_holding_times_share_one_path(self):
         self.assertEqual(follow(PLAN._replace(hold=hold), calm)[3:], (f'd{hold}', 'time', 0.1, hold))
 ```
 
-- [ ] **Step 3: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.trade'`.
-- [ ] **Step 4: Implement.** `follow` does this, in this order:
+- [x] **Step 3: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.trade'`.
+- [x] **Step 4: Implement.** `follow` does this, in this order:
   1. No sessions: `waiting`, `session` 0.
   2. Session 1 without a price or locked: `not_filled`. Open at or below the limit: filled at the open. Low at or below it: filled at the limit. Otherwise `not_filled`. With `filled_at`, skip all of this and use it as the fill.
   3. Then for every session `n`, starting at 1:
@@ -154,8 +154,8 @@ def test_the_five_holding_times_share_one_path(self):
      - **From session 3, nothing waiting.** Locked at or below the stop, or at or above the target: a sale at the next *open* starts waiting, with that reason. Not locked, first match wins: open ≤ stop, open ≥ target (both exit at the open), low ≤ stop (exit at the stop), high ≥ target (exit at the target).
      - **`n ≥ hold`:** locked, a sale at the next open waits, and keeps its reason if it had one. Otherwise exit at the close, reason `time`.
   4. Out of sessions: `open`, with `session` the number of sessions given.
-- [ ] **Step 5: Add both signatures to the master plan,** then run `npm run verify`. Expected: PASS.
-- [ ] **Step 6: Commit** `feat(phase-2): add the trade rule swing-v1`
+- [x] **Step 5: Add both signatures to the master plan,** (they were already there) then run `npm run verify`. Expected: PASS.
+- [x] **Step 6: Commit** `feat(phase-2): add the trade rule swing-v1`
 
 ---
 
