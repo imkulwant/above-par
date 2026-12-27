@@ -282,7 +282,7 @@ export function sessionAfter(sessions: readonly string[], date: string, count: n
 export function plannedDay(date: string, provisionalFrom?: string): string
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 const sessions = ['2027-01-08', '2027-01-11', '2027-01-12', '2027-01-13']
@@ -303,10 +303,10 @@ expect(plannedDay('2027-02-09')).toBe('Tue 9 Feb')
 expect(plannedDay('2028-01-04', '2028-01-01')).toBe('Tue 4 Jan (holidays not confirmed)')
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/marketTime.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** India has no clock change, so use the fixed offset 5 h 30 min with `Date.UTC`. `stockholmTime` uses `Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', … })`. No function reads the clock.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): add market times`
+- [x] **Step 2: Run** `npx vitest run src/domain/marketTime.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** India has no clock change, so use the fixed offset 5 h 30 min with `Date.UTC`. `stockholmTime` uses `Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', … })`. No function reads the clock.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-5): add market times`
 
 ---
 
