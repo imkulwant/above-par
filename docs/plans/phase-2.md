@@ -449,7 +449,7 @@ The nightly run reads this list every evening, with one request. That is simpler
 
 Fewer than 200 bars or 200 index closes, or an ATR of 0, raises `ValueError`. Bars are the sessions with a price, so a missing day is skipped, not counted.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 base = [100.0, 101.0] * 40
@@ -482,10 +482,10 @@ def test_inputs(self):
     for name, value in expected.items(): self.assertAlmostEqual(got[name], value, 6)
 ```
 
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.setups'`.
-- [ ] **Step 3: Implement.** Copy the two functions unchanged, with the header "From day-trader-skill, trader-scanner/scan.py, commit 3d0f4ef, MIT. See engine/THIRD_PARTY.md." `find_setups` returns a pair there. Keep that, and use only the tags.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-2): find setups and the inputs for the model`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.setups'`.
+- [x] **Step 3: Implement.** Copy the two functions unchanged, with the header "From day-trader-skill, trader-scanner/scan.py, commit 3d0f4ef, MIT. See engine/THIRD_PARTY.md." `find_setups` returns a pair there. Keep that, and use only the tags.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-2): find setups and the inputs for the model`
 
 ---
 
