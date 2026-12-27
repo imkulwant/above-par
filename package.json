@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:engine": "PYTHONPATH=engine python3 -m unittest discover -s engine/tests -t engine",
+    "check:data": "node scripts/check-data.ts",
     "icons": "node scripts/generate-icons.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

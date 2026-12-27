@@ -28,7 +28,7 @@ export function schemaFor(name: string): z.ZodType | null           // 'latest',
 export function checkFolder(dir: string): Promise<string[]>         // one line per problem, empty if all is well
 ```
 
-- [ ] **Step 1: Write the example files** with invented stocks, `signalDate` `2026-12-24` and `entryDate` `2026-12-28`. `lastExitDate` is `{ "5": "2027-01-01", "10": "2027-01-08", "20": "2027-01-22", "40": "2027-02-22", "60": "2027-03-24" }`. Rows of `latest`, from the spec's own examples:
+- [x] **Step 1: Write the example files** with invented stocks, `signalDate` `2026-12-24` and `entryDate` `2026-12-28`. `lastExitDate` is `{ "5": "2027-01-01", "10": "2027-01-08", "20": "2027-01-22", "40": "2027-02-22", "60": "2027-03-24" }`. Rows of `latest`, from the spec's own examples:
 
 | Symbol | close | atr | tick | limit | stop | target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ export function checkFolder(dir: string): Promise<string[]>         // one line 
 | `BETA` | 1000 | 25 | 0.05 | 1012.5 | 950 | 1075 |
 
   `prices` has five bars per stock, the last closing at the values above. `companies` has all 25 figures for `ALFA`, and one of each `missing` reason for `BETA`. `record-2026-12` has one plan of each status. `probe` has `ALFA` with equal closes and `BETA` with `nseClose: null`.
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```ts
 // contract.test.ts imports the five files as JSON, such as: import latest from '../../fixtures/contract/latest.json'
@@ -64,10 +64,10 @@ test('unknown names have no schema', () => expect(schemaFor('notes')).toBeNull()
 expect(await checkFolder(dir)).toEqual(['latest.json: unknown field rows.0.colour'])
 ```
 
-- [ ] **Step 3: Run** `npx vitest run src/domain scripts`. Expected: FAIL.
-- [ ] **Step 4: Implement.** Start with `z.config({ jitless: true })`. Use `z.object`, which ignores unknown fields, so new data never breaks an older installed app. `check-data.ts` reports unknown fields instead, by comparing the input with the parsed result, and exits with 1 on any problem. Odds must add up to 1 within 0.001.
-- [ ] **Step 5: Run again,** and `npm run check:data -- fixtures/contract`. Expected: PASS, then `5 files fit the contract`.
-- [ ] **Step 6: Commit** `feat(phase-1): add the data contract`
+- [x] **Step 3: Run** `npx vitest run src/domain scripts`. Expected: FAIL.
+- [x] **Step 4: Implement.** Start with `z.config({ jitless: true })`. Use `z.object`, which ignores unknown fields, so new data never breaks an older installed app. `check-data.ts` reports unknown fields instead, by comparing the input with the parsed result, and exits with 1 on any problem. Odds must add up to 1 within 0.001.
+- [x] **Step 5: Run again,** and `npm run check:data -- fixtures/contract`. Expected: PASS, then `5 files fit the contract`.
+- [x] **Step 6: Commit** `feat(phase-1): add the data contract`
 
 ---
 

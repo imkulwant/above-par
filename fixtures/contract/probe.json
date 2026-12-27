@@ -1,0 +1,53 @@
+{
+  "signalDate": "2026-12-24",
+  "rows": [
+    {
+      "symbol": "ALFA",
+      "close": 1234.5,
+      "nseClose": 1234.5
+    },
+    {
+      "symbol": "BETA",
+      "close": 1000,
+      "nseClose": null
+    }
+  ],
+  "sources": [
+    {
+      "name": "yahoo_prices",
+      "ok": true,
+      "status": 200,
+      "seconds": 14.2
+    },
+    {
+      "name": "yahoo_fx",
+      "ok": true,
+      "status": 200,
+      "seconds": 0.6
+    },
+    {
+      "name": "yahoo_companies",
+      "ok": true,
+      "status": 200,
+      "seconds": 0.8
+    },
+    {
+      "name": "nse_prices",
+      "ok": false,
+      "status": 0,
+      "seconds": 20.0
+    },
+    {
+      "name": "nse_index",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.1
+    },
+    {
+      "name": "nse_results",
+      "ok": false,
+      "status": 403,
+      "seconds": 0.4
+    }
+  ]
+}
