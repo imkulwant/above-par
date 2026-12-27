@@ -331,11 +331,11 @@ export function toggleWatched(symbol: string): Promise<boolean>        // the ne
 export function watchedSymbols(): Promise<string[]>
 ```
 
-- [ ] **Step 1: Write the failing tests:** an unwritten setting returns its default (`hold` 20, `limits` `{ maxLossPct: 1, maxPositionPct: 25, maxOpenTrades: 5 }`, `costs` null); `completeOnboarding` stores all four keys with one `updatedAt`; `accountInRupees({ amount: 60000, currency: 'SEK' }, 8.832)` is `529920`; toggling `ALFA` twice returns `true` then `false` and leaves the list empty; a backup made after `completeOnboarding` passes `parseBackup`.
-- [ ] **Step 2: Run** `npx vitest run src/data/repositories`. Expected: FAIL.
-- [ ] **Step 3: Implement.** In TypeScript the three limits are `number`, and the values in the master plan are the defaults. `limits` is stored whole. A watchlist row is `{ symbol, updatedAt }`. In the backup schema each setting has its own Zod shape, and an unknown key is refused.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): store settings and the watchlist`
+- [x] **Step 1: Write the failing tests:** an unwritten setting returns its default (`hold` 20, `limits` `{ maxLossPct: 1, maxPositionPct: 25, maxOpenTrades: 5 }`, `costs` null); `completeOnboarding` stores all four keys with one `updatedAt`; `accountInRupees({ amount: 60000, currency: 'SEK' }, 8.832)` is `529920`; toggling `ALFA` twice returns `true` then `false` and leaves the list empty; a backup made after `completeOnboarding` passes `parseBackup`.
+- [x] **Step 2: Run** `npx vitest run src/data/repositories`. Expected: FAIL.
+- [x] **Step 3: Implement.** In TypeScript the three limits are `number`, and the values in the master plan are the defaults. `limits` is stored whole. A watchlist row is `{ symbol, updatedAt }`. In the backup schema each setting has its own Zod shape, and an unknown key is refused.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-5): store settings and the watchlist`
 
 ---
 

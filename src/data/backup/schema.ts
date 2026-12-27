@@ -13,17 +13,58 @@ const MAX_DATE_MS = 8.64e15
 const DAY_MS = 86_400_000
 const epochMs = z.number().int().nonnegative().max(MAX_DATE_MS)
 
+const amount = z.number().finite().nonnegative()
+const percent = (max: number) => amount.max(max)
+const costSettings = z.strictObject({
+  feePct: percent(10),
+  feeFixed: amount,
+  feePerShare: amount,
+  feeMin: amount,
+  feeMax: amount,
+  feeTaxPct: percent(30),
+  buyPct: percent(10),
+  sellPct: percent(10),
+  sellFixed: amount,
+  fxPct: percent(10),
+  spreadPct: percent(10),
+  holdPct: percent(10),
+  feeCurrency: z.enum(['trade', 'SEK']),
+})
+const localDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+
+const entry = <K extends string, V extends z.ZodType>(key: K, value: V) =>
+  z.strictObject({ key: z.literal(key), value, updatedAt: epochMs })
+
+// Each setting has its own shape, and an unknown key is refused.
 const setting = z.discriminatedUnion('key', [
-  z.strictObject({
-    key: z.literal('onboarded'),
-    value: z.boolean(),
-    updatedAt: epochMs,
-  }),
-  z.strictObject({
-    key: z.literal('lastBackupAt'),
-    value: epochMs.nullable(),
-    updatedAt: epochMs,
-  }),
+  entry('onboarded', z.boolean()),
+  entry('lastBackupAt', epochMs.nullable()),
+  entry('costs', z.strictObject({ NSE: costSettings }).nullable()),
+  entry(
+    'account',
+    z
+      .strictObject({
+        amount: amount.positive(),
+        currency: z.enum(['INR', 'SEK']),
+      })
+      .nullable(),
+  ),
+  entry(
+    'limits',
+    z.strictObject({
+      maxLossPct: percent(100).positive(),
+      maxPositionPct: percent(100).positive(),
+      maxOpenTrades: z.number().int().positive().max(100),
+    }),
+  ),
+  entry('hold', z.union([5, 10, 20, 40, 60].map((h) => z.literal(h)))),
+  entry(
+    'rates',
+    z.record(
+      z.string().regex(/^[A-Z]{3}$/),
+      z.strictObject({ sek: amount.positive(), date: localDate }),
+    ),
+  ),
 ])
 
 export const backupSchema = z.strictObject({

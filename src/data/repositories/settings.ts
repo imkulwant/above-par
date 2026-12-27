@@ -1,19 +1,17 @@
-import type { EpochMs } from '../../domain/types'
+import type { EpochMs, SettingValues } from '../../domain/types'
 import { db } from '../db'
 
-// Phase 5 adds costs, account, limits, hold and rates.
-export interface SettingValues {
-  /** Set once the welcome screen has been completed. */
-  onboarded: boolean
-  /** When a JSON backup last reached Kul. */
-  lastBackupAt: EpochMs | null
-}
-
+export type { SettingValues }
 export type SettingKey = keyof SettingValues
 
 export const SETTING_DEFAULTS: SettingValues = {
+  costs: null,
+  account: null,
+  limits: { maxLossPct: 1, maxPositionPct: 25, maxOpenTrades: 5 },
+  hold: 20,
   onboarded: false,
   lastBackupAt: null,
+  rates: {},
 }
 
 /** The stored value, or the default when the setting was never written. */
@@ -29,4 +27,24 @@ export async function setSetting<K extends SettingKey>(
   value: SettingValues[K],
 ): Promise<void> {
   await db.settings.put({ key, value, updatedAt: Date.now() })
+}
+
+/** Stores the answers of the first use and marks it done, in one write. */
+export async function completeOnboarding(
+  v: Pick<SettingValues, 'costs' | 'account' | 'hold'>,
+): Promise<void> {
+  const updatedAt: EpochMs = Date.now()
+  await db.settings.bulkPut([
+    { key: 'costs', value: v.costs, updatedAt },
+    { key: 'account', value: v.account, updatedAt },
+    { key: 'hold', value: v.hold, updatedAt },
+    { key: 'onboarded', value: true, updatedAt },
+  ])
+}
+
+export function accountInRupees(
+  account: NonNullable<SettingValues['account']>,
+  perSek: number,
+): number {
+  return account.currency === 'SEK' ? account.amount * perSek : account.amount
 }
