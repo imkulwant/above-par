@@ -69,8 +69,11 @@ class ScanTest(unittest.TestCase):
         return json.loads((self.raw / f'record-{month}.json').read_text())
 
     def test_a_normal_evening(self):
+        self.raw.mkdir()
+        (self.raw / 'probe.json').write_text('{}')
         code, log = self.run_on(DAY, self.web())
         self.assertEqual(code, 0, log)
+        self.assertFalse((self.raw / 'probe.json').exists())
         latest = self.latest()
         self.assertEqual((latest['scanned'], latest['markets']['NSE']['signalDate']), (20, DAY))
         self.assertEqual(len(latest['rows']), 20)

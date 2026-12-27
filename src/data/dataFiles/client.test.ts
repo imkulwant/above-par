@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest'
 import latest from '../../../fixtures/contract/latest.json'
-import probe from '../../../fixtures/contract/probe.json'
+import prices from '../../../fixtures/contract/prices.json'
 import { deriveKey, sealFile } from '../../../scripts/lib/crypto.mjs'
 import { resetDb } from '../../test/db'
 import { db } from '../db'
@@ -98,7 +98,7 @@ beforeEach(async () => {
 
 describe('unlock', () => {
   test('a wrong passphrase stores no key, the right one opens the data', async () => {
-    await publish(site, { latest, probe })
+    await publish(site, { latest })
     expect(await client.unlock('wrong-passphrase-here')).toBe('wrong')
     expect(await db.table('keys').count()).toBe(0)
     expect(await client.access()).toBe('no_key')
@@ -112,11 +112,9 @@ describe('unlock', () => {
     expect(result.generatedAt).toBe('2026-12-24T11:47:00.000Z')
   })
 
-  test('tries the probe when there is no latest', async () => {
-    await publish(site, { probe })
-    expect(await client.unlock(PASS)).toBe('ok')
-    const result = await client.probe()
-    expect(result.status === 'ready' && result.value.rows.length).toBe(2)
+  test('without a list there is nothing to open', async () => {
+    await publish(site, { prices })
+    expect(await client.unlock(PASS)).toBe('no_data')
   })
 
   test('no manifest means no data, and a dead network means offline', async () => {
@@ -259,7 +257,7 @@ describe('offline', () => {
 
 describe('bad files', () => {
   test('a file of the wrong form asks for an update, an unknown name is missing', async () => {
-    await publish(site, { latest: { markets: latest.markets }, probe })
+    await publish(site, { latest: { markets: latest.markets } })
     await client.unlock(PASS)
     expect(await client.latest()).toEqual({
       status: 'error',
@@ -269,7 +267,7 @@ describe('bad files', () => {
   })
 
   test('a changed byte gives an error, never a value', async () => {
-    const { files } = await publish(site, { latest, probe })
+    const { files } = await publish(site, { latest })
     await client.unlock(PASS)
     const bytes = new Uint8Array(site.files.get(files.latest!) as Uint8Array)
     bytes[20] = bytes[20]! ^ 1

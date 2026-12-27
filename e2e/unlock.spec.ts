@@ -53,24 +53,16 @@ test('the passphrase can be shown while typing', async ({ page }) => {
   await expect(field).toHaveAttribute('type', 'text')
 })
 
-test('Data shows the prices and how each source answered', async ({ page }) => {
+test('Data shows what was published, and no chance', async ({ page }) => {
   await unlock(page)
   await openData(page)
   await expect(page.getByText('Prices from Thu 24 Dec')).toBeVisible()
-  const table = page.getByRole('table', { name: 'Prices' })
-  await expect(table.getByRole('row', { name: /ALFA/ })).toHaveText(
-    /ALFA.*1,234\.50.*1,234\.50/,
-  )
-  await expect(table.getByRole('row', { name: /BETA/ })).toHaveText(
-    /BETA.*1,000\.00.*not checked/,
-  )
-  const sources = page.getByRole('list', { name: 'Sources' })
-  await expect(sources.getByRole('listitem')).toHaveCount(6)
-  for (const item of await sources.getByRole('listitem').all()) {
-    await expect(item).toHaveText(/answered|no answer/)
-  }
+  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
+  await expect(page.getByText('Checked with the NSE daily file')).toBeVisible()
+  await expect(page.getByText('Result dates read')).toBeVisible()
+  await expect(page.getByRole('main')).not.toContainText('%')
   await page.getByRole('button', { name: 'Check for new data' }).click()
-  await expect(table.getByRole('row', { name: /ALFA/ })).toBeVisible()
+  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
 })
 
 test('the data still shows offline after it was seen once', async ({
@@ -81,12 +73,12 @@ test('the data still shows offline after it was seen once', async ({
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await openData(page)
-  await expect(page.getByRole('row', { name: /ALFA/ })).toBeVisible()
+  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
 
   await context.setOffline(true)
   await page.reload()
   await expect(heading(page, 'Data')).toBeVisible()
-  await expect(page.getByRole('row', { name: /ALFA/ })).toBeVisible()
+  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
 })
 
 test('locking asks first, keeps the backup, and returns to the lock', async ({
@@ -140,7 +132,7 @@ for (const [theme, name] of [
     }) => {
       await unlock(page)
       await openData(page)
-      await expect(page.getByRole('row', { name: /ALFA/ })).toBeVisible()
+      await expect(page.getByText('1 of 3 stocks')).toBeVisible()
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
     })

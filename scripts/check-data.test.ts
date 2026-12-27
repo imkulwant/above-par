@@ -28,16 +28,16 @@ test('reports an unknown field', async () => {
 })
 
 test('reports a file that does not fit, one that is not JSON, and an unknown name', async () => {
-  const file = join(dir, 'probe.json')
+  const file = join(dir, 'companies.json')
   const json = JSON.parse(await readFile(file, 'utf8'))
-  json.signalDate = '2026-02-30'
+  json.asOf = '2026-02-30'
   await writeFile(file, JSON.stringify(json))
   await writeFile(join(dir, 'prices.json'), 'nope')
   await writeFile(join(dir, 'notes.json'), '{}')
   expect(await checkFolder(dir)).toEqual([
+    'companies.json: asOf: Not a date (YYYY-MM-DD)',
     'notes.json: unknown data file',
     'prices.json: not JSON',
-    'probe.json: signalDate: Not a date (YYYY-MM-DD)',
   ])
 })
 

@@ -270,11 +270,11 @@ Only `no_price` and `mismatch` count towards the 30%. If `sec_list.csv` or `SEKI
 - Consumes: `nightly.yml` from Task 1.7. It already runs `swing.scan`, checks the contract before sealing, and stops after 30 minutes. 500 stocks at 0.5 s plus the answer time take about 7 minutes, so it stays as it is.
 - Produces: a `data` branch without the probe.
 
-- [ ] **Step 1: Write the failing tests.** `run` deletes `.data-raw/probe.json` when it publishes, so `seal.mjs` drops it from the manifest. In the e2e spec, More → Data shows "Prices from Thu 24 Dec" and the count from the example file in the form "489 of 496 stocks", whether the NSE check ran, and whether result dates were read. It shows no chance: those come in Phase 5, with par beside them.
-- [ ] **Step 2: Run** `npm run test:engine && npx playwright test e2e/unlock.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Leave `scripts/` alone: `unseal.mjs` must still open the old file once.
-- [ ] **Step 4: Run** `npm run verify && npm run test:e2e`, then `git grep -il probe -- src fixtures e2e`. Expected: PASS, and no result from the search.
-- [ ] **Step 5: Commit** `feat(phase-4): publish the full scan every night`. Ask Kul before pushing. The next run removes the encrypted probe file from the `data` branch.
+- [x] **Step 1: Write the failing tests.** `run` deletes `.data-raw/probe.json` when it publishes, so `seal.mjs` drops it from the manifest. In the e2e spec, More → Data shows "Prices from Thu 24 Dec" and the count from the example file in the form "489 of 496 stocks", whether the NSE check ran, and whether result dates were read. It shows no chance: those come in Phase 5, with par beside them.
+- [x] **Step 2: Run** `npm run test:engine && npx playwright test e2e/unlock.spec.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** Leave `scripts/` alone: `unseal.mjs` must still open the old file once.
+- [x] **Step 4: Run** `npm run verify && npm run test:e2e`, then `git grep -il probe -- src fixtures e2e`. Expected: PASS, and no result from the search.
+- [x] **Step 5: Commit** `feat(phase-4): publish the full scan every night`. Ask Kul before pushing. The next run removes the encrypted probe file from the `data` branch.
 
 ---
 

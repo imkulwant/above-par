@@ -62,7 +62,6 @@ describe('sealFolder and unsealFolder', () => {
         'companies',
         'latest',
         'prices',
-        'probe',
         'record-2026-12',
       ])
       const names = (await readdir(out)).sort()
@@ -70,7 +69,7 @@ describe('sealFolder and unsealFolder', () => {
       for (const name of names.filter((n) => n !== 'manifest.json')) {
         expect(name).toMatch(/^[a-z0-9-]+\.[0-9a-f]{16}\.bin$/)
       }
-      expect(names).toHaveLength(6)
+      expect(names).toHaveLength(5)
       const m = await manifest()
       expect(Buffer.from(m.salt, 'base64')).toHaveLength(16)
       expect(m.iterations).toBe(600_000)
@@ -103,11 +102,11 @@ describe('sealFolder and unsealFolder', () => {
       const after = await manifest()
       expect(after.salt).toBe(before.salt)
       expect(after.files.prices).not.toBe(before.files.prices)
-      for (const name of ['latest', 'companies', 'probe', 'record-2026-12']) {
+      for (const name of ['latest', 'companies', 'record-2026-12']) {
         expect(after.files[name]).toBe(before.files[name])
       }
       expect(await readdir(out)).not.toContain(before.files.prices)
-      expect(await readdir(out)).toHaveLength(6)
+      expect(await readdir(out)).toHaveLength(5)
     },
     SLOW,
   )
@@ -138,7 +137,7 @@ describe('sealFolder and unsealFolder', () => {
       for (const name of Object.keys(before.files)) {
         expect(after.files[name]).not.toBe(before.files[name])
       }
-      expect(await readdir(out)).toHaveLength(6)
+      expect(await readdir(out)).toHaveLength(5)
       await expect(seal()).rejects.toThrow('does not open the published files')
     },
     SLOW,
@@ -147,6 +146,7 @@ describe('sealFolder and unsealFolder', () => {
   test(
     'a published month of the record may not go missing, other files may',
     async () => {
+      await writeFile(join(raw, 'probe.json'), '{}')
       await seal()
       await rm(join(raw, 'record-2026-12.json'))
       await expect(seal()).rejects.toThrow(
@@ -189,7 +189,6 @@ describe('sealFolder and unsealFolder', () => {
         'companies',
         'latest',
         'prices',
-        'probe',
         'record-2026-12',
       ])
       for (const name of files) {

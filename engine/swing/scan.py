@@ -336,6 +336,8 @@ class _Run:
         # 9: write everything at once
         price_rows.sort(key=lambda r: r['symbol'])
         write_files(self.raw, {'latest': latest, 'prices': prices_file(price_rows), **records})
+        # The small file of Phase 1. Without it here, seal.mjs drops it from the manifest.
+        (self.raw / 'probe.json').unlink(missing_ok=True)
         reasons = Counter(f['reason'] for f in failed)
         detail = ', '.join(f'{reason} {reasons[reason]}' for reason in sorted(reasons))
         published = sum(1 for r in rows if not r.get('oldSignalDate'))

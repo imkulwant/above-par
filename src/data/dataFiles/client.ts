@@ -6,14 +6,12 @@ import {
   CompaniesSchema,
   LatestSchema,
   PricesSchema,
-  ProbeSchema,
   RecordSchema,
   type Companies,
   type DataFileName,
   type Latest,
   type Manifest,
   type Prices,
-  type Probe,
   type RecordMonth,
 } from '../../domain/contract.ts'
 import type { DataKey } from '../../domain/types'
@@ -40,8 +38,6 @@ export interface DataClient {
   companies(): Promise<FileResult<Companies>>
   record(month: string): Promise<FileResult<RecordMonth>>
   recordMonths(): Promise<string[]>
-  /** Phase 1 to 4 only. */
-  probe(): Promise<FileResult<Probe>>
 }
 
 const UNEXPECTED_FORM = 'The data has an unexpected form. Update the app.'
@@ -169,14 +165,9 @@ export function createDataClient(env: LoaderEnv): DataClient {
       const fetched = await fetchManifest()
       if (fetched === 'offline') return 'offline'
       if (fetched === 'missing') return 'no_data'
-      // The passphrase is tried on the list, or on the probe before there is one.
-      const name: DataFileName | null =
-        fetched.files.latest !== undefined
-          ? 'latest'
-          : fetched.files.probe !== undefined
-            ? 'probe'
-            : null
-      if (!name) return 'no_data'
+      // The passphrase is tried on the list.
+      const name: DataFileName = 'latest'
+      if (fetched.files.latest === undefined) return 'no_data'
       const file = await loader.file(fetched.files[name]!)
       if (file.kind === 'offline') return 'offline'
       if (file.kind === 'missing') return 'no_data'
@@ -226,7 +217,6 @@ export function createDataClient(env: LoaderEnv): DataClient {
     prices: () => load('prices', PricesSchema),
     companies: () => load('companies', CompaniesSchema),
     record: (month) => load(`record-${month}`, RecordSchema),
-    probe: () => load('probe', ProbeSchema),
 
     async recordMonths() {
       const current = await knownManifest()

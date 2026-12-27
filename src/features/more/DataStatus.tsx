@@ -1,28 +1,19 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { dataClient } from '../../data/dataFiles/client'
-import { formatPrice, formatWeekdayDay } from '../../domain/format'
-import type { Probe } from '../../domain/contract'
+import { formatWeekdayDay } from '../../domain/format'
+import type { Latest } from '../../domain/contract'
 import { Button } from '../../ui/Button'
 import { Loading } from '../../ui/Loading'
 import { useAsync } from '../../ui/useAsync'
 
-const SOURCE_NAMES: Record<string, string> = {
-  yahoo_prices: 'Yahoo prices',
-  yahoo_fx: 'Yahoo exchange rate',
-  yahoo_companies: 'Yahoo company figures',
-  nse_prices: 'NSE daily file',
-  nse_index: 'Nifty 500 list',
-  nse_results: 'NSE results calendar',
-}
-
 async function loadStatus() {
   const access = await dataClient.access()
   if (access !== 'open') return { access } as const
-  return { access, probe: await dataClient.probe() } as const
+  return { access, latest: await dataClient.latest() } as const
 }
 
-/** What was published last, and how each source answered. */
+/** What was published last, and which checks ran. Chances come with par, on Today. */
 export function DataStatus() {
   const [version, setVersion] = useState(0)
   const [note, setNote] = useState<string | null>(null)
@@ -53,7 +44,7 @@ export function DataStatus() {
       {state.status === 'ready' &&
         (state.value.access === 'open' ? (
           <>
-            <ProbeView result={state.value.probe} />
+            <LatestView result={state.value.latest} />
             <Button
               variant="secondary"
               disabled={checking}
@@ -83,14 +74,14 @@ export function DataStatus() {
   )
 }
 
-function ProbeView({
+function LatestView({
   result,
 }: {
-  result: Awaited<ReturnType<typeof dataClient.probe>>
+  result: Awaited<ReturnType<typeof dataClient.latest>>
 }) {
   switch (result.status) {
     case 'ready':
-      return <ProbeTable probe={result.value} saved={result.saved} />
+      return <Published latest={result.value} saved={result.saved} />
     case 'missing':
       return <p>No data has been published yet.</p>
     case 'offline':
@@ -102,67 +93,33 @@ function ProbeView({
   }
 }
 
-function ProbeTable({ probe, saved }: { probe: Probe; saved: boolean }) {
+function Published({ latest, saved }: { latest: Latest; saved: boolean }) {
+  const market = latest.markets.NSE
+  const published = latest.rows.filter((row) => !row.oldSignalDate).length
   return (
     <>
       <p className="text-lg font-semibold">
-        Prices from {formatWeekdayDay(probe.signalDate)}
+        Prices from {formatWeekdayDay(market.signalDate)}
       </p>
       {saved && (
         <p className="text-warning">
           The newest data could not be loaded. This is the last saved copy.
         </p>
       )}
-      <table className="w-full text-left tabular-nums">
-        <caption className="sr-only">Prices</caption>
-        <thead className="text-sm text-muted">
-          <tr>
-            <th scope="col" className="py-1 font-normal">
-              Stock
-            </th>
-            <th scope="col" className="py-1 text-right font-normal">
-              Yahoo
-            </th>
-            <th scope="col" className="py-1 text-right font-normal">
-              NSE
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {probe.rows.map((row) => (
-            <tr key={row.symbol} className="border-t border-border">
-              <th scope="row" className="py-1 font-semibold">
-                {row.symbol}
-              </th>
-              <td className="py-1 text-right">{formatPrice(row.close)}</td>
-              <td className="py-1 text-right">
-                {row.nseClose === null ? (
-                  <span className="text-muted">not checked</span>
-                ) : (
-                  formatPrice(row.nseClose)
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h3 id="sources-heading" className="text-sm text-muted">
-        Sources
-      </h3>
-      <ul aria-labelledby="sources-heading" className="flex flex-col gap-1">
-        {probe.sources.map((source) => (
-          <li key={source.name} className="flex justify-between gap-2">
-            <span>{SOURCE_NAMES[source.name] ?? source.name}</span>
-            <span className={source.ok ? '' : 'text-muted'}>
-              {source.ok
-                ? 'answered'
-                : source.status === 0
-                  ? 'no answer'
-                  : `no answer (${source.status})`}
-              , {source.seconds.toFixed(1)} s
-            </span>
-          </li>
-        ))}
+      <ul className="flex flex-col gap-1">
+        <li>
+          {published} of {latest.scanned} stocks
+        </li>
+        <li className={latest.checkedWithExchange ? '' : 'text-muted'}>
+          {latest.checkedWithExchange
+            ? 'Checked with the NSE daily file'
+            : 'Not checked with the NSE daily file'}
+        </li>
+        <li className={latest.resultsChecked ? '' : 'text-muted'}>
+          {latest.resultsChecked
+            ? 'Result dates read'
+            : 'Result dates could not be read'}
+        </li>
       </ul>
     </>
   )

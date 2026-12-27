@@ -2,18 +2,16 @@ import { expect, test } from 'vitest'
 import companies from '../../fixtures/contract/companies.json'
 import latest from '../../fixtures/contract/latest.json'
 import prices from '../../fixtures/contract/prices.json'
-import probe from '../../fixtures/contract/probe.json'
 import record from '../../fixtures/contract/record-2026-12.json'
 import {
   LatestSchema,
   ManifestSchema,
   PricesSchema,
-  ProbeSchema,
   RecordSchema,
   schemaFor,
 } from './contract.ts'
 
-const files = { latest, prices, companies, 'record-2026-12': record, probe }
+const files = { latest, prices, companies, 'record-2026-12': record }
 
 test.each(Object.entries(files))('%s fits the contract', (name, json) => {
   expect(schemaFor(name)!.safeParse(json).error).toBeUndefined()
@@ -46,9 +44,9 @@ test.each<[string, (row: Row) => void]>([
 })
 
 test('refuses a date that does not exist', () => {
-  expect(
-    ProbeSchema.safeParse({ ...probe, signalDate: '2026-02-30' }).success,
-  ).toBe(false)
+  const copy = structuredClone(latest)
+  copy.markets.NSE.signalDate = '2026-02-30'
+  expect(LatestSchema.safeParse(copy).success).toBe(false)
 })
 
 test('an unknown field does not break an installed app', () => {

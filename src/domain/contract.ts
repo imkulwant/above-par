@@ -255,26 +255,11 @@ export const RecordSchema = z.object({
   ),
 })
 
-/** The file of Phase 1 that measures the sources. Phase 4 removes it. */
-export const ProbeSchema = z.object({
-  signalDate: date,
-  rows: z.array(z.object({ symbol, close: price, nseClose: price.nullable() })),
-  sources: z.array(
-    z.object({
-      name: z.string().max(50),
-      ok: z.boolean(),
-      /** 0 means no answer. */
-      status: z.number().int().nonnegative(),
-      seconds: z.number().nonnegative(),
-    }),
-  ),
-})
-
 export type DataFileName =
-  'latest' | 'prices' | 'companies' | 'probe' | `record-${string}`
+  'latest' | 'prices' | 'companies' | `record-${string}`
 
 const RECORD_NAME = /^record-\d{4}-(0[1-9]|1[0-2])$/
-const FIXED_NAMES = ['latest', 'prices', 'companies', 'probe'] as const
+const FIXED_NAMES = ['latest', 'prices', 'companies'] as const
 
 export function isDataFileName(name: string): name is DataFileName {
   return (
@@ -312,8 +297,6 @@ export function schemaFor(name: string): z.ZodType | null {
       return PricesSchema
     case 'companies':
       return CompaniesSchema
-    case 'probe':
-      return ProbeSchema
     default:
       return RECORD_NAME.test(name) ? RecordSchema : null
   }
@@ -334,4 +317,3 @@ export type CompanyRow = z.infer<typeof CompanyRowSchema>
 export type RecordMonth = z.infer<typeof RecordSchema>
 export type RecordPlan = z.infer<typeof RecordPlanSchema>
 export type Manifest = z.infer<typeof ManifestSchema>
-export type Probe = z.infer<typeof ProbeSchema>
