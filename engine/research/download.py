@@ -185,12 +185,18 @@ def download(folder: Path, today: str, get: Callable[[str], bytes], *, at_least:
     return manifest
 
 
+def load_sessions(folder: Path) -> list[str]:
+    """The sessions of the cache, from its manifest alone."""
+    manifest = json.loads((folder / 'manifest.json').read_text())
+    return Calendar.load().between(manifest['firstSession'], manifest['lastSession'])
+
+
 def load(folder: Path) -> tuple[dict[str, Quotes], list[float], list[str]]:
     """The repaired bars of every stock, the index's close on each session, and
     the sessions. Applies real_bars, fill_from_nse and after_cut, in that order."""
     manifest = json.loads((folder / 'manifest.json').read_text())
     calendar = Calendar.load()
-    sessions = calendar.between(manifest['firstSession'], manifest['lastSession'])
+    sessions = load_sessions(folder)
     nse = {day: parse_nse(_nse_path(folder, day).read_bytes()) for day in manifest['filledSessions']}
     breaks = load_breaks()
     out = {}

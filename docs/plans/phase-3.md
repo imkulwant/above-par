@@ -203,7 +203,7 @@ class HoldoutError(Exception)
 - **Tenths.** All predictions of the six years, sorted by chance, then day, then symbol, cut into ten groups of equal size.
 - **Passes,** at 20 sessions: `lossLower` (lower log loss than every simpler method), `topTen` (low end of the range above 0), `calibrated` (at most 3.0 points apart in every tenth).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_months_are_drawn_as_a_whole(self):
@@ -219,8 +219,8 @@ def test_2026_is_closed(self):
 ```
 
   Also: `log_loss` of three equal chances is 1.098612. `top_ten` breaks ties by average, then symbol. `tenths` of 25 rows gives sizes that differ by at most 1. `passes` returns all three as `False` for method A. An invented method that knows the answer passes all three, and one with random chances does not.
-- [ ] **Step 2: Run** `npm run test:research` (FAIL), **implement,** and run again. Expected: PASS. `split` raises `HoldoutError` for 2026 unless it is called with the token that only `open_holdout` in Task 3.6 creates.
-- [ ] **Step 3: Commit** `feat(phase-3): test the methods year by year`
+- [x] **Step 2: Run** `npm run test:research` (FAIL), **implement,** and run again. Expected: PASS. `split` raises `HoldoutError` for 2026 unless it is called with the token that only `open_holdout` in Task 3.6 creates.
+- [x] **Step 3: Commit** `feat(phase-3): test the methods year by year`
 
 ---
 
