@@ -12,3 +12,15 @@ export interface Setting {
   value: unknown
   updatedAt: EpochMs
 }
+
+/**
+ * The key that opens the data files, kept in IndexedDB and never in a backup.
+ * `salt` and `iterations` are those of the manifest it was made for: when the
+ * published ones differ, the passphrase was changed.
+ */
+export interface DataKey {
+  id: 'data'
+  key: CryptoKey
+  salt: string
+  iterations: number
+}

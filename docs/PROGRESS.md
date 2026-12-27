@@ -5,8 +5,8 @@
 - Phase 0 done on 2026-12-27. The app is live at https://imkulwant.github.io/above-par/.
   Kul gave the go-ahead for Phase 1. The [HUMAN] checks of Task 0.8 (install, offline start on both devices, the other two apps unchanged) were not reported in detail.
 - Phase: 1, the lock and the pipeline.
-- Done in Phase 1: Tasks 1.1 to 1.3.
-- Next task: 1.4, the loader and the client.
+- Done in Phase 1: Tasks 1.1 to 1.4.
+- Next task: 1.5, unlock, lock and data status.
 
 ## Known issues and open items
 

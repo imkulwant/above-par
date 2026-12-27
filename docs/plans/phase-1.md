@@ -207,7 +207,7 @@ export function createDataClient(env: { fetch: typeof fetch; base: string; stora
 export const dataClient: DataClient
 ```
 
-- [ ] **Step 1: Write the failing tests.** `crypto.test.ts` opens `fixtures/crypto/known.json` from Task 1.2 and gets `{ ok: true }`, and `deriveKey(…).extractable` is `false`. `client.test.ts` uses a fake site that maps a path to bytes, 404 or "down" and records every request. The files are sealed with `scripts/lib/crypto.mjs`. `P1` and `P2` are two paths of `latest`.
+- [x] **Step 1: Write the failing tests.** `crypto.test.ts` opens `fixtures/crypto/known.json` from Task 1.2 and gets `{ ok: true }`, and `deriveKey(…).extractable` is `false`. `client.test.ts` uses a fake site that maps a path to bytes, 404 or "down" and records every request. The files are sealed with `scripts/lib/crypto.mjs`. `P1` and `P2` are two paths of `latest`.
   1. `unlock('wrong-passphrase-here')` is `'wrong'` and stores no key. The right one is `'ok'`, and `latest()` is ready with `rows[0].symbol` `ALFA` and `saved: false`.
   2. No manifest gives `'no_data'`. A dead network gives `'offline'`.
   3. **The site was updated while the app was open.** The client knows manifest 1, and the site now has manifest 2 and answers 404 for `P1`. `latest()` returns the content of `P2` with `saved: false`, and the requests are exactly `[P1, 'manifest.json', P2]`.
@@ -217,10 +217,10 @@ export const dataClient: DataClient
   7. A file without `rows` gives the error "The data has an unexpected form. Update the app." A name that is not in the manifest gives `missing`.
   8. `lock()` removes the key and `par.dataPaths`. `access()` is then `'no_key'`, and trades are untouched.
   9. A `.bin` file with one byte changed gives `error`, never a value.
-- [ ] **Step 2: Run** `npx vitest run src/data/dataFiles`. Expected: FAIL.
-- [ ] **Step 3: Implement.** The manifest is fetched with `{ cache: 'no-cache' }` and kept in memory. Check `response.ok`, because Pages answers a missing file with an HTML page. `unlock` tests the passphrase on `latest`, or on `probe` if there is no `latest`. A different salt or number of rounds than the stored key means the passphrase was changed. Save a path only after its file was decrypted and passed Zod.
-- [ ] **Step 4: Run again,** then `npm run verify`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-1): load and unlock the data on the device`
+- [x] **Step 2: Run** `npx vitest run src/data/dataFiles`. Expected: FAIL.
+- [x] **Step 3: Implement.** The manifest is fetched with `{ cache: 'no-cache' }` and kept in memory. Check `response.ok`, because Pages answers a missing file with an HTML page. `unlock` tests the passphrase on `latest`, or on `probe` if there is no `latest`. A different salt or number of rounds than the stored key means the passphrase was changed. Save a path only after its file was decrypted and passed Zod.
+- [x] **Step 4: Run again,** then `npm run verify`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-1): load and unlock the data on the device`
 
 ---
 
