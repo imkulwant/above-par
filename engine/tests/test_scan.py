@@ -1,144 +1,232 @@
 import contextlib
 import io
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
-import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest import mock
 
 from swing import scan
-from swing.http import SourceError
-from swing.prices import nse_url
+from swing.calendar import Calendar
+from tests.fakes import SYMBOLS, FakeWeb, market
 
+ROOT = Path(__file__).resolve().parents[2]
 INDIA = timezone(timedelta(hours=5, minutes=30))
-SYMBOLS = [f'SYM{chr(65 + i)}{chr(65 + i)}' for i in range(25)]  # SYMAA ... SYMYY
-DAYS = [(1797911100, '2026-12-22'), (1797997500, '2026-12-23'), (1798083900, '2026-12-24')]
+CALENDAR = Calendar.load()
+STOCKS, INDEX = market('2025-09-01', '2027-08-31')
+DAY = '2027-01-11'
+HOLDS = ('5', '10', '20', '40', '60')
 
 
-def close_of(symbol: str, day: int) -> float:
-    return round(500 + 37.25 * SYMBOLS.index(symbol) + day * 1.5, 2)
+def odds(target=0.32, stop=0.42):
+    return {'target': target, 'stop': stop, 'time': round(1 - target - stop, 10),
+            'timeQ': [-0.9 + 0.2 * i for i in range(11)], 'avgR': 0.05, 'se': 0.01}
 
 
-def chart(symbol: str) -> bytes:
-    closes = [close_of(symbol, i) for i in range(3)]
-    return json.dumps({'chart': {'result': [{
-        'meta': {'regularMarketTime': 1798106400, 'gmtoffset': 19800},
-        'timestamp': [t for t, _ in DAYS],
-        'indicators': {'quote': [{
-            'open': closes, 'high': [c + 5 for c in closes], 'low': [c - 5 for c in closes],
-            'close': closes, 'volume': [1000, 2000, 3000]}]}}], 'error': None}}).encode()
+MODEL = {'schemaVersion': 1, 'method': 'B', 'beatsPar': False, 'trainedTo': '2026-11-26',
+         'par': {h: odds() for h in HOLDS},
+         'setups': {name: {h: {**odds(0.34, 0.40), 'n': 1000} for h in HOLDS}
+                    for name in ('breakout_20d', 'bull_flag', 'oversold', 'oversold_bounce', 'reclaim_ma20')},
+         'regression': None}
 
 
-def nse_file(day: int = 2) -> bytes:
-    header = 'TradDt,Sgmt,TckrSymb,SctySrs,OpnPric,HghPric,LwPric,ClsPric,TtlTradgVol\n'
-    rows = ''.join(
-        f'{DAYS[day][1]},CM,{s},EQ,{close_of(s, day)},{close_of(s, day) + 5},{close_of(s, day) - 5},{close_of(s, day)},3000\n'
-        for s in SYMBOLS)
-    buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, 'w') as archive:
-        archive.writestr('bhav.csv', header + rows)
-    return buffer.getvalue()
+def evening(day: str) -> datetime:
+    return datetime.fromisoformat(f'{day}T18:00:00+05:30')
 
 
-class FakeSite:
-    def __init__(self, missing=(), nse_down=False):
-        self.missing = set(missing)
-        self.nse_down = nse_down
-        self.urls = []
-
-    def get(self, url: str) -> bytes:
-        self.urls.append(url)
-        if '/v8/finance/chart/' in url:
-            name = url.split('/chart/')[1].split('?')[0].replace('.NS', '')
-            if name in self.missing:
-                raise SourceError(404)
-            if name in SYMBOLS:
-                return chart(name)
-            return chart(SYMBOLS[0])  # the exchange rate
-        if 'BhavCopy' in url:
-            if self.nse_down:
-                raise SourceError(0)
-            day = 2 if '20261224' in url else 1
-            return nse_file(day)
-        return b'{}'
-
-
-class SignalDayTest(unittest.TestCase):
-    def test_the_most_common_date(self):
-        self.assertEqual(scan.signal_day(['2026-12-24', '2026-12-23', '2026-12-24']), '2026-12-24')
-
-
-class RunTest(unittest.TestCase):
+class ScanTest(unittest.TestCase):
     def setUp(self):
-        self.raw = Path(tempfile.mkdtemp())
-        patch = mock.patch.object(scan, 'PROBE', SYMBOLS)
-        patch.start()
-        self.addCleanup(patch.stop)
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        root = Path(self.temp.name)
+        self.raw = root / 'raw'
+        self.model = root / 'model.json'
+        self.model.write_text(json.dumps(MODEL))
+        self.breaks = root / 'breaks.json'
+        self.breaks.write_text('[]')
 
-    def run_scan(self, when: str, site: FakeSite):
+    def run_on(self, day, web, now=None):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = scan.run(self.raw, datetime.fromisoformat(when), site.get)
+            code = scan.run(self.raw, now or evening(day), web.get, at_least=10, breaks=self.breaks, model=self.model)
         return code, out.getvalue()
 
-    def probe(self):
-        return json.loads((self.raw / 'probe.json').read_text())
+    def web(self, until=DAY, **switches):
+        return FakeWeb(STOCKS, INDEX, until, **switches)
 
-    def test_after_the_close_it_publishes_25_rows(self):
-        site = FakeSite()
-        code, out = self.run_scan('2026-12-24T17:17:00+05:30', site)
+    def files(self):
+        return {p.name: p.read_bytes() for p in sorted(self.raw.glob('*.json'))} if self.raw.exists() else {}
+
+    def latest(self):
+        return json.loads((self.raw / 'latest.json').read_text())
+
+    def prices(self):
+        return {r['symbol']: r for r in json.loads((self.raw / 'prices.json').read_text())['rows']}
+
+    def record(self, month='2027-01'):
+        return json.loads((self.raw / f'record-{month}.json').read_text())
+
+    def test_a_normal_evening(self):
+        code, log = self.run_on(DAY, self.web())
+        self.assertEqual(code, 0, log)
+        latest = self.latest()
+        self.assertEqual((latest['scanned'], latest['markets']['NSE']['signalDate']), (20, DAY))
+        self.assertEqual(len(latest['rows']), 20)
+        self.assertTrue(latest['checkedWithExchange'] and latest['resultsChecked'])
+        self.assertEqual(len(self.record()['plans']), 50)
+        self.assertRegex(log, rf'^{DAY}: scanned 20, published 20, failed 0 \(\), exchange yes, results yes, '
+                              r'method B, \d+ s\n$')
+        if shutil.which('node'):
+            done = subprocess.run(['node', 'scripts/check-data.ts', str(self.raw)], cwd=ROOT,
+                                  capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+
+    def test_the_same_evening_again_changes_nothing(self):
+        self.run_on(DAY, self.web())
+        before = self.files()
+        web = self.web()
+        code, log = self.run_on(DAY, web)
+        self.assertEqual((code, web.urls), (0, []))
+        self.assertIn(f'already published: {DAY}', log)
+        self.assertEqual(self.files(), before)
+
+    def test_a_sunday_and_a_holiday(self):
+        for published, day in (('2027-01-22', '2027-01-24'), ('2027-01-25', '2027-01-26')):   # Sunday, Republic Day
+            self.run_on(published, self.web(published))
+            before = self.files()
+            web = self.web(published)
+            code, log = self.run_on(day, web)
+            self.assertEqual((code, web.urls), (0, []))
+            self.assertIn(f'already published: {published}', log)
+            self.assertEqual(self.files(), before)
+
+    def test_a_late_holiday(self):
+        self.run_on('2027-01-08', self.web('2027-01-08'))
+        before = self.files()
+        code, log = self.run_on(DAY, self.web(holiday={DAY}))
         self.assertEqual(code, 0)
-        probe = self.probe()
-        self.assertEqual(probe['signalDate'], '2026-12-24')
-        self.assertEqual(len(probe['rows']), 25)
-        self.assertEqual(probe['rows'][0], {'symbol': 'SYMAA', 'close': 503.0, 'nseClose': 503.0})
-        names = [s['name'] for s in probe['sources']]
-        self.assertEqual(names, ['yahoo_prices', 'yahoo_fx', 'yahoo_companies', 'nse_prices', 'nse_index', 'nse_results'])
-        self.assertTrue(all(s['ok'] for s in probe['sources']))
-        self.assertIn(nse_url('2026-12-24'), site.urls)
-        self.assertIn('NSE check: 25 of 25 within 0.5%', out)
+        self.assertIn('treated as a holiday', log)
+        self.assertEqual(self.files(), before)
+        # Yahoo with one price and volume 0 is no trading either: the same.
+        flat = {s: [b._replace(open=b.close, high=b.close, low=b.close, volume=0) if b.date == DAY else b
+                    for b in bars] for s, bars in STOCKS.items()}
+        index = [b._replace(volume=0, open=b.close, high=b.close, low=b.close) for b in INDEX if b.date != DAY]
+        code, log = self.run_on(DAY, _FlatWeb(flat, index, DAY))
+        self.assertEqual(code, 0, log)
+        self.assertIn('treated as a holiday', log)
+        self.assertEqual(self.files(), before)
 
-    def test_before_four_the_bar_of_the_day_is_ignored(self):
-        code, _ = self.run_scan('2026-12-24T15:00:00+05:30', FakeSite())
-        self.assertEqual(code, 0)
-        probe = self.probe()
-        self.assertEqual(probe['signalDate'], '2026-12-23')
-        self.assertEqual(probe['rows'][0]['close'], close_of('SYMAA', 1))
+    def test_yahoo_misses_the_day_and_the_nse_has_it(self):
+        code, log = self.run_on(DAY, self.web(yahoo_missing={DAY}))
+        self.assertEqual(code, 0, log)
+        self.assertEqual(self.latest()['markets']['NSE']['signalDate'], DAY)
+        self.assertEqual(len(self.latest()['rows']), 20)
+        self.assertEqual(self.prices()['ALFA']['sessions'][-1], DAY)
 
-    def test_the_second_run_of_the_day_changes_nothing(self):
-        self.run_scan('2026-12-24T17:17:00+05:30', FakeSite())
-        before = (self.raw / 'probe.json').read_bytes()
-        code, out = self.run_scan('2026-12-24T20:17:00+05:30', FakeSite())
-        self.assertEqual(code, 0)
-        self.assertEqual((self.raw / 'probe.json').read_bytes(), before)
-        self.assertIn('already published: 2026-12-24', out)
-        self.assertIn('prices changed since then: 0 of 25', out)
+    def test_the_evening_after_a_late_holiday(self):
+        self.run_on('2027-01-08', self.web('2027-01-08'))
+        self.run_on(DAY, self.web(holiday={DAY}))
+        code, log = self.run_on('2027-01-12', self.web('2027-01-12', holiday={DAY}))
+        self.assertEqual(code, 0, log)
+        self.assertNotIn(DAY, self.latest()['markets']['NSE']['sessions'])
+        opened = [p for p in self.record()['plans'] if p['signalDate'] == '2027-01-08' and p['status'] == 'open']
+        self.assertTrue(opened)
+        self.assertEqual({p['session'] for p in opened}, {1})     # 2027-01-12 only; the holiday did not count
 
-    def test_without_the_nse_it_publishes_unchecked(self):
-        code, out = self.run_scan('2026-12-24T17:17:00+05:30', FakeSite(nse_down=True))
-        self.assertEqual(code, 0)
-        probe = self.probe()
-        self.assertTrue(all(row['nseClose'] is None for row in probe['rows']))
-        nse = next(s for s in probe['sources'] if s['name'] == 'nse_prices')
-        self.assertEqual((nse['ok'], nse['status']), (False, 0))
-        self.assertIn('NSE check: not available', out)
-
-    def test_eight_missing_stocks_stop_it_and_seven_do_not(self):
-        code, out = self.run_scan('2026-12-24T17:17:00+05:30', FakeSite(missing=SYMBOLS[:8]))
+    def test_six_of_twenty_without_a_price_still_publish(self):
+        self.run_on('2027-01-08', self.web('2027-01-08'))
+        code, log = self.run_on(DAY, self.web(no_answer=SYMBOLS[:6]))
+        self.assertEqual(code, 0, log)
+        old = [r for r in self.latest()['rows'] if r.get('oldSignalDate')]
+        self.assertEqual(sorted(r['symbol'] for r in old), sorted(SYMBOLS[:6]))
+        self.assertEqual({r['oldSignalDate'] for r in old}, {'2027-01-08'})
+        before = self.files()
+        code, log = self.run_on('2027-01-12', self.web('2027-01-12', no_answer=SYMBOLS[:7]))
         self.assertEqual(code, 1)
-        self.assertFalse((self.raw / 'probe.json').exists())
-        self.assertIn('8 of 25', out)
+        self.assertEqual(self.files(), before)
 
-        code, _ = self.run_scan('2026-12-24T17:17:00+05:30', FakeSite(missing=SYMBOLS[:7]))
+    def test_the_nse_is_not_reachable(self):
+        code, log = self.run_on(DAY, self.web(down={'nse'}))
+        self.assertEqual(code, 0, log)
+        self.assertFalse(self.latest()['checkedWithExchange'])
+        self.assertIn('exchange no', log)
+
+    def test_the_results_calendar_is_off(self):
+        code, _ = self.run_on(DAY, self.web(down={'events'}))
         self.assertEqual(code, 0)
-        self.assertEqual(len(self.probe()['rows']), 18)
+        self.assertFalse(self.latest()['resultsChecked'])
+        self.assertFalse(any('resultsOn' in r for r in self.latest()['rows']))
+        self.run_on('2027-01-12', self.web('2027-01-12'))
+        alfa = next(r for r in self.latest()['rows'] if r['symbol'] == 'ALFA')
+        self.assertEqual(alfa['resultsOn'], '2027-01-28')
 
-    def test_the_output_names_no_stock_and_no_price(self):
-        _, out = self.run_scan('2026-12-24T17:17:00+05:30', FakeSite(missing=SYMBOLS[:2]))
+    def test_a_new_price_break_is_paused(self):
+        self.run_on('2027-01-08', self.web('2027-01-08'))
+        symbol = next(p['symbol'] for p in self.record()['plans'] if p['hold'] == 60)
+        broken = {s: [b._replace(open=round(b.open * 0.75, 2), high=round(b.high * 0.75, 2),
+                                 low=round(b.low * 0.75, 2), close=round(b.close * 0.75, 2))
+                      if s == symbol and b.date >= DAY else b for b in bars] for s, bars in STOCKS.items()}
+        code, log = self.run_on(DAY, FakeWeb(broken, INDEX, DAY))
+        self.assertEqual(code, 0, log)
+        latest = self.latest()
+        self.assertIn({'symbol': symbol, 'reason': 'price_break'}, latest['failed'])
+        self.assertNotIn(symbol, [r['symbol'] for r in latest['rows']])
+        self.assertEqual(self.prices()[symbol]['breaks'], [DAY])
+        plans = [p for p in self.record()['plans'] if p['symbol'] == symbol and p['signalDate'] == '2027-01-08']
+        self.assertTrue(plans and all(p['status'] == 'paused' for p in plans))
+        # Marked as a real move, the stock is published again and nothing is paused.
+        self.breaks.write_text(json.dumps([{'symbol': symbol, 'date': DAY, 'kind': 'real', 'why': 'invented',
+                                            'source': 'https://example.com'}]))
+        code, log = self.run_on('2027-01-12', FakeWeb(broken, INDEX, '2027-01-12'))
+        self.assertEqual(code, 0, log)
+        self.assertIn(symbol, [r['symbol'] for r in self.latest()['rows']])
+        self.assertEqual(self.prices()[symbol]['breaks'], [])
+        plans = [p for p in self.record()['plans'] if p['symbol'] == symbol and p['signalDate'] == '2027-01-08']
+        self.assertNotIn('paused', {p['status'] for p in plans})
+
+    def test_a_difference_from_the_nse(self):
+        code, _ = self.run_on(DAY, self.web(nse_changes={'ALFA': 1.006, 'BETA': 1.004}))
+        self.assertEqual(code, 0)
+        latest = self.latest()
+        self.assertIn({'symbol': 'ALFA', 'reason': 'mismatch'}, latest['failed'])
+        self.assertIn('BETA', [r['symbol'] for r in latest['rows']])
+        self.assertNotIn('ALFA', [r['symbol'] for r in latest['rows']])
+        self.assertLess(self.prices()['ALFA']['sessions'][-1], DAY)
+
+    def test_a_stock_that_left_the_list(self):
+        self.run_on('2027-01-08', self.web('2027-01-08'))
+        members = [s for s in SYMBOLS if s != 'ZETA']
+        self.run_on(DAY, self.web(members=members))
+        self.assertNotIn('ZETA', [r['symbol'] for r in self.latest()['rows']])
+        self.assertEqual(self.prices()['ZETA']['leftOn'], DAY)
+        later = CALENDAR.after(DAY, 66)
+        code, log = self.run_on(later, self.web(later, members=members))
+        self.assertEqual(code, 0, log)
+        self.assertNotIn('ZETA', self.prices())
+
+    def test_the_log_names_no_stock(self):
+        _, log = self.run_on(DAY, self.web(no_answer={'ALFA'}, nse_changes={'BETA': 1.01}))
         for symbol in SYMBOLS:
-            self.assertNotIn(symbol, out)
-        for symbol in SYMBOLS:
-            for day in range(3):
-                self.assertNotIn(f'{close_of(symbol, day)}', out)
+            self.assertNotRegex(log, rf'\b{symbol}\b')
+        self.assertEqual(log.count('\n'), 1)
+
+
+class _FlatWeb(FakeWeb):
+    """Yahoo answers with one price and volume 0 on the day, and the NSE has no file."""
+
+    def __init__(self, stocks, index, until):
+        super().__init__(stocks, index, until, holiday=set())
+        self.flat_day = until
+
+    def get(self, url):
+        if 'BhavCopy' in url and url.endswith(f'{self.flat_day.replace("-", "")}_F_0000.csv.zip'):
+            self.urls.append(url)
+            from swing.http import SourceError
+            raise SourceError(404)
+        return super().get(url)
+
+
+if __name__ == '__main__':
+    unittest.main()

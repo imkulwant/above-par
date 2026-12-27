@@ -218,7 +218,7 @@ def main(argv: Sequence[str]) -> int                                    # --raw 
 
 Only `no_price` and `mismatch` count towards the 30%. If `sec_list.csv` or `SEKINR=X` fails, use the value in the previous `latest`. If the index fails, stop with 1.
 
-- [ ] **Step 1: Write the failing tests,** with 20 invented stocks and a fixed `now`
+- [x] **Step 1: Write the failing tests,** with 20 invented stocks and a fixed `now`
   1. A normal evening: exit 0, files as in the contract, `scanned` 20.
   2. The same evening again: exit 0, every file is byte for byte the same, and no request was made.
   3. A Sunday, and `2027-01-26` (Republic Day): signal date is the last session, which is already published, so nothing changes.
@@ -231,10 +231,10 @@ Only `no_price` and `mismatch` count towards the 30%. If `sec_list.csv` or `SEKI
   10. One stock differs by 0.6% from the NSE: `mismatch`. By 0.4%: published.
   11. One stock left the list: in `prices` with `leftOn`, not in `rows`, gone after 65 sessions.
   12. The log holds no symbol, name, price or chance. Search the output for all 20 symbols.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** The log line is: `2027-01-11: scanned 496, published 489, failed 7 (no_price 4, price_break 1, too_new 2), exchange yes, results yes, method B, 431 s`. The repository is public, and so is its log.
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-4): run the whole nightly scan`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** The log line is: `2027-01-11: scanned 496, published 489, failed 7 (no_price 4, price_break 1, too_new 2), exchange yes, results yes, method B, 431 s`. The repository is public, and so is its log.
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-4): run the whole nightly scan`
 
 ---
 
