@@ -413,25 +413,25 @@ jobs:
 
 ### Task 1.8: Turn it on and watch three sessions
 
-- [ ] **Step 1: [HUMAN] Create the passphrase,** in Kul's own Terminal window and never in the chat. This copies it without showing it:
+- [x] **Step 1: [HUMAN] Create the passphrase,** in Kul's own Terminal window and never in the chat. This copies it without showing it:
 
 ```bash
 openssl rand -hex 16 | tr -d '\n' | pbcopy
 ```
 
   Paste it into the Passwords app as "Above Par", so that both devices have it. Then on github.com: the repository, Settings, Secrets and variables, Actions, New repository secret. Name `ABOVE_PAR_PASSPHRASE`, paste, Add secret.
-- [ ] **Step 2: [HUMAN] Create the empty `data` branch and push:**
+- [x] **Step 2: [HUMAN] Create the empty `data` branch and push:**
 
 ```bash
 git push origin "$(git commit-tree "$(git mktree </dev/null)" -m 'chore: start the data branch'):refs/heads/data"
 git push
 ```
 
-- [ ] **Step 3: Start the first run** once Kul agrees: `gh workflow run nightly.yml && sleep 5 && gh run watch "$(gh run list --workflow nightly.yml --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status`. Expected: success, and `gh api "repos/imkulwant/above-par/contents/manifest.json?ref=data" --jq .name` prints `manifest.json`.
+- [x] **Step 3: Start the first run** once Kul agrees: `gh workflow run nightly.yml && sleep 5 && gh run watch "$(gh run list --workflow nightly.yml --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status`. Expected: success, and `gh api "repos/imkulwant/above-par/contents/manifest.json?ref=data" --jq .name` prints `manifest.json`.
 - [ ] **Step 4: [HUMAN] Unlock both devices,** and open More → Data.
 - [ ] **Step 5: Watch three sessions in a row.** On one of them, also start a run at about 16:45 Indian time, to see whether prices still change before 17:17. Read the logs with `gh run view <id> --log`.
 - [ ] **Step 6: Record the outcome in `docs/DECISIONS.md`:** for each source, whether it answered GitHub, when the day's price was there, and whether it changed later. If only the NSE refuses, publishing goes on without the check, and "not checked" is normal. If Yahoo refuses on all three days, do Task 1.9.
-- [ ] **Step 7: Add "Change the passphrase" to `README.md`:** on the Mac, check out `data` into `.publish/`, run `unseal` with the old passphrase and `seal --new-passphrase` with the new one, push, then change the secret at once. Read each passphrase with `read -rs ABOVE_PAR_PASSPHRASE && export ABOVE_PAR_PASSPHRASE`, and never type one into a command, because the shell keeps its history.
+- [x] **Step 7: Add "Change the passphrase" to `README.md`:** on the Mac, check out `data` into `.publish/`, run `unseal` with the old passphrase and `seal --new-passphrase` with the new one, push, then change the secret at once. Read each passphrase with `read -rs ABOVE_PAR_PASSPHRASE && export ABOVE_PAR_PASSPHRASE`, and never type one into a command, because the shell keeps its history.
 - [ ] **Step 8: Commit** `docs(phase-1): record how the sources behave`
 
 ---
