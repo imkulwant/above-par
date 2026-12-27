@@ -2,9 +2,10 @@
 
 ## Current state
 
-- Phase: 0, an installable app on both devices.
-- Done: Tasks 0.1 to 0.7. The app is live at https://imkulwant.github.io/above-par/.
-- Next task: 0.8, install and accept. It starts with [HUMAN] steps.
+- Phase 0 done on 2026-12-27. The app is live at https://imkulwant.github.io/above-par/.
+  Kul gave the go-ahead for Phase 1. The [HUMAN] checks of Task 0.8 (install, offline start on both devices, the other two apps unchanged) were not reported in detail.
+- Phase: 1, the lock and the pipeline.
+- Next task: 1.1, the contract and the example files.
 
 ## Known issues and open items
 

@@ -289,7 +289,7 @@ gh repo create imkulwant/above-par --public --source . --remote origin
 
 - [ ] [HUMAN] Opens offline from the Home Screen: open once, close, airplane mode on, open again, and visit all five tabs.
 - [ ] [HUMAN] Opens offline from the Dock: the same with Wi-Fi off.
-- [ ] e2e and axe pass at both sizes: `npm run test:e2e`, 0 failed at three projects.
+- [x] e2e and axe pass at both sizes: `npm run test:e2e`, 0 failed at three projects.
 - [ ] [HUMAN] The other two apps still show the numbers from Step 1.
-- [ ] Both languages are checked: `npm run verify` passes.
-- [ ] **Phase done:** in `docs/PROGRESS.md`, mark Phase 0 done with the date and set the next task to 1.1. Commit `docs(phase-0): record the result`. Stop, and ask Kul for the go-ahead.
+- [x] Both languages are checked: `npm run verify` passes.
+- [x] **Phase done:** in `docs/PROGRESS.md`, mark Phase 0 done with the date and set the next task to 1.1. Commit `docs(phase-0): record the result`. Stop, and ask Kul for the go-ahead.
