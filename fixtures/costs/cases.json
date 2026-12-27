@@ -1,0 +1,254 @@
+[
+  {
+    "name": "resident",
+    "costs": {
+      "feePct": 0,
+      "feeFixed": 0,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 60.091875,
+      "sell": 67.838125,
+      "custody": 0,
+      "total": 127.93,
+      "costR": 0.051172,
+      "breakEven": 1015.1,
+      "gainAtTarget": 2993.8294,
+      "lossAtStop": 3249.6894
+    }
+  },
+  {
+    "name": "nri-non-pis",
+    "costs": {
+      "feePct": 0.5,
+      "feeFixed": 0,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 50,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0.25,
+      "spreadPct": 0.05,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 270.966875,
+      "sell": 278.713125,
+      "custody": 0,
+      "total": 549.68,
+      "costR": 0.219872,
+      "breakEven": 1023.6,
+      "gainAtTarget": 2562.7044,
+      "lossAtStop": 3662.0644
+    }
+  },
+  {
+    "name": "fee-fixed",
+    "costs": {
+      "feePct": 0,
+      "feeFixed": 10,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 71.891875,
+      "sell": 79.638125,
+      "custody": 0,
+      "total": 151.53,
+      "costR": 0.060612,
+      "breakEven": 1015.6,
+      "gainAtTarget": 2970.2294,
+      "lossAtStop": 3273.2894
+    }
+  },
+  {
+    "name": "fee-fixed-sek",
+    "costs": {
+      "feePct": 0,
+      "feeFixed": 5,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "SEK"
+    },
+    "expected": {
+      "buy": 112.200675,
+      "sell": 119.946925,
+      "custody": 0,
+      "total": 232.1476,
+      "costR": 0.092859,
+      "breakEven": 1017.2,
+      "gainAtTarget": 2889.6118,
+      "lossAtStop": 3353.907
+    }
+  },
+  {
+    "name": "fee-per-share",
+    "costs": {
+      "feePct": 0,
+      "feeFixed": 0,
+      "feePerShare": 0.2,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 71.891875,
+      "sell": 79.638125,
+      "custody": 0,
+      "total": 151.53,
+      "costR": 0.060612,
+      "breakEven": 1015.6,
+      "gainAtTarget": 2970.2294,
+      "lossAtStop": 3273.2894
+    }
+  },
+  {
+    "name": "fee-pct",
+    "costs": {
+      "feePct": 0.1,
+      "feeFixed": 0,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 119.829375,
+      "sell": 127.575625,
+      "custody": 0,
+      "total": 247.405,
+      "costR": 0.098962,
+      "breakEven": 1017.5,
+      "gainAtTarget": 2870.6669,
+      "lossAtStop": 3365.4769
+    }
+  },
+  {
+    "name": "fee-min",
+    "costs": {
+      "feePct": 0.1,
+      "feeFixed": 0,
+      "feePerShare": 0,
+      "feeMin": 100,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 178.091875,
+      "sell": 185.838125,
+      "custody": 0,
+      "total": 363.93,
+      "costR": 0.145572,
+      "breakEven": 1019.8,
+      "gainAtTarget": 2757.8294,
+      "lossAtStop": 3485.6894
+    }
+  },
+  {
+    "name": "custody",
+    "costs": {
+      "feePct": 0,
+      "feeFixed": 0,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 18,
+      "buyPct": 0.1187,
+      "sellPct": 0.1037,
+      "sellFixed": 15.34,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0.3,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 60.091875,
+      "sell": 67.838125,
+      "custody": 11.650685,
+      "total": 139.580685,
+      "costR": 0.055832,
+      "breakEven": 1015.3,
+      "gainAtTarget": 2982.1787,
+      "lossAtStop": 3261.3401
+    }
+  },
+  {
+    "name": "all-zero",
+    "costs": {
+      "feePct": 0,
+      "feeFixed": 0,
+      "feePerShare": 0,
+      "feeMin": 0,
+      "feeMax": 0,
+      "feeTaxPct": 0,
+      "buyPct": 0,
+      "sellPct": 0,
+      "sellFixed": 0,
+      "fxPct": 0,
+      "spreadPct": 0,
+      "holdPct": 0,
+      "feeCurrency": "trade"
+    },
+    "expected": {
+      "buy": 0,
+      "sell": 0,
+      "custody": 0,
+      "total": 0,
+      "costR": 0,
+      "breakEven": 1012.5,
+      "gainAtTarget": 3125,
+      "lossAtStop": 3125
+    }
+  }
+]

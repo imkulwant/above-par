@@ -96,7 +96,7 @@ export type CostDraft = Record<CostKey, string> & { feeCurrency: 'trade' | 'SEK'
 export function readCostDraft(draft: CostDraft): { ok: true; costs: CostSettings } | { ok: false; errors: Partial<Record<CostKey, string>> }
 ```
 
-- [ ] **Step 1: Write `fixtures/costs/cases.json`.** Shape: `{ name, costs: CostSettings, expected: { buy, sell, custody, total, costR, breakEven, gainAtTarget, lossAtStop } }[]`. Every case is the spec's plan: 50 shares bought at 1,012.50, `atr` 25, `tick` 0.10, `hold` 20, `perSek` 8.832, stop 950, target 1,075. "Resident" means every field 0 except `feeTaxPct` 18, `buyPct` 0.1187, `sellPct` 0.1037, `sellFixed` 15.34, and `feeCurrency` `'trade'`.
+- [x] **Step 1: Write `fixtures/costs/cases.json`.** Shape: `{ name, costs: CostSettings, expected: { buy, sell, custody, total, costR, breakEven, gainAtTarget, lossAtStop } }[]`. Every case is the spec's plan: 50 shares bought at 1,012.50, `atr` 25, `tick` 0.10, `hold` 20, `perSek` 8.832, stop 950, target 1,075. "Resident" means every field 0 except `feeTaxPct` 18, `buyPct` 0.1187, `sellPct` 0.1037, `sellFixed` 15.34, and `feeCurrency` `'trade'`.
 
 | name | costs | buy | sell | custody | total | costR | breakEven | gainAtTarget | lossAtStop |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ export function readCostDraft(draft: CostDraft): { ok: true; costs: CostSettings
 | custody | resident + holdPct 0.3 | 60.091875 | 67.838125 | 11.650685 | 139.580685 | 0.055832 | 1015.30 | 2982.1787 | 3261.3401 |
 | all-zero | every field 0 | 0 | 0 | 0 | 0 | 0 | 1012.50 | 3125 | 3125 |
 
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 ```ts
 test.each(cases)('$name', ({ costs, expected }) => {
@@ -136,10 +136,10 @@ test('limits', () => {
 })
 ```
 
-- [ ] **Step 3: Run** `npx vitest run src/domain/costs.test.ts`. Expected: FAIL.
-- [ ] **Step 4: Implement `costs.ts`** with the formulas in the spec's "Costs" section. `custody` is charged for the full holding time. `breakEven` searches by bisection between `buyPrice` and `3 × buyPrice`, then rounds **up** to the tick (round to 9 decimals before the ceiling, so 1,012.50 stays 1,012.50). Do not round anything else. `COST_FIELDS` in this order, with the labels from the spec's table: `feePct`, `feeFixed`, `feePerShare`, `feeMin`, `feeMax`, `feeTaxPct`, `buyPct`, `sellPct`, `sellFixed`, `fxPct`, `spreadPct`, `holdPct`. `max` is 30 for `feeTaxPct`, 10 for the other percentages, and `null` for amounts. All fields allow 4 decimals.
-- [ ] **Step 5: Run the same command.** Expected: PASS, 9 cases and 2 tests.
-- [ ] **Step 6: Commit** `feat(phase-5): calculate trading costs`
+- [x] **Step 3: Run** `npx vitest run src/domain/costs.test.ts`. Expected: FAIL.
+- [x] **Step 4: Implement `costs.ts`** with the formulas in the spec's "Costs" section. `custody` is charged for the full holding time. `breakEven` searches by bisection between `buyPrice` and `3 × buyPrice`, then rounds **up** to the tick (round to 9 decimals before the ceiling, so 1,012.50 stays 1,012.50). Do not round anything else. `COST_FIELDS` in this order, with the labels from the spec's table: `feePct`, `feeFixed`, `feePerShare`, `feeMin`, `feeMax`, `feeTaxPct`, `buyPct`, `sellPct`, `sellFixed`, `fxPct`, `spreadPct`, `holdPct`. `max` is 30 for `feeTaxPct`, 10 for the other percentages, and `null` for amounts. All fields allow 4 decimals.
+- [x] **Step 5: Run the same command.** Expected: PASS, 9 cases and 2 tests.
+- [x] **Step 6: Commit** `feat(phase-5): calculate trading costs`
 
 ---
 
