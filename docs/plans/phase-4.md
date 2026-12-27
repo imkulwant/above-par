@@ -120,7 +120,7 @@ def month_of(signal_date: str) -> str                                       # 'r
 - A stock without any answer tonight leaves its plan as it was. The next run catches up.
 - `day_average` uses every scanned stock of that signal day, recalculated from its bars with `make_plan` and `follow`. Only filled trades count, as in Phase 3. The day is added when its last filled trade has closed, or 5 sessions after the last exit date with the trades closed by then.
 
-- [ ] **Step 1: Write the failing tests** with a plan of 405 / 380 / 430 (ATR 10), `hold` 5
+- [x] **Step 1: Write the failing tests** with a plan of 405 / 380 / 430 (ATR 10), `hold` 5
 
 | Case | Expected |
 | --- | --- |
@@ -135,10 +135,10 @@ def month_of(signal_date: str) -> str                                       # 'r
 | Already `closed`, bars changed since | returned unchanged |
 | Averages: `r` 1.35, `r` −1.0, one not filled, cost 0.06075 each | `averageR` 0.11425, `profitRate` 0.5 |
 
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-4): follow recorded plans to their end`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-4): follow recorded plans to their end`
 
 ---
 

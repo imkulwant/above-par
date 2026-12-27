@@ -1,6 +1,7 @@
 import unittest
 
-from swing.record import SIDE_COST, TOP, cost_r, pick, plan_id, profit_chance
+from swing.record import FINAL, SIDE_COST, TOP, cost_r, day_average, month_of, pick, plan_id, profit_chance, update_plan
+from swing.types import Bar, Outcome
 
 HOLDS = ('5', '10', '20', '40', '60')
 TIME_Q = [-0.95, -0.62, -0.41, -0.22, -0.05, 0.1, 0.28, 0.47, 0.7, 0.98, 1.45]
@@ -54,6 +55,81 @@ class PickTest(unittest.TestCase):
         rows = [row('ALFA', target=0.5, oldSignalDate='2027-01-08'), row('BETA')]
         plans = pick(rows, {h: PAR for h in HOLDS}, '2027-01-11', '2027-01-12')
         self.assertEqual({p['symbol'] for p in plans}, {'BETA'})
+
+
+
+DAYS = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15', '2027-01-18', '2027-01-19',
+        '2027-01-20', '2027-01-21']
+PLAN = {'id': '2027-01-12-ALFA-5', 'symbol': 'ALFA', 'exchange': 'NSE', 'signalDate': '2027-01-11',
+        'entryDate': '2027-01-12', 'hold': 5, 'rank': 1, 'limit': 405.0, 'stop': 380.0, 'target': 430.0,
+        'profit': 0.47, 'par': 0.45, 'status': 'waiting'}
+
+
+def bars(*rows, scale=1.0):
+    """Bars from the entry session on, as open, high, low, close."""
+    return {DAYS[1 + i]: Bar(DAYS[1 + i], *(x * scale for x in r), 1000) for i, r in enumerate(rows)}
+
+
+WIN = [(403, 410, 400, 408), (408, 420, 404, 418), (418, 431, 415, 429)]
+
+
+class UpdatePlanTest(unittest.TestCase):
+    def update(self, found, upto, splits=(), breaks=()):
+        return update_plan(PLAN, found, DAYS[: upto + 1], splits, breaks)
+
+    def test_waiting(self):
+        self.assertEqual(self.update({}, 0)['status'], 'waiting')
+
+    def test_not_filled(self):
+        p = self.update(bars((410, 415, 406, 412)), 1)
+        self.assertEqual((p['status'], p['session']), ('not_filled', 1))
+
+    def test_closed_at_the_target(self):
+        p = self.update(bars(*WIN), 3)
+        self.assertEqual((p['status'], p['fill'], p['exit'], p['exitReason'], p['r'], p['session'], p['exitDate']),
+                         ('closed', 403, 430, 'target', 1.35, 3, DAYS[3]))
+        for key in ('id', 'rank', 'limit', 'stop', 'target', 'profit', 'par'):
+            self.assertEqual(p[key], PLAN[key])
+
+    def test_open(self):
+        p = self.update(bars(*WIN[:2]), 2)
+        self.assertEqual((p['status'], p['session'], p['fill']), ('open', 2, 403))
+        self.assertNotIn('exit', p)
+
+    def test_a_bonus_issue(self):
+        p = self.update(bars(*WIN, scale=0.5), 3, splits=[(DAYS[2], 2.0)])
+        self.assertEqual((p['status'], p['fill'], p['exit'], p['r']), ('closed', 403, 430, 1.35))
+
+    def test_a_cut_makes_it_void(self):
+        p = self.update(bars(*WIN), 3, breaks=[(DAYS[2], 'cut')])
+        self.assertEqual(p['status'], 'void')
+        self.assertNotIn('r', p)
+
+    def test_an_unknown_break_pauses_until_it_is_classified(self):
+        paused = self.update(bars(*WIN), 3, breaks=[(DAYS[2], None)])
+        self.assertEqual(paused['status'], 'paused')
+        later = update_plan(paused, bars(*WIN), DAYS[:4], (), [(DAYS[2], 'real')])
+        self.assertEqual((later['status'], later['r']), ('closed', 1.35))
+
+    def test_a_break_after_the_exit(self):
+        self.assertEqual(self.update(bars(*WIN), 4, breaks=[(DAYS[4], None)])['status'], 'closed')
+
+    def test_a_final_plan_never_changes(self):
+        closed = self.update(bars(*WIN), 3)
+        self.assertEqual(FINAL, ('closed', 'not_filled', 'void'))
+        self.assertIs(update_plan(closed, bars((300, 300, 300, 300)), DAYS, (), ()), closed)
+
+    def test_day_average(self):
+        won = Outcome('closed', 403, 430, DAYS[3], 'target', 1.35, 3)
+        lost = Outcome('closed', 403, 383, DAYS[3], 'stop', -1.0, 3)
+        missed = Outcome('not_filled', None, None, None, None, None, 1)
+        average = day_average([(won, 0.06075), (lost, 0.06075), (missed, 0.06075)])
+        self.assertAlmostEqual(average['averageR'], 0.11425)
+        self.assertEqual(average['profitRate'], 0.5)
+        self.assertIsNone(day_average([(missed, 0.06075)]))
+
+    def test_month_of(self):
+        self.assertEqual(month_of('2027-01-11'), 'record-2027-01')
 
 
 if __name__ == '__main__':
