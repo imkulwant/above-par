@@ -405,7 +405,7 @@ def old_enough(bars) -> bool                                # 200 sessions with 
 def still_kept(left_on: str, day: str, calendar) -> bool    # at most 65 sessions after it left
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 | Input | Expected |
 | --- | --- |
@@ -416,8 +416,8 @@ def still_kept(left_on: str, day: str, calendar) -> bool    # at most 65 session
 | 199 bars, 200 bars | `False`, `True` |
 | Left on `2026-12-24`, asked on `2027-04-01` and `2027-04-02` | `True` (the 65th session), `False` |
 
-- [ ] **Step 2: Run** (FAIL), **implement** with `csv`, never by splitting on commas, and run again. Expected: PASS.
-- [ ] **Step 3: Commit** `feat(phase-2): read the Nifty 500 and the daily limits`
+- [x] **Step 2: Run** (FAIL), **implement** with `csv`, never by splitting on commas, and run again. Expected: PASS.
+- [x] **Step 3: Commit** `feat(phase-2): read the Nifty 500 and the daily limits`
 
 The nightly run reads this list every evening, with one request. That is simpler than a monthly refresh and keeps the same promise. Add this to `docs/DECISIONS.md` in the same commit.
 
