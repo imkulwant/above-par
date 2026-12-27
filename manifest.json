@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27T19:24:45.576Z",
+  "salt": "CIOcMt+eRHnxvB02CsS99g==",
+  "iterations": 600000,
+  "files": {
+    "probe": "probe.ed0030d0012b6c44.bin"
+  }
+}
