@@ -35,7 +35,7 @@ export function formatR(r: number): string                 // 0.0758 -> '+0.08R'
 export function formatDay(date: string): string            // '2027-01-12' -> 'Tue 12 Jan'
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // numbers.test.ts
@@ -64,8 +64,8 @@ expect(formatR(0.001)).toBe('0.00R')
 expect(formatDay('2027-01-12')).toBe('Tue 12 Jan')
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/numbers.test.ts src/domain/format.test.ts`. Expected: FAIL, modules not found.
-- [ ] **Step 3: Implement both files.** `parseNumber`: trim, then accept only `digits`, or groups `1-3 digits (space 3 digits)+`, each with an optional `,` or `.` and digits. A space is U+0020, U+00A0 or U+202F. One decimal mark at most. Error texts:
+- [x] **Step 2: Run** `npx vitest run src/domain/numbers.test.ts src/domain/format.test.ts`. Expected: FAIL, modules not found.
+- [x] **Step 3: Implement both files.** `parseNumber`: trim, then accept only `digits`, or groups `1-3 digits (space 3 digits)+`, each with an optional `,` or `.` and digits. A space is U+0020, U+00A0 or U+202F. One decimal mark at most. Error texts:
 
 ```ts
 empty: 'Enter a number.'
@@ -74,8 +74,8 @@ decimals: 'Too many decimals.'
 ```
 
   `format.ts` uses `Intl.NumberFormat('en-GB')`, the minus sign U+2212, and a fixed English day and month list (no device locale). `formatDay` reads the date text and never converts a time zone.
-- [ ] **Step 4: Run the same command.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): read and show numbers`
+- [x] **Step 4: Run the same command.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-5): read and show numbers`
 
 ---
 

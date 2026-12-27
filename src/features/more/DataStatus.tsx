@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { dataClient } from '../../data/dataFiles/client'
-import { formatWeekdayDay } from '../../domain/format'
+import { formatDay } from '../../domain/format'
 import type { Latest } from '../../domain/contract'
 import { Button } from '../../ui/Button'
 import { Loading } from '../../ui/Loading'
@@ -99,7 +99,7 @@ function Published({ latest, saved }: { latest: Latest; saved: boolean }) {
   return (
     <>
       <p className="text-lg font-semibold">
-        Prices from {formatWeekdayDay(market.signalDate)}
+        Prices from {formatDay(market.signalDate)}
       </p>
       {saved && (
         <p className="text-warning">

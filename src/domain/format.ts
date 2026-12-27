@@ -41,7 +41,7 @@ export function formatBytes(bytes: number): string {
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 /** A day with its weekday: "Thu 24 Dec". Read from the text, so no time zone can shift it. */
-export function formatWeekdayDay(date: LocalDate): string {
+export function formatDay(date: LocalDate): string {
   const [year, month, day] = date.split('-').map(Number) as [
     number,
     number,
@@ -51,12 +51,35 @@ export function formatWeekdayDay(date: LocalDate): string {
   return `${WEEKDAYS[weekday]} ${day} ${MONTHS[month - 1]}`
 }
 
-const PRICE = new Intl.NumberFormat('en-GB', {
+const MINUS = '\u2212'
+
+const WHOLE = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 })
+const CENTS = new Intl.NumberFormat('en-GB', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 })
 
-/** A share price with two decimals: 1,234.50. */
-export function formatPrice(price: number): string {
-  return PRICE.format(price)
+/** Money in rupees or kronor: ₹62,000, 5,400 kr, −₹3,250. No minus on a sum that rounds to 0. */
+export function formatMoney(
+  amount: number,
+  currency: 'INR' | 'SEK',
+  decimals: 0 | 2 = 0,
+): string {
+  const step = decimals === 2 ? 100 : 1
+  const rounded = Math.round(Math.abs(amount) * step) / step
+  const text = (decimals === 2 ? CENTS : WHOLE).format(rounded)
+  const sign = amount < 0 && rounded > 0 ? MINUS : ''
+  return currency === 'INR' ? `${sign}₹${text}` : `${sign}${text} kr`
+}
+
+/** A chance as a whole percentage: 0.4738 -> 47%. */
+export function formatPercent(chance: number): string {
+  return `${Math.round(chance * 100)}%`
+}
+
+/** A result in R with two decimals and a sign: +0.08R, −0.05R, 0.00R. */
+export function formatR(r: number): string {
+  const rounded = Math.round(Math.abs(r) * 100) / 100
+  const sign = rounded === 0 ? '' : r < 0 ? MINUS : '+'
+  return `${sign}${rounded.toFixed(2)}R`
 }

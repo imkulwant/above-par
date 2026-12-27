@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatBytes,
+  formatDay,
   formatDayWithYear,
-  formatPrice,
-  formatWeekdayDay,
+  formatMoney,
+  formatPercent,
+  formatR,
 } from './format.ts'
 
 describe('format', () => {
@@ -18,15 +20,22 @@ describe('format', () => {
     expect(formatBytes(bytes)).toBe(text)
   })
   it('names the weekday of a date, in any time zone', () => {
-    expect(formatWeekdayDay('2026-12-24')).toBe('Thu 24 Dec')
-    expect(formatWeekdayDay('2027-01-04')).toBe('Mon 4 Jan')
+    expect(formatDay('2026-12-24')).toBe('Thu 24 Dec')
+    expect(formatDay('2027-01-04')).toBe('Mon 4 Jan')
+    expect(formatDay('2027-01-12')).toBe('Tue 12 Jan')
   })
-  it.each([
-    [1234.5, '1,234.50'],
-    [1000, '1,000.00'],
-    [0.05, '0.05'],
-    [123456.789, '123,456.79'],
-  ])('shows the price %d as %s', (price, text) => {
-    expect(formatPrice(price)).toBe(text)
+  it('shows money in rupees and kronor', () => {
+    expect(formatMoney(62000, 'INR')).toBe('₹62,000')
+    expect(formatMoney(5400, 'SEK')).toBe('5,400 kr')
+    expect(formatMoney(1012.5, 'INR', 2)).toBe('₹1,012.50')
+    expect(formatMoney(-3249.69, 'INR')).toBe('−₹3,250')
+    expect(formatMoney(-456.2, 'SEK')).toBe('−456 kr')
+    expect(formatMoney(-0.2, 'INR')).toBe('₹0')
+  })
+  it('shows a chance and a result in R', () => {
+    expect(formatPercent(0.4738)).toBe('47%')
+    expect(formatR(0.0758)).toBe('+0.08R')
+    expect(formatR(-0.0504)).toBe('−0.05R')
+    expect(formatR(0.001)).toBe('0.00R')
   })
 })
