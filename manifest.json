@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:24:45.576Z",
+  "generatedAt": "2026-12-28T21:48:40.804Z",
   "salt": "CIOcMt+eRHnxvB02CsS99g==",
   "iterations": 600000,
   "files": {
-    "probe": "probe.ed0030d0012b6c44.bin"
+    "latest": "latest.7f3668a0c4b8b399.bin",
+    "prices": "prices.d31ab2b33bcfda0c.bin",
+    "record-2026-12": "record-2026-12.7bcd14191cc29af0.bin"
   }
 }
