@@ -95,7 +95,8 @@ function LatestView({
 
 function Published({ latest, saved }: { latest: Latest; saved: boolean }) {
   const market = latest.markets.NSE
-  const published = latest.rows.filter((row) => !row.oldSignalDate).length
+  // A stock without a price tonight is in `failed`, even if its older row is still listed.
+  const published = latest.scanned - latest.failed.length
   return (
     <>
       <p className="text-lg font-semibold">

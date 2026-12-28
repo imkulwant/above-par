@@ -26,6 +26,21 @@ export async function unlock(page: Page, passphrase = 'above-par-example') {
   await expect(heading(page, 'Today')).toBeVisible({ timeout: UNLOCK_TIMEOUT })
 }
 
+/** Monday 11 Jan 2027, after the example list was published. */
+export const EXAMPLE_NOW = '2027-01-11T14:00:00+01:00'
+
+/**
+ * Opens the app at a fixed time and unlocks it with the example passphrase.
+ * The clock must be fixed before the first page loads.
+ */
+export async function openApp(
+  page: Page,
+  options: { now?: string; onboarded?: boolean } = {},
+) {
+  await page.clock.setFixedTime(new Date(options.now ?? EXAMPLE_NOW))
+  await unlock(page)
+}
+
 /**
  * Removes the share sheet, so a saved backup is a plain download. WebKit may
  * otherwise open the share sheet, which a test cannot close.

@@ -10,3 +10,6 @@ fixtures/rule/cases.json
 # Written by npm run research (engine/research/choose.py and report.py), never edited by hand.
 engine/model/
 engine/tests/fixtures/score_cases.json
+# Written by scripts/make-example.ts
+fixtures/contract/latest.json
+fixtures/contract/prices.json

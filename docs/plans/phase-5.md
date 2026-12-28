@@ -357,8 +357,8 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 
   `openApp` fixes the clock with `page.clock.setFixedTime` and unlocks with `above-par-example`. Task 5.8 adds first use.
 
-- [ ] **Step 1: Write the failing test.** The script's output passes both schemas, is the same on every run, and has: `signalDate` `2027-01-11`; `entryDate` `2027-01-12`; `lastExitDate` `{ 5: '2027-01-18', 10: '2027-01-25', 20: '2027-02-09', 40: '2027-03-09', 60: '2027-04-09' }`; `perSek` 8.832; `beatsPar`, `checkedWithExchange` and `resultsChecked` true; `scanned` 12 and `failed` empty; 12 rows in the order `ALFA, BETA, GAMMA, DELTA, EPSILON, ZETA, ETA, THETA, IOTA, KAPPA, LAMBDA, MU`; and 250 bars for each.
-- [ ] **Step 2: Implement the script.** `sessions` follow the real NSE calendar in `engine/data/holidays.json` (Task 2.3): 250 up to the signal date and 65 after it. Prices and names are invented. Bars come from a small seeded random walk that ends at `close`. Use the same odds for all five holding times. `par` for every holding time is the par of Task 5.4, and all rows use its `timeQ` and `time` 0.25. Row values:
+- [x] **Step 1: Write the failing test.** The script's output passes both schemas, is the same on every run, and has: `signalDate` `2027-01-11`; `entryDate` `2027-01-12`; `lastExitDate` `{ 5: '2027-01-18', 10: '2027-01-25', 20: '2027-02-09', 40: '2027-03-09', 60: '2027-04-09' }`; `perSek` 8.832; `beatsPar`, `checkedWithExchange` and `resultsChecked` true; `scanned` 12 and `failed` empty; 12 rows in the order `ALFA, BETA, GAMMA, DELTA, EPSILON, ZETA, ETA, THETA, IOTA, KAPPA, LAMBDA, MU`; and 250 bars for each.
+- [x] **Step 2: Implement the script.** `sessions` follow the real NSE calendar in `engine/data/holidays.json` (Task 2.3): 250 up to the signal date and 65 after it. Prices and names are invented. Bars come from a small seeded random walk that ends at `close`. Use the same odds for all five holding times. `par` for every holding time is the par of Task 5.4, and all rows use its `timeQ` and `time` 0.25. Row values:
 
 | Row | Values |
 | --- | --- |
@@ -367,8 +367,8 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 | `LAMBDA` | as above, but `avgR` 0.01, so its average is negative after costs, and `oldSignalDate` `2027-01-07` |
 | `MU` | close 130000, atr 2600, tick 5, plan 131300 / 124800 / 137800, `target` 0.30, `stop` 0.45, `se` 0.015, `avgR` 0.086 |
 
-- [ ] **Step 3: Run** `npm run make-example && npm run check:data -- fixtures/contract && npx vitest run scripts`. Expected: PASS. Then run `npx playwright test e2e/unlock.spec.ts` and change its old values: "Prices from Mon 11 Jan" and "12 of 12 stocks".
-- [ ] **Step 4: Commit** `feat(phase-5): add example data for the screens`
+- [x] **Step 3: Run** `npm run make-example && npm run check:data -- fixtures/contract && npx vitest run scripts`. Expected: PASS. Then run `npx playwright test e2e/unlock.spec.ts` and change its old values: "Prices from Mon 11 Jan" and "12 of 12 stocks".
+- [x] **Step 4: Commit** `feat(phase-5): add example data for the screens`
 
 ---
 

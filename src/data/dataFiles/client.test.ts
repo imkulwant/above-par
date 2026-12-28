@@ -175,7 +175,9 @@ describe('Review Focus 2: the site was updated while the app was open', () => {
       saved: true,
       generatedAt: '2026-12-24T11:47:00.000Z',
     })
-    expect(result.status === 'ready' && result.value.scanned).toBe(3)
+    expect(result.status === 'ready' && result.value.scanned).toBe(
+      latest.scanned,
+    )
     expect(site.requests.filter((r) => r === P2)).toHaveLength(2)
   })
 })

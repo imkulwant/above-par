@@ -56,13 +56,13 @@ test('the passphrase can be shown while typing', async ({ page }) => {
 test('Data shows what was published, and no chance', async ({ page }) => {
   await unlock(page)
   await openData(page)
-  await expect(page.getByText('Prices from Thu 24 Dec')).toBeVisible()
-  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
+  await expect(page.getByText('Prices from Mon 11 Jan')).toBeVisible()
+  await expect(page.getByText('12 of 12 stocks')).toBeVisible()
   await expect(page.getByText('Checked with the NSE daily file')).toBeVisible()
   await expect(page.getByText('Result dates read')).toBeVisible()
   await expect(page.getByRole('main')).not.toContainText('%')
   await page.getByRole('button', { name: 'Check for new data' }).click()
-  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
+  await expect(page.getByText('12 of 12 stocks')).toBeVisible()
 })
 
 test('the data still shows offline after it was seen once', async ({
@@ -73,12 +73,12 @@ test('the data still shows offline after it was seen once', async ({
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await openData(page)
-  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
+  await expect(page.getByText('12 of 12 stocks')).toBeVisible()
 
   await context.setOffline(true)
   await page.reload()
   await expect(heading(page, 'Data')).toBeVisible()
-  await expect(page.getByText('1 of 3 stocks')).toBeVisible()
+  await expect(page.getByText('12 of 12 stocks')).toBeVisible()
 })
 
 test('locking asks first, keeps the backup, and returns to the lock', async ({
@@ -132,7 +132,7 @@ for (const [theme, name] of [
     }) => {
       await unlock(page)
       await openData(page)
-      await expect(page.getByText('1 of 3 stocks')).toBeVisible()
+      await expect(page.getByText('12 of 12 stocks')).toBeVisible()
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
     })
