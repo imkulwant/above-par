@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { downloadOnly, heading, unlock, UNLOCK_TIMEOUT } from './helpers.ts'
+import { downloadOnly, heading, openApp, UNLOCK_TIMEOUT } from './helpers.ts'
 
 const lockHeading = (page: Page) => heading(page, 'Unlock Above Par')
 
@@ -38,7 +38,7 @@ test('a wrong passphrase is refused and stays in the field', async ({
 test('the right passphrase opens Today, also after a reload', async ({
   page,
 }) => {
-  await unlock(page)
+  await openApp(page)
   await page.reload()
   await expect(heading(page, 'Today')).toBeVisible()
   await expect(lockHeading(page)).toHaveCount(0)
@@ -54,7 +54,7 @@ test('the passphrase can be shown while typing', async ({ page }) => {
 })
 
 test('Data shows what was published, and no chance', async ({ page }) => {
-  await unlock(page)
+  await openApp(page)
   await openData(page)
   await expect(page.getByText('Prices from Mon 11 Jan')).toBeVisible()
   await expect(page.getByText('12 of 12 stocks')).toBeVisible()
@@ -69,7 +69,7 @@ test('the data still shows offline after it was seen once', async ({
   page,
   context,
 }) => {
-  await unlock(page)
+  await openApp(page)
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await openData(page)
@@ -85,7 +85,7 @@ test('locking asks first, keeps the backup, and returns to the lock', async ({
   page,
 }) => {
   await downloadOnly(page)
-  await unlock(page)
+  await openApp(page)
   await openData(page)
   await page.getByRole('button', { name: 'Lock this device' }).click()
   const dialog = page.getByRole('dialog', { name: 'Lock this device?' })
@@ -130,7 +130,7 @@ for (const [theme, name] of [
     test('the data page has no detectable accessibility problems', async ({
       page,
     }) => {
-      await unlock(page)
+      await openApp(page)
       await openData(page)
       await expect(page.getByText('12 of 12 stocks')).toBeVisible()
       const { violations } = await new AxeBuilder({ page }).analyze()

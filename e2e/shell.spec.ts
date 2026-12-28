@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { downloadOnly, firstScreen, heading, unlock } from './helpers.ts'
+import { downloadOnly, firstScreen, heading, openApp } from './helpers.ts'
 
 const TABS = [
   { link: 'Today', title: 'Today' },
@@ -27,7 +27,7 @@ const visibleNav = (page: Page) =>
 test('every tab opens its screen and is marked as the open one', async ({
   page,
 }) => {
-  await unlock(page)
+  await openApp(page)
   const nav = visibleNav(page)
   for (const { link, title } of TABS) {
     await nav.getByRole('link', { name: link }).click()
@@ -77,7 +77,7 @@ test('the tab bar shows below 1024 px and the sidebar from 1024 px', async ({
 
 test('no screen scrolls sideways at 390 px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await unlock(page)
+  await openApp(page)
   for (const address of ADDRESSES) {
     await page.goto(address)
     await expect(page.locator('h1')).toBeVisible()
@@ -92,6 +92,7 @@ test('More links to the settings pages, and Data saves a backup', async ({
   page,
 }) => {
   await downloadOnly(page)
+  await openApp(page)
   await page.goto('more')
   await expect(heading(page, 'More')).toBeVisible()
   for (const [link, title] of [

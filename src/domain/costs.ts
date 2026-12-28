@@ -176,6 +176,13 @@ export type CostDraft = Record<CostKey, string> & {
   feeCurrency: 'trade' | 'SEK'
 }
 
+/** The form's text for saved costs. */
+export function costDraftOf(c: CostSettings): CostDraft {
+  const draft = { feeCurrency: c.feeCurrency } as CostDraft
+  for (const field of COST_FIELDS) draft[field.key] = String(c[field.key])
+  return draft
+}
+
 export function readCostDraft(
   draft: CostDraft,
 ):

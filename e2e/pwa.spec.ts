@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { firstScreen, heading, unlock } from './helpers.ts'
+import { firstScreen, heading, openApp } from './helpers.ts'
 
 // The deployment path. The manifest and head use absolute URLs under it,
 // because iOS resolves `id` against the origin, which GitHub Pages shares
@@ -95,7 +95,7 @@ test.describe('offline', () => {
     page,
     context,
   }) => {
-    await unlock(page)
+    await openApp(page)
     // Wait for the service worker to finish precaching, then reload so it
     // controls the page, as it does on every launch after the first.
     await page.evaluate(() => navigator.serviceWorker.ready)

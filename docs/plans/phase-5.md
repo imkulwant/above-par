@@ -383,7 +383,7 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 - Consumes: Tasks 5.1, 5.2, 5.6.
 - Produces: `<CostForm initial={CostDraft | null} submitLabel={string} onSubmit={(c: CostSettings) => Promise<void>} />`, used again in What-if and in Phase 6. `FirstUseGate` wraps all routes except `/more/data` and `/more/about`.
 
-- [ ] **Step 1: Write the failing e2e spec** with `openApp(page, { onboarded: false })`:
+- [x] **Step 1: Write the failing e2e spec** with `openApp(page, { onboarded: false })`:
   1. The heading is "What does your broker charge?". All 12 number fields and the currency choice are visible, and every number field is empty.
   2. "Continue" shows "Enter a number. Use 0 if your broker does not charge this." 12 times and stays on the page.
   3. "Fill in India's standard charges" fills Tax on the commission 18, buying 0.1187, selling 0.1037 and Fixed charge per sale 15.34, shows "Checked on 26 Dec 2026. You can change them.", and leaves `feePct` empty.
@@ -392,10 +392,10 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
   6. Next heading: "How much money do you trade with?" with INR selected. `500 000` is accepted.
   7. Next heading: "How long do you want to hold?" with 1, 2, **4**, 8 and 12 weeks. "Done" opens Today.
   8. After a reload, Today opens directly. More → Costs shows 0.25, and changing it to 0 is kept.
-- [ ] **Step 2: Run** `npx playwright test e2e/first-use.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Fields use `inputmode="decimal"` and `type="text"`, a visible label, and an error linked with `aria-describedby`. The first error receives focus. Under the form: "Income tax and yearly account fees are not included." and "Ask your broker for a signed DDPI, or your sell orders can be rejected." AccountForm also edits the three limits, with the spec's defaults filled in. Only the four India fields and the empty ones may be changed by the two buttons.
-- [ ] **Step 4: Run** `npm run test:e2e`, all specs, because first use now comes before every screen. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): ask for costs, account and holding time`
+- [x] **Step 2: Run** `npx playwright test e2e/first-use.spec.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** Fields use `inputmode="decimal"` and `type="text"`, a visible label, and an error linked with `aria-describedby`. The first error receives focus. Under the form: "Income tax and yearly account fees are not included." and "Ask your broker for a signed DDPI, or your sell orders can be rejected." AccountForm also edits the three limits, with the spec's defaults filled in. Only the four India fields and the empty ones may be changed by the two buttons.
+- [x] **Step 4: Run** `npm run test:e2e`, all specs, because first use now comes before every screen. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-5): ask for costs, account and holding time`
 
 ---
 

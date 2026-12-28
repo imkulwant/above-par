@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { heading, SCREENS, unlock } from './helpers.ts'
+import { heading, openApp, SCREENS } from './helpers.ts'
 
 // Screens fade in for 150 ms. A scan during the fade sees low contrast, so
 // these checks run with motion reduced, which turns the fade off.
@@ -18,7 +18,7 @@ for (const [theme, name] of [
         (value) => localStorage.setItem('par.theme', value),
         theme,
       )
-      await unlock(page)
+      await openApp(page)
       await page.goto(path)
       await expect(heading(page, title)).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)

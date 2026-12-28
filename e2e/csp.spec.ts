@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { CONTENT_SECURITY_POLICY } from '../csp.ts'
-import { firstScreen, SCREENS, unlock } from './helpers.ts'
+import { firstScreen, openApp, SCREENS } from './helpers.ts'
 
 type CspWindow = { __csp: string[] }
 
@@ -65,7 +65,7 @@ test.describe('Content-Security-Policy', () => {
     })
     await watchViolations(page)
 
-    await unlock(page)
+    await openApp(page)
     await page.evaluate(() => navigator.serviceWorker.ready)
     for (const [path] of SCREENS) {
       await page.goto(path)

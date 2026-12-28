@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { firstScreen, heading } from './helpers.ts'
+import { firstScreen, heading, openApp } from './helpers.ts'
 
 // Screens fade in for 150 ms, which axe sees as low contrast.
 test.use({ reducedMotion: 'reduce' })
@@ -44,6 +44,7 @@ test('a new install is Night, on #142638 with blue #6cc4ff buttons', async ({
 test('Day and Night are chosen in More and kept across a reload', async ({
   page,
 }) => {
+  await openApp(page)
   await choose(page, 'Day')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   expect(await pageColour(page)).toBe(DAY_BG)
@@ -64,6 +65,7 @@ test('Day and Night are chosen in More and kept across a reload', async ({
 test('"Match my device" follows the device, also while the app is open', async ({
   page,
 }) => {
+  await openApp(page)
   await page.emulateMedia({ colorScheme: 'light' })
   await choose(page, 'Match my device')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')

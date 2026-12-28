@@ -7,7 +7,7 @@ export const heading = (page: Page, name: string | RegExp) =>
 
 /** The first screen of the app: the lock on a new device, Today after. */
 export const firstScreen = (page: Page) =>
-  heading(page, /^(Today|Unlock Above Par)$/)
+  heading(page, /^(Today|Unlock Above Par|What does your broker charge\?)$/)
 
 /**
  * The key takes 600,000 rounds to derive, on purpose. With many browsers
@@ -15,7 +15,9 @@ export const firstScreen = (page: Page) =>
  */
 export const UNLOCK_TIMEOUT = 20_000
 
-/** Opens Today, unlocking this device first if it is locked. */
+const FIRST_USE = 'What does your broker charge?'
+
+/** Opens the app, unlocking this device first if it is locked. Ends on Today, or on first use. */
 export async function unlock(page: Page, passphrase = 'above-par-example') {
   await page.goto('./')
   await expect(firstScreen(page)).toBeVisible()
@@ -23,7 +25,11 @@ export async function unlock(page: Page, passphrase = 'above-par-example') {
     await page.getByLabel('Passphrase').fill(passphrase)
     await page.getByRole('button', { name: 'Unlock' }).click()
   }
-  await expect(heading(page, 'Today')).toBeVisible({ timeout: UNLOCK_TIMEOUT })
+  await expect(
+    heading(page, /^(Today|What does your broker charge\?)$/),
+  ).toBeVisible({
+    timeout: UNLOCK_TIMEOUT,
+  })
 }
 
 /** Monday 11 Jan 2027, after the example list was published. */
@@ -31,6 +37,8 @@ export const EXAMPLE_NOW = '2027-01-11T14:00:00+01:00'
 
 /**
  * Opens the app at a fixed time and unlocks it with the example passphrase.
+ * Unless `onboarded` is false, it then completes first use: India's standard
+ * charges, every other cost 0, an account of ₹500,000 and 4 weeks.
  * The clock must be fixed before the first page loads.
  */
 export async function openApp(
@@ -39,6 +47,18 @@ export async function openApp(
 ) {
   await page.clock.setFixedTime(new Date(options.now ?? EXAMPLE_NOW))
   await unlock(page)
+  if (options.onboarded === false) return
+  if (await heading(page, FIRST_USE).isVisible()) {
+    await page
+      .getByRole('button', { name: "Fill in India's standard charges" })
+      .click()
+    await page.getByRole('button', { name: 'Set empty fields to 0' }).click()
+    await page.getByRole('button', { name: 'Continue' }).click()
+    await page.getByRole('textbox', { name: 'Amount' }).fill('500000')
+    await page.getByRole('button', { name: 'Continue' }).click()
+    await page.getByRole('button', { name: 'Done' }).click()
+  }
+  await expect(heading(page, 'Today')).toBeVisible()
 }
 
 /**

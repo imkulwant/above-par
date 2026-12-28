@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { downloadOnly, SCREENS, unlock } from './helpers.ts'
+import { downloadOnly, openApp, SCREENS } from './helpers.ts'
 
 // The app makes no request to any other site: no analytics, fonts or CDNs.
 // Every request goes to the page's own origin.
@@ -18,7 +18,7 @@ test('no request leaves the app’s own origin, on any screen', async ({
   })
 
   await downloadOnly(page)
-  await unlock(page)
+  await openApp(page)
   await page.evaluate(() => navigator.serviceWorker.ready)
   for (const [path] of SCREENS) {
     await page.goto(path)

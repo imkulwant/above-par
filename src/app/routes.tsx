@@ -3,6 +3,9 @@ import { AboutScreen } from '../features/more/AboutScreen'
 import { DataScreen } from '../features/more/DataScreen'
 import { MoreScreen } from '../features/more/MoreScreen'
 import { ComingSoonScreen } from '../features/placeholder/ComingSoonScreen'
+import { FirstUseGate } from '../features/onboarding/FirstUseGate'
+import { AccountScreen } from '../features/settings/AccountScreen'
+import { CostsScreen } from '../features/settings/CostsScreen'
 import { UnlockGate } from '../features/unlock/UnlockGate'
 import { EmptyState } from '../ui/EmptyState'
 import { Screen } from '../ui/Screen'
@@ -32,64 +35,51 @@ export function AppRoutes() {
       <Route element={<AppShell />}>
         {/* The screens with data wait for the passphrase. More does not. */}
         <Route element={<UnlockGate />}>
-          <Route
-            index
-            element={
-              <ComingSoonScreen
-                title="Today"
-                description="The ranked list of today's chances arrives here."
-              />
-            }
-          />
-          <Route
-            path="trades"
-            element={
-              <ComingSoonScreen
-                title="Trades"
-                description="Your paper and real trades, with their exit plans, arrive here."
-              />
-            }
-          />
-          <Route
-            path="portfolio"
-            element={
-              <ComingSoonScreen
-                title="Portfolio"
-                description="Your holdings and their value arrive here."
-              />
-            }
-          />
-          <Route
-            path="record"
-            element={
-              <ComingSoonScreen
-                title="Track record"
-                description="How earlier chances turned out arrives here."
-              />
-            }
-          />
+          <Route element={<FirstUseGate />}>
+            <Route
+              index
+              element={
+                <ComingSoonScreen
+                  title="Today"
+                  description="The ranked list of today's chances arrives here."
+                />
+              }
+            />
+            <Route
+              path="trades"
+              element={
+                <ComingSoonScreen
+                  title="Trades"
+                  description="Your paper and real trades, with their exit plans, arrive here."
+                />
+              }
+            />
+            <Route
+              path="portfolio"
+              element={
+                <ComingSoonScreen
+                  title="Portfolio"
+                  description="Your holdings and their value arrive here."
+                />
+              }
+            />
+            <Route
+              path="record"
+              element={
+                <ComingSoonScreen
+                  title="Track record"
+                  description="How earlier chances turned out arrives here."
+                />
+              }
+            />
+          </Route>
         </Route>
-        <Route path="more" element={<MoreScreen />} />
-        <Route
-          path="more/costs"
-          element={
-            <ComingSoonScreen
-              title="Costs"
-              back="/more"
-              description="Your broker's charges and the taxes on a trade arrive here."
-            />
-          }
-        />
-        <Route
-          path="more/account"
-          element={
-            <ComingSoonScreen
-              title="Account"
-              back="/more"
-              description="The size of your account and your limits arrive here."
-            />
-          }
-        />
+        {/* First use comes before every screen that needs costs. Data and About stay open. */}
+        <Route element={<FirstUseGate />}>
+          <Route path="more" element={<MoreScreen />} />
+          <Route path="more/costs" element={<CostsScreen />} />
+          <Route path="more/account" element={<AccountScreen />} />
+        </Route>
         <Route path="more/data" element={<DataScreen />} />
         <Route path="more/about" element={<AboutScreen />} />
         <Route path="*" element={<NotFoundScreen />} />
