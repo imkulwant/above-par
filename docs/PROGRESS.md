@@ -9,7 +9,7 @@
   - First run on GitHub on 2026-12-27 (run 52159254541): all six sources answered GitHub's servers, 25 of 25 stocks, NSE check 25 of 25 within 0.5%, Yahoo's last trade 15:38 India time.
   - Step 4: Kul reported that More → Data shows the published data with Yahoo and NSE prices. The report did not say whether both devices were checked.
   - Steps 5, 6 and 8 done on 2026-12-30 (`docs/DECISIONS.md`, row 14): the sources answered GitHub on 28, 29 and 30 Dec, and no bar changed between 16:43 and 17:14. Task 1.9 is not needed.
-  - New open item: GitHub started the scheduled runs 7 to 10 hours late, so the data came between 00:43 and 05:27 India time instead of after 17:17. See "Known issues and open items".
+  - GitHub started the scheduled runs 7 to 10 hours late, so the data came between 00:43 and 05:27 India time instead of after 17:17. Kul chose to keep the schedule as it is (`docs/DECISIONS.md`, row 16).
 - Phase 2 started before Phase 1 was accepted, on Kul's instruction (`docs/DECISIONS.md`, row 6), and is done on 2026-12-27. Task 2.10 (the broker questions) was dropped by Kul (`docs/DECISIONS.md`, row 8).
   - Acceptance checked the same day: 71 engine tests with the 29 rule cases, `npm run check:prices` six PASS lines, 31 breaks with a reason and a source, the engine tests pass in a clean virtual environment, nothing from `.research/` in git, `npm run verify`, and the 25-stock job from scratch (25 of 25, NSE check 25 of 25 within 0.5%).
 - Phase 3: Kul gave the go-ahead on 2026-12-27.
@@ -63,7 +63,7 @@
 
 ## Known issues and open items
 
-- GitHub starts the scheduled nightly runs 7 to 10 hours late: at 03:13 and 05:27 India time after 28 Dec, and at 00:43 and 03:04 after 29 Dec. The spec expects the data after 17:17, with the evening left for orders. A run started by hand begins at once. How to start it on time is Kul's choice.
+- GitHub starts the scheduled nightly runs hours late, so the data comes overnight (`docs/DECISIONS.md`, rows 14 and 16). If an evening's list is needed sooner, `gh workflow run nightly.yml` starts a run at once.
 
 - `npm audit` reports 4 moderate advisories in `glob` and `minimatch`, reached only through `vite-plugin-pwa` and `workbox-build` at build time. The only fix offered is a breaking downgrade of `vite-plugin-pwa`, so it waits for an upstream release.
 - Vitest prints Node's `ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.` `learn-swedish` prints it too. Tests that need storage pass their own, so it is harmless.
