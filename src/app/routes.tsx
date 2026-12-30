@@ -29,8 +29,7 @@ function NotFoundScreen() {
   )
 }
 
-// Later phases replace the placeholders and add the watchlist and trade
-// addresses.
+// Later phases replace the placeholders and add the trade addresses.
 export function AppRoutes() {
   return (
     <Routes>
@@ -41,6 +40,7 @@ export function AppRoutes() {
             {/* The list, with a stock beside it from 1024 px. */}
             <Route element={<TodayLayout />}>
               <Route index element={<NoStockChosen />} />
+              <Route path="watchlist" element={<NoStockChosen />} />
               <Route path="stock/:symbol" element={<StockScreen />} />
             </Route>
             <Route

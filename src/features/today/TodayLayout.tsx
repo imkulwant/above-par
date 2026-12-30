@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 import { Outlet, useLocation, useMatch } from 'react-router'
-import { TodayScreen } from './TodayScreen'
+import { TodayScreen, type TodayList } from './TodayScreen'
 import { PlansContext, useLoadPlans } from './usePlans'
 import { PricesContext, useLoadPrices } from './usePrices'
+import { FROM_WATCHLIST } from './WatchlistTab'
 
 /**
  * Below 1024 px the whole page scrolls, and the list and a stock are two
@@ -42,7 +43,13 @@ export function TodayLayout() {
   const plans = useLoadPlans()
   const prices = useLoadPrices(plans.status === 'ready')
   const symbol = useMatch('/stock/:symbol')?.params.symbol ?? null
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
+  // A stock opened from the Watchlist keeps the Watchlist beside it.
+  const fromWatchlist =
+    symbol !== null &&
+    (state as { from?: unknown } | null)?.from === FROM_WATCHLIST.from
+  const list: TodayList =
+    useMatch('/watchlist') || fromWatchlist ? 'watchlist' : 'ranking'
   const root = useRef<HTMLDivElement>(null)
   useListScroll(root, symbol)
 
@@ -55,7 +62,7 @@ export function TodayLayout() {
               symbol ? 'hidden' : ''
             }`}
           >
-            <TodayScreen selected={symbol} />
+            <TodayScreen selected={symbol} list={list} />
           </div>
           {/* Keyed, so each stock starts at its top with the usual fade. */}
           <div

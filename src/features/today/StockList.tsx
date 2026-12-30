@@ -6,6 +6,8 @@ export interface ListedPlan {
   view: PlanView
   /** The place in the whole ranking. */
   rank: number
+  /** The change since the last list, on the Watchlist. */
+  change?: string
 }
 
 const ROW = 'a[data-stock-row]'
@@ -26,6 +28,8 @@ export interface StockListProps {
   /** The list's accessible name. */
   label?: string
   listRef?: Ref<HTMLOListElement>
+  /** Kept in the history entry of each stock, such as the list it came from. */
+  linkState?: unknown
   /** Arrow up on the first row: return to what came before the list. */
   onLeaveTop?: () => void
 }
@@ -39,6 +43,7 @@ export function StockList({
   selected,
   label = 'Stocks',
   listRef,
+  linkState,
   onLeaveTop,
 }: StockListProps) {
   function onKeyDown(event: KeyboardEvent<HTMLOListElement>) {
@@ -60,12 +65,14 @@ export function StockList({
       onKeyDown={onKeyDown}
       className="flex flex-col gap-1"
     >
-      {items.map(({ view, rank }) => (
+      {items.map(({ view, rank, change }) => (
         <StockListRow
           key={view.row.symbol}
           view={view}
           rank={rank}
+          change={change}
           selected={view.row.symbol === selected}
+          linkState={linkState}
         />
       ))}
     </ol>

@@ -494,16 +494,16 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 - Consumes: Task 5.6, `StockList`, `prevOdds`.
 - Produces: `<WatchButton symbol name />`.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. `/watchlist` without stars shows "Star a stock to follow its chance here."
   2. Starring ALFA on its page changes the button's name from "Add Alfa Industries to the watchlist" to "Remove Alfa Industries from the watchlist". After a reload it is still starred.
   3. The Watchlist tab lists ALFA with "49%", "par is 46%" and "+2 points since the last list". The change uses today's costs for both days.
   4. A row without `prevOdds` shows no change.
   5. A starred symbol that is no longer in the list shows its symbol, "Not in today's list", and a Remove button.
 - [ ] **Step 2: Run** `npx playwright test e2e/watchlist.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Read the watchlist with `useLiveQuery` through a repository function, not from the UI.
+- [x] **Step 3: Implement.** Read the watchlist with `useLiveQuery` through a repository function, not from the UI.
 - [ ] **Step 4: Run at three projects.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): add the watchlist`
+- [x] **Step 5: Commit** `feat(phase-5): add the watchlist`
 
 ---
 

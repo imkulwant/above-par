@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { setSetting } from '../../data/repositories/settings'
 import type { Hold } from '../../domain/contract'
 import { formatDay } from '../../domain/format'
@@ -11,6 +12,7 @@ import { HoldSwitch } from './HoldSwitch'
 import { MarketLine } from './MarketLine'
 import { focusFirstRow, StockList } from './StockList'
 import { usePlans } from './usePlans'
+import { WatchlistTab } from './WatchlistTab'
 
 /** Rows shown before "Show all". */
 const TOP = 10
@@ -22,8 +24,47 @@ const TEXT_FIELD =
 const isTyping = (target: EventTarget | null) =>
   target instanceof Element && target.matches(TEXT_FIELD)
 
-/** The ranked list: the top 10, all stocks, or those that match a search. */
-export function TodayScreen({ selected }: { selected: string | null }) {
+export type TodayList = 'ranking' | 'watchlist'
+
+const LISTS: readonly { id: TodayList; to: string; label: string }[] = [
+  { id: 'ranking', to: '/', label: 'Ranking' },
+  { id: 'watchlist', to: '/watchlist', label: 'Watchlist' },
+]
+
+/** The two lists of Today. They are addresses, `/` and `/watchlist`, so they are links. */
+function ListSwitch({ list }: { list: TodayList }) {
+  return (
+    <nav
+      aria-label="Lists"
+      className="grid grid-cols-2 gap-1 rounded-control bg-surface p-1"
+    >
+      {LISTS.map((item) => (
+        <Link
+          key={item.id}
+          to={item.to}
+          aria-current={item.id === list ? 'page' : undefined}
+          className={`tap-target flex items-center justify-center rounded-lg text-sm font-medium ${
+            item.id === list ? 'bg-accent text-on-accent' : 'text-text'
+          }`}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+/**
+ * The ranked list: the top 10, all stocks, or those that match a search. Or
+ * the Watchlist, with the stocks Kul has starred.
+ */
+export function TodayScreen({
+  selected,
+  list,
+}: {
+  selected: string | null
+  list: TodayList
+}) {
   const state = usePlans()
   const [query, setQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
@@ -103,42 +144,52 @@ export function TodayScreen({ selected }: { selected: string | null }) {
           void setSetting('hold', hold)
         }}
       />
-      <input
-        ref={searchRef}
-        type="search"
-        aria-label="Search stocks"
-        placeholder="Search by name or symbol"
-        autoComplete="off"
-        spellCheck={false}
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key !== 'ArrowDown') return
-          event.preventDefault()
-          focusFirstRow(listRef.current)
-        }}
-        className="tap-target rounded-control border border-border bg-bg px-3 text-text"
-      />
+      <ListSwitch list={list} />
       {notice && <p className="text-muted">{notice}</p>}
-      {needle && items.length === 0 ? (
-        <p>No stock in the Nifty 500 matches “{typed}”.</p>
+      {list === 'watchlist' ? (
+        <WatchlistTab plans={plans} market={market} selected={selected} />
       ) : (
-        <section aria-labelledby={listHeading} className="flex flex-col gap-1">
-          <h2 id={listHeading} className="text-sm font-semibold text-muted">
-            {title}
-          </h2>
-          <StockList
-            items={items}
-            selected={selected}
-            listRef={listRef}
-            onLeaveTop={() => searchRef.current?.focus()}
+        <>
+          <input
+            ref={searchRef}
+            type="search"
+            aria-label="Search stocks"
+            placeholder="Search by name or symbol"
+            autoComplete="off"
+            spellCheck={false}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== 'ArrowDown') return
+              event.preventDefault()
+              focusFirstRow(listRef.current)
+            }}
+            className="tap-target rounded-control border border-border bg-bg px-3 text-text"
           />
-        </section>
-      )}
-      {!needle && plans.length > TOP && (
-        <Button variant="secondary" onClick={() => setShowAll(!showAll)}>
-          {showAll ? `Show the top ${TOP}` : `Show all ${plans.length}`}
-        </Button>
+          {needle && items.length === 0 ? (
+            <p>No stock in the Nifty 500 matches “{typed}”.</p>
+          ) : (
+            <section
+              aria-labelledby={listHeading}
+              className="flex flex-col gap-1"
+            >
+              <h2 id={listHeading} className="text-sm font-semibold text-muted">
+                {title}
+              </h2>
+              <StockList
+                items={items}
+                selected={selected}
+                listRef={listRef}
+                onLeaveTop={() => searchRef.current?.focus()}
+              />
+            </section>
+          )}
+          {!needle && plans.length > TOP && (
+            <Button variant="secondary" onClick={() => setShowAll(!showAll)}>
+              {showAll ? `Show the top ${TOP}` : `Show all ${plans.length}`}
+            </Button>
+          )}
+        </>
       )}
     </Screen>
   )

@@ -3,7 +3,14 @@ import cases from '../../fixtures/costs/cases.json'
 import latest from '../../fixtures/contract/latest.json'
 import type { LatestRow, MarketInfo, Odds, OddsByHold } from './contract.ts'
 import type { CostSettings } from './costs.ts'
-import { averageNotice, parNotice, planView, rankPlans } from './planView.ts'
+import {
+  averageNotice,
+  changeText,
+  parNotice,
+  planView,
+  pointsSinceLastList,
+  rankPlans,
+} from './planView.ts'
 
 const timeQ = [
   -0.95, -0.62, -0.41, -0.22, -0.05, 0.1, 0.28, 0.47, 0.7, 0.98, 1.45,
@@ -96,4 +103,15 @@ test('ranking and notices', () => {
     'At your costs, trades like this lose 0.05R on average.',
   )
   expect(averageNotice(0)).toBeNull()
+})
+
+test('the change since the last list uses the costs of today for both days', () => {
+  const prevOdds = byHold({ ...alfa.odds['20'], target: 0.335, stop: 0.415 })
+  const v = planView({ ...alfa, prevOdds }, market, inputs)
+  // 49% today, 47% with the last list's odds and today's costs.
+  expect(pointsSinceLastList(v, market)).toBe(2)
+  expect(pointsSinceLastList(planView(alfa, market, inputs), market)).toBeNull()
+  expect(changeText(2)).toBe('+2 points since the last list')
+  expect(changeText(-1)).toBe('\u22121 point since the last list')
+  expect(changeText(0)).toBe('No change since the last list')
 })

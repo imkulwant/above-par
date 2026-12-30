@@ -112,3 +112,25 @@ export function averageNotice(avgR: number): string | null {
     ? null
     : `At your costs, trades like this lose ${loss} on average.`
 }
+
+/**
+ * Whole percentage points the chance moved since the last list, both worked
+ * out with today's costs. null when the row has no odds of the last list.
+ */
+export function pointsSinceLastList(
+  view: PlanView,
+  market: MarketInfo,
+): number | null {
+  const before = view.row.prevOdds?.[view.hold]
+  if (!before) return null
+  const then = chanceOf(before, market.par[view.hold], view.costR).profit
+  return Math.round(view.chance.profit * 100) - Math.round(then * 100)
+}
+
+/** '+2 points since the last list', '−1 point since the last list'. */
+export function changeText(points: number): string {
+  if (points === 0) return 'No change since the last list'
+  const size = Math.abs(points)
+  const sign = points > 0 ? '+' : '\u2212'
+  return `${sign}${size} ${size === 1 ? 'point' : 'points'} since the last list`
+}

@@ -5,6 +5,7 @@ import { staleText } from '../../domain/marketTime'
 import { Loading } from '../../ui/Loading'
 import { Screen } from '../../ui/Screen'
 import { usePlans } from '../today/usePlans'
+import { WatchButton } from '../today/WatchButton'
 import { PlanTab } from './PlanTab'
 import { WhatIfTab } from './WhatIfTab'
 
@@ -104,7 +105,11 @@ export function StockScreen() {
       `This plan is from ${formatDay(row.oldSignalDate)}, because the newest price was missing. Prices have moved, so do not buy from it.`
 
   return (
-    <Screen title={row.name} {...BACK}>
+    <Screen
+      title={row.name}
+      {...BACK}
+      action={<WatchButton symbol={row.symbol} name={row.name} />}
+    >
       <p className="-mt-3 text-muted">
         {row.symbol} · {row.industry}
       </p>

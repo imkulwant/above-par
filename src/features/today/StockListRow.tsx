@@ -17,10 +17,20 @@ export interface StockListRowProps {
   rank: number
   /** The stock open beside the list. */
   selected: boolean
+  /** The change since the last list, on the Watchlist. */
+  change?: string
+  /** Kept in the history entry of the stock, such as the list it came from. */
+  linkState?: unknown
 }
 
 /** One stock: its chance with par beside it, and the marks that matter. */
-export function StockListRow({ view, rank, selected }: StockListRowProps) {
+export function StockListRow({
+  view,
+  rank,
+  selected,
+  change,
+  linkState,
+}: StockListRowProps) {
   const { row, chance, size } = view
   const older = row.oldSignalDate && `From ${formatDay(row.oldSignalDate)}`
   const noShares =
@@ -32,6 +42,7 @@ export function StockListRow({ view, rank, selected }: StockListRowProps) {
     inWords(chance.profit),
     `par is ${inWords(chance.par)}`,
     chance.abovePar && 'above par',
+    change,
     older,
     noShares,
   ]
@@ -42,6 +53,7 @@ export function StockListRow({ view, rank, selected }: StockListRowProps) {
     <li>
       <Link
         to={`/stock/${encodeURIComponent(row.symbol)}`}
+        state={linkState}
         aria-label={label}
         aria-current={selected ? 'page' : undefined}
         data-stock-row=""
@@ -57,6 +69,9 @@ export function StockListRow({ view, rank, selected }: StockListRowProps) {
           <span className="truncate text-sm text-muted">
             {row.symbol} · {row.industry}
           </span>
+          {change && (
+            <span className="text-sm text-muted tabular-nums">{change}</span>
+          )}
           {(chance.abovePar || older || noShares) && (
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-sm">
               {chance.abovePar && (
