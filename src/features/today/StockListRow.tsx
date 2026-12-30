@@ -9,8 +9,6 @@ export const LIMIT_NAMES: Record<PlanView['size']['limitedBy'], string> = {
   cash: 'your free cash',
 }
 
-const inWords = (chance: number) => `${Math.round(chance * 100)} percent`
-
 export interface StockListRowProps {
   view: PlanView
   /** The place in the whole ranking, also when the list is filtered. */
@@ -36,25 +34,14 @@ export function StockListRow({
   const noShares =
     size.shares === 0 &&
     `0 shares: one share is above ${LIMIT_NAMES[size.limitedBy]}`
-  // The name a screen reader gives the link, with every mark it shows.
-  const label = [
-    row.name,
-    inWords(chance.profit),
-    `par is ${inWords(chance.par)}`,
-    chance.abovePar && 'above par',
-    change,
-    older,
-    noShares,
-  ]
-    .filter(Boolean)
-    .join(', ')
 
+  // No aria-label: the link's name is the text it shows, every mark included,
+  // so a voice command can use what is on the screen (WCAG 2.5.3).
   return (
     <li>
       <Link
         to={`/stock/${encodeURIComponent(row.symbol)}`}
         state={linkState}
-        aria-label={label}
         aria-current={selected ? 'page' : undefined}
         data-stock-row=""
         className={`tap-target flex items-center gap-3 rounded-control px-3 py-2 ${

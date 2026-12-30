@@ -5,8 +5,9 @@ import { heading, openApp } from './helpers.ts'
 
 const stockList = (page: Page) => page.getByRole('list', { name: 'Stocks' })
 const rows = (page: Page) => stockList(page).getByRole('link')
+// A row's name is the text it shows, from its rank to par.
 const row = (page: Page, name: string) =>
-  stockList(page).getByRole('link', { name: new RegExp(`^${name},`) })
+  rows(page).filter({ has: page.getByText(name, { exact: true }) })
 const search = (page: Page) =>
   page.getByRole('searchbox', { name: 'Search stocks' })
 
@@ -25,7 +26,7 @@ test('Today shows the date, the market and the top 10, each with par', async ({
   await expect(rows(page)).toHaveCount(10)
   const first = rows(page).first()
   await expect(first).toHaveAccessibleName(
-    /^Alfa Industries, 49 percent, par is 46 percent/,
+    /^1\s*Alfa Industries\b.*49%\s*par is 46%/,
   )
   await expect(first).toContainText('49%')
   await expect(first).toContainText('par is 46%')
@@ -67,7 +68,9 @@ test('search finds any stock by symbol or name', async ({ page }) => {
   for (const text of ['gam', 'Gamma']) {
     await search(page).fill(text)
     await expect(rows(page)).toHaveCount(1)
-    await expect(rows(page).first()).toHaveAccessibleName(/^Gamma Power,/)
+    await expect(rows(page).first()).toHaveAccessibleName(
+      /^\d+\s*Gamma Power\b/,
+    )
   }
   // Outside the top 10.
   await search(page).fill('lambda')

@@ -5,7 +5,9 @@ import { heading, openApp } from './helpers.ts'
 
 const watchlist = (page: Page) => page.getByRole('list', { name: 'Watchlist' })
 const watchRow = (page: Page, name: string) =>
-  watchlist(page).getByRole('link', { name: new RegExp(`^${name},`) })
+  watchlist(page)
+    .getByRole('link')
+    .filter({ has: page.getByText(name, { exact: true }) })
 
 async function star(page: Page, symbol: string, name: string) {
   await page.goto(`stock/${symbol}`)
