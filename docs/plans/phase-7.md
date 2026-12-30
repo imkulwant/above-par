@@ -24,14 +24,14 @@
 **Interfaces:**
 - Produces: a CSV with the columns `symbol,kind`, where `kind` is `lender`, `insurer` or `other`. One row for each company whose industry is `Financial Services`, sorted by symbol.
 
-- [ ] **Step 1: Write the failing test.** Every `EQ` company with industry `Financial Services` in the recorded list is in the CSV exactly once, nothing else is in it, and every `kind` is one of the three. The failure message names the missing symbols.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, 98 symbols missing.
-- [ ] **Step 3: Write the CSV.** A starting point from general knowledge, not checked against filings. Task 7.2 does that.
+- [x] **Step 1: Write the failing test.** Every `EQ` company with industry `Financial Services` in the recorded list is in the CSV exactly once, nothing else is in it, and every `kind` is one of the three. The failure message names the missing symbols.
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, 98 symbols missing.
+- [x] **Step 3: Write the CSV.** A starting point from general knowledge, not checked against filings. Task 7.2 does that.
   - `insurer` (10): CANHLIFE GICRE HDFCLIFE ICICIGI ICICILIFE LICI MFSL NIACL SBILIFE STARHEALTH
   - `other` (29): 360ONE ABSLAMC AIIL ANANDRATHI ANGELONE BAJAJFINSV BAJAJHLDNG BSE CAMS CDSL CHOICEIN CHOLAHLDNG CRISIL GROWW HDFCAMC ICICIAMC IEX JIOFIN JMFINANCIL KFINTECH MCX MOTILALOFS NAM-INDIA NUVAMA PAYTM PINELABS POLICYBZR TATAINVEST UTIAMC
   - `lender` (59): all the rest
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-7): sort the financial companies`
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-7): sort the financial companies`
 
 ### Task 7.2: [HUMAN] Check the list once
 
