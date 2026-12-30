@@ -1,5 +1,11 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { DataKey, Setting, Trade, WatchItem } from '../domain/types'
+import type {
+  DataKey,
+  Holding,
+  Setting,
+  Trade,
+  WatchItem,
+} from '../domain/types'
 
 // The name of the database inside the browser. GitHub Pages serves every one
 // of the owner's project sites from one origin, so this name must not clash
@@ -11,13 +17,13 @@ export class AboveParDb extends Dexie {
   keys!: EntityTable<DataKey, 'id'>
   watchlist!: EntityTable<WatchItem, 'symbol'>
   trades!: EntityTable<Trade, 'id'>
+  holdings!: EntityTable<Holding, 'id'>
 
   constructor(name: string = DB_NAME) {
     super(name)
     // Version 1 declares every table of docs/PLAN.md, so later phases need no
     // migration just to add a table. The entry date sits inside the stored
-    // plan, hence the index `plan.entryDate`. Settings, keys, the watchlist and
-    // trades have a type; holdings get theirs with their phase.
+    // plan, hence the index `plan.entryDate`. Every table has its type.
     this.version(1).stores({
       trades: 'id, planId, symbol, status, plan.entryDate',
       holdings: 'id, symbol',

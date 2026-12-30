@@ -8,10 +8,13 @@ export interface TextFieldProps {
   error?: string
   /** Opens the number keyboard with a decimal mark on a phone. */
   decimal?: boolean
+  /** Opens the ordinary keyboard, for names. */
+  text?: boolean
+  readOnly?: boolean
   inputRef?: Ref<HTMLInputElement>
 }
 
-/** A labelled text field with an optional hint and an error linked to it. */
+/** A labelled field with an optional hint and an error linked to it. Numbers by default. */
 export function TextField({
   label,
   hint,
@@ -19,6 +22,8 @@ export function TextField({
   onChange,
   error,
   decimal = true,
+  text = false,
+  readOnly,
   inputRef,
 }: TextFieldProps) {
   const id = useId()
@@ -39,7 +44,8 @@ export function TextField({
         id={id}
         ref={inputRef}
         type="text"
-        inputMode={decimal ? 'decimal' : 'numeric'}
+        inputMode={text ? 'text' : decimal ? 'decimal' : 'numeric'}
+        readOnly={readOnly}
         autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}

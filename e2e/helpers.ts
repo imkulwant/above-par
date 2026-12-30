@@ -153,17 +153,20 @@ export function alfaTrade(
   }
 }
 
-/** Writes trades straight into the device's database, then reloads so the screens read them. */
-export async function seedTrades(page: Page, trades: object[]) {
+/**
+ * Writes rows straight into one table of the device's database, then reloads
+ * so the screens read them.
+ */
+export async function seedStore(page: Page, store: string, rows: object[]) {
   await page.evaluate(
-    (rows) =>
+    ([name, values]) =>
       new Promise<void>((resolve, reject) => {
         const open = indexedDB.open('above-par')
         open.onerror = () => reject(open.error)
         open.onsuccess = () => {
           const db = open.result
-          const tx = db.transaction('trades', 'readwrite')
-          for (const row of rows) tx.objectStore('trades').put(row)
+          const tx = db.transaction(name, 'readwrite')
+          for (const row of values) tx.objectStore(name).put(row)
           tx.oncomplete = () => {
             db.close()
             resolve()
@@ -171,9 +174,14 @@ export async function seedTrades(page: Page, trades: object[]) {
           tx.onerror = () => reject(tx.error)
         }
       }),
-    trades,
+    [store, rows] as const,
   )
   await page.reload()
+}
+
+/** Each trade has the shape of `Trade` in src/domain/types.ts. */
+export async function seedTrades(page: Page, trades: object[]) {
+  await seedStore(page, 'trades', trades)
 }
 
 /** The trades stored on the device, read straight from its database. */

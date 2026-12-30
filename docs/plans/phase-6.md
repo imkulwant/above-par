@@ -343,7 +343,7 @@ expect(freeCash('paper', [alfa], 500000)).toBe(500000)           // alfa is a re
 - Consumes: Task 6.7.
 - Produces: `addHolding`, `updateHolding`, `deleteHolding`, `listHoldings`, with the same shapes as in `trades.ts`, and `HoldingSchema` in `src/domain/types.ts`.
 
-- [ ] **Step 1: Write the failing tests.** The repository refuses quantity 0, a future `buyDate` and a currency that is not three capital letters. The e2e spec:
+- [x] **Step 1: Write the failing tests.** The repository refuses quantity 0, a future `buyDate` and a currency that is not three capital letters. The e2e spec:
   1. An empty portfolio shows "Open trades appear here by themselves. Add what you already own."
   2. Adding a holding asks for name or symbol, number, average price, currency, sector, purchase date and "Kronor for one unit that day" (hidden and 1 for SEK). For a symbol in the list the price comes by itself. Otherwise "Price now" is asked, and its date is shown.
   3. The three positions above, with a USD rate of 9.4 and the example data (ALFA at 1,000, `perSek` 8.832), give "33,602 kr", "₹296,777", "Profit after costs 1,580 kr" and "of which exchange rate −1,278 kr".
@@ -351,9 +351,9 @@ expect(freeCash('paper', [alfa], 500000)).toBe(500000)           // alfa is a re
   5. "If every stop is hit: −589 kr, compared with what you paid", and under it the holdings without a stop.
   6. Switching between Real money and Paper never shows a sum of both. At 390 px the parts are stacked, at 1280 px the table and splits are side by side.
 - [ ] **Step 2: Run both.** Expected: FAIL.
-- [ ] **Step 3: Implement.** Sector for trades is the row's `industry`, or "Other" when the stock has left the list. The five largest positions are listed first. Bars carry their name and percentage as text.
+- [x] **Step 3: Implement.** Sector for trades is the row's `industry`, or "Other" when the stock has left the list. The five largest positions are listed first. Bars carry their name and percentage as text.
 - [ ] **Step 4: Run at three projects,** plus axe on `/portfolio`. Expected: PASS, 0 violations.
-- [ ] **Step 5: Commit** `feat(phase-6): add the portfolio`
+- [x] **Step 5: Commit** `feat(phase-6): add the portfolio`
 
 ---
 

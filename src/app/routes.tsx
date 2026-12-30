@@ -4,6 +4,7 @@ import { DataScreen } from '../features/more/DataScreen'
 import { MoreScreen } from '../features/more/MoreScreen'
 import { ComingSoonScreen } from '../features/placeholder/ComingSoonScreen'
 import { FirstUseGate } from '../features/onboarding/FirstUseGate'
+import { PortfolioScreen } from '../features/portfolio/PortfolioScreen'
 import { AccountScreen } from '../features/settings/AccountScreen'
 import { CostsScreen } from '../features/settings/CostsScreen'
 import { StockScreen } from '../features/stock/StockScreen'
@@ -47,15 +48,7 @@ export function AppRoutes() {
             </Route>
             <Route path="trades" element={<TradesScreen />} />
             <Route path="trades/:id" element={<TradeScreen />} />
-            <Route
-              path="portfolio"
-              element={
-                <ComingSoonScreen
-                  title="Portfolio"
-                  description="Your holdings and their value arrive here."
-                />
-              }
-            />
+            <Route path="portfolio" element={<PortfolioScreen />} />
             <Route
               path="record"
               element={
