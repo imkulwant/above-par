@@ -307,7 +307,7 @@ lossAtStop  = (q × (a − stop) + k) × f1, only for open trades, compared with
 valueInr    = valueSek × perSek
 ```
 
-- [ ] **Step 1: Write the failing test** with this hand-made example and `perSek` 8:
+- [x] **Step 1: Write the failing test** with this hand-made example and `perSek` 8:
 
 | Position | q | a | x | f0 | f1 | k | value | profit | fromRate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -325,10 +325,10 @@ expect(freeCash('real', [alfa], 500000)).toBeCloseTo(422137.687, 3)
 expect(freeCash('paper', [alfa], 500000)).toBe(500000)           // alfa is a real trade
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/portfolio.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Only `open` trades count in the portfolio. `freeCash` subtracts, for `ordered` and `open` trades of that kind, shares × (`fill`, or the limit when ordered) plus the cost to buy, and is never below 0. A holding with a symbol in today's list uses that close, otherwise `typedPrice`. A position without a rate is left out of the totals and named in `missingRate`. `usePlans` now passes the real free cash for `real`, and the sheet of Task 6.5 recalculates for the chosen kind.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-6): add up the portfolio`
+- [x] **Step 2: Run** `npx vitest run src/domain/portfolio.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** Only `open` trades count in the portfolio. `freeCash` subtracts, for `ordered` and `open` trades of that kind, shares × (`fill`, or the limit when ordered) plus the cost to buy, and is never below 0. A holding with a symbol in today's list uses that close, otherwise `typedPrice`. A position without a rate is left out of the totals and named in `missingRate`. `usePlans` now passes the real free cash for `real`, and the sheet of Task 6.5 recalculates for the chosen kind.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-6): add up the portfolio`
 
 ---
 

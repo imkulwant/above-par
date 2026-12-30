@@ -1,11 +1,16 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useId, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { addTrade, openTradeCount } from '../../data/repositories/trades'
+import {
+  addTrade,
+  listTrades,
+  openTradeCount,
+} from '../../data/repositories/trades'
 import type { MarketInfo } from '../../domain/contract'
 import type { CostSettings } from '../../domain/costs'
 import { parseNumber } from '../../domain/numbers'
-import type { PlanInputs, PlanView } from '../../domain/planView'
+import { planView, type PlanInputs, type PlanView } from '../../domain/planView'
+import { freeCash } from '../../domain/portfolio'
 import type { Trade } from '../../domain/types'
 import { Button } from '../../ui/Button'
 import { Choice } from '../../ui/Choice'
@@ -32,7 +37,15 @@ function BoughtForm({
   const navigate = useNavigate()
   const formId = useId()
   const [kind, setKind] = useState<Trade['kind']>('paper')
-  const [shares, setShares] = useState(String(view.shares))
+  // Untouched, the shares follow the free cash of the chosen kind.
+  const [typed, setTyped] = useState<string | null>(null)
+  const trades = useLiveQuery(listTrades)
+  const cash = trades
+    ? freeCash(kind, trades, inputs.limits.account, market.perSek)
+    : inputs.freeCash
+  const shares =
+    typed ??
+    String(planView(view.row, market, { ...inputs, freeCash: cash }).shares)
   const [costs, setCosts] = useState<CostSettings>(inputs.costs)
   const [error, setError] = useState<string>()
   const [busy, setBusy] = useState(false)
@@ -104,7 +117,7 @@ function BoughtForm({
         <TextField
           label="Shares"
           value={shares}
-          onChange={setShares}
+          onChange={setTyped}
           decimal={false}
           error={error}
         />

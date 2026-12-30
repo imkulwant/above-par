@@ -1,4 +1,4 @@
-// Types shared by every layer. Later phases add holdings and the rest.
+// Types shared by every layer.
 import { z } from 'zod'
 import { HOLDS, type Hold } from './contract.ts'
 import type { CostSettings } from './costs.ts'
@@ -141,3 +141,27 @@ export const TradeSchema = z
 
 export type Trade = z.infer<typeof TradeSchema>
 export type NewTrade = Omit<Trade, 'id' | 'createdAt' | 'updatedAt'>
+
+/**
+ * Something Kul owns outside the trades: a stock, a fund or cash in another
+ * currency. Holdings are always real money.
+ */
+export const HoldingSchema = z.strictObject({
+  id: z.string().min(1).max(100),
+  /** The NSE symbol, when its close in today's list should be used. */
+  symbol: z.string().min(1).max(30).nullable(),
+  name: z.string().min(1).max(500),
+  /** Funds can have parts of a unit. */
+  quantity: z.number().finite().positive(),
+  averagePrice: price,
+  currency: z.string().regex(/^[A-Z]{3}$/, 'A currency code, such as USD'),
+  sector: z.string().max(100),
+  buyDate: date,
+  /** Kronor for one unit of the currency on the day it was bought. */
+  fxAtBuy: price,
+  typedPrice: price.nullable(),
+  typedPriceDate: date.nullable(),
+  updatedAt: epochMs,
+})
+
+export type Holding = z.infer<typeof HoldingSchema>
