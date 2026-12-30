@@ -100,6 +100,9 @@ test('a position without a rate is left out and named', () => {
   const p = portfolio('real', { ...input, rates: {} })
   expect(p.missingRate).toEqual(['US software'])
   expect(p.valueSek).toBeCloseTo(24750, 6)
+  // It still has no stop, so it is still listed under "Without a stop".
+  expect(p.withoutStop).toHaveLength(2)
+  expect(p.withoutStop).toContain('US software')
 })
 
 test('free cash is the account less the trades of that kind', () => {

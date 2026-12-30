@@ -35,7 +35,7 @@ export interface Portfolio {
   byCurrency: { name: string; share: number }[]
   /** What is lost if every stop is reached, compared with the prices paid. */
   riskSek: number
-  /** Names of the positions without a stop. */
+  /** Names of the holdings, which have no stop, also those without a rate. */
   withoutStop: string[]
   /** Names of the positions left out for want of a rate. */
   missingRate: string[]
@@ -135,6 +135,7 @@ export function portfolio(
 ): Portfolio {
   const positions: Position[] = []
   const missingRate: string[] = []
+  const withoutStop: string[] = []
   for (const t of input.trades) {
     if (t.kind !== kind || t.status !== 'open') continue
     const p = tradePosition(t, input)
@@ -142,6 +143,7 @@ export function portfolio(
   }
   if (kind === 'real')
     for (const h of input.holdings) {
+      withoutStop.push(h.name)
       const f1 = rateNow(h.currency, input.perSek, input.rates)
       if (f1 === null) missingRate.push(h.name)
       else positions.push(holdingPosition(h, f1, input))
@@ -158,9 +160,7 @@ export function portfolio(
     bySector: shares(positions, (p) => p.sector, valueSek),
     byCurrency: shares(positions, (p) => p.currency, valueSek),
     riskSek: sum((p) => p.lossAtStopSek ?? 0),
-    withoutStop: positions
-      .filter((p) => p.lossAtStopSek === null)
-      .map((p) => p.name),
+    withoutStop,
     missingRate,
   }
 }
