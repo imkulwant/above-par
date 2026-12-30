@@ -62,7 +62,7 @@ expect(trackRecord([], 20)).toMatchObject({ months: [], against: null, total: { 
 - Consumes: Task 8.1, `dataClient.record(month)`, and `engine/model/backtest.json`, which `npm run research` wrote in Task 3.8. Never type its numbers by hand.
 - Produces: `recordMonths()`, which returns months such as `2026-12`, the form `record(month)` takes.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. For 4 weeks: "30 closed trades", "Predicted 48%", "Par 46%", "Made a profit 47%" and "Average −0.10R after 0.15% cost per side".
   2. For 1 week, with fewer than 30: "1 of 30 closed trades. Too early to say." No percentage is shown.
   3. "Top 10 against all stocks" shows both averages and the number of days.
@@ -72,9 +72,9 @@ expect(trackRecord([], 20)).toMatchObject({ months: [], against: null, total: { 
   7. Only this page loads the record files. If one month fails, the others show, with "One month could not be loaded."
   8. At 1280 px the table and the comparison are side by side, at 390 px stacked.
 - [ ] **Step 2: Run** `npx playwright test e2e/record.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Ask for the months from the first in the manifest to the newest. The client needs `recordMonths(): Promise<string[]>`, read from the names in the manifest.
+- [x] **Step 3: Implement.** Ask for the months from the first in the manifest to the newest. The client needs `recordMonths(): Promise<string[]>`, read from the names in the manifest. (`recordMonths()` was already in the client.)
 - [ ] **Step 4: Run at three projects,** with axe on `/record`. Expected: PASS, 0 violations.
-- [ ] **Step 5: Commit** `feat(phase-8): add the track record`
+- [x] **Step 5: Commit** `feat(phase-8): add the track record`
 
 ---
 

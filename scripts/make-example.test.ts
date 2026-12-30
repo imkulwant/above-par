@@ -4,7 +4,9 @@ import {
   CompaniesSchema,
   LatestSchema,
   PricesSchema,
+  RecordSchema,
 } from '../src/domain/contract.ts'
+import { trackRecord } from '../src/domain/trackRecord.ts'
 import { makeExample, makeLater, UNCHANGED } from './make-example.ts'
 
 const SYMBOLS = [
@@ -110,14 +112,53 @@ test('the example companies show every case the Company tab handles', () => {
     )
 })
 
+test('the example record is the one of the track record sums', () => {
+  const example = makeExample()
+  const files = [
+    RecordSchema.parse(example['record-2026-12']),
+    RecordSchema.parse(example['record-2027-01']),
+  ]
+  const ids = files.flatMap((f) => f.plans.map((p) => p.id))
+  expect(new Set(ids).size).toBe(ids.length)
+  for (const [i, month] of ['2026-12', '2027-01'].entries()) {
+    expect(files[i]!.plans.every((p) => p.signalDate.startsWith(month))).toBe(
+      true,
+    )
+    expect(files[i]!.days.every((d) => d.signalDate.startsWith(month))).toBe(
+      true,
+    )
+  }
+  for (const p of files.flatMap((f) => f.plans))
+    if (p.exitDate) expect(p.exitDate <= '2027-01-11').toBe(true)
+
+  const v = trackRecord(files, 20)
+  expect(v.total).toMatchObject({ closed: 30, enough: true })
+  expect(v.total.predicted).toBeCloseTo(0.48, 9)
+  expect(v.total.actual).toBeCloseTo(14 / 30, 9)
+  expect(v.total.averageR).toBeCloseTo(-0.10075, 9)
+  expect(v.months.map((m) => [m.month, m.closed])).toEqual([
+    ['2027-01', 10],
+    ['2026-12', 20],
+  ])
+  expect(v.counts).toEqual({
+    waiting: 1,
+    open: 1,
+    notFilled: 1,
+    paused: 1,
+    void: 1,
+  })
+  expect(v.against).toMatchObject({ days: 25 })
+  expect(v.against!.allAverageR).toBeCloseTo(-0.02, 9)
+  expect(trackRecord(files, 5).total.closed).toBe(1)
+})
+
 test('every run gives the same files, and the committed ones are current', () => {
-  const { latest, prices, companies } = makeExample()
-  expect(makeExample()).toEqual({ latest, prices, companies })
+  const example = makeExample()
+  expect(makeExample()).toEqual(example)
   const read = (name: string) =>
     JSON.parse(readFileSync(`fixtures/contract/${name}.json`, 'utf8'))
-  expect(read('latest')).toEqual(latest)
-  expect(read('prices')).toEqual(prices)
-  expect(read('companies')).toEqual(companies)
+  for (const [name, value] of Object.entries(example))
+    expect(read(name)).toEqual(value)
 })
 
 test('the later example is an evening without the results calendar', () => {

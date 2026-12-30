@@ -15,6 +15,27 @@ const MONTHS = [
   'Dec',
 ]
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
+/** A month of the record, `YYYY-MM`, spelled out: "January 2027". */
+export function formatMonth(month: string): string {
+  const [year, number] = month.split('-').map(Number) as [number, number]
+  return `${MONTH_NAMES[number - 1]} ${year}`
+}
+
 /** A day with its year: "9 Nov 2026". Spelled out so it never depends on the device's locale. */
 export function formatDayWithYear(date: LocalDate): string {
   const [year, month, day] = date.split('-').map(Number) as [

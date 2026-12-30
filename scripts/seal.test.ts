@@ -63,13 +63,14 @@ describe('sealFolder and unsealFolder', () => {
         'latest',
         'prices',
         'record-2026-12',
+        'record-2027-01',
       ])
       const names = (await readdir(out)).sort()
       expect(names).toContain('manifest.json')
       for (const name of names.filter((n) => n !== 'manifest.json')) {
         expect(name).toMatch(/^[a-z0-9-]+\.[0-9a-f]{16}\.bin$/)
       }
-      expect(names).toHaveLength(5)
+      expect(names).toHaveLength(6)
       const m = await manifest()
       expect(Buffer.from(m.salt, 'base64')).toHaveLength(16)
       expect(m.iterations).toBe(600_000)
@@ -102,11 +103,17 @@ describe('sealFolder and unsealFolder', () => {
       const after = await manifest()
       expect(after.salt).toBe(before.salt)
       expect(after.files.prices).not.toBe(before.files.prices)
-      for (const name of ['latest', 'companies', 'record-2026-12']) {
+      for (const name of [
+        'latest',
+        'companies',
+        'record-2026-12',
+        'record-2027-01',
+      ]) {
         expect(after.files[name]).toBe(before.files[name])
       }
       expect(await readdir(out)).not.toContain(before.files.prices)
-      expect(await readdir(out)).toHaveLength(5)
+      // The manifest and five files.
+      expect(await readdir(out)).toHaveLength(6)
     },
     SLOW,
   )
@@ -137,7 +144,8 @@ describe('sealFolder and unsealFolder', () => {
       for (const name of Object.keys(before.files)) {
         expect(after.files[name]).not.toBe(before.files[name])
       }
-      expect(await readdir(out)).toHaveLength(5)
+      // The manifest and five files.
+      expect(await readdir(out)).toHaveLength(6)
       await expect(seal()).rejects.toThrow('does not open the published files')
     },
     SLOW,
@@ -160,7 +168,8 @@ describe('sealFolder and unsealFolder', () => {
       expect(await seal()).toEqual({ changed: ['probe'] })
       const m = await manifest()
       expect(m.files).not.toHaveProperty('probe')
-      expect(await readdir(out)).toHaveLength(5)
+      // The manifest and five files.
+      expect(await readdir(out)).toHaveLength(6)
     },
     SLOW,
   )
@@ -190,6 +199,7 @@ describe('sealFolder and unsealFolder', () => {
         'latest',
         'prices',
         'record-2026-12',
+        'record-2027-01',
       ])
       for (const name of files) {
         const original = JSON.parse(

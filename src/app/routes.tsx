@@ -2,9 +2,9 @@ import { Link, Route, Routes } from 'react-router'
 import { AboutScreen } from '../features/more/AboutScreen'
 import { DataScreen } from '../features/more/DataScreen'
 import { MoreScreen } from '../features/more/MoreScreen'
-import { ComingSoonScreen } from '../features/placeholder/ComingSoonScreen'
 import { FirstUseGate } from '../features/onboarding/FirstUseGate'
 import { PortfolioScreen } from '../features/portfolio/PortfolioScreen'
+import { RecordScreen } from '../features/record/RecordScreen'
 import { AccountScreen } from '../features/settings/AccountScreen'
 import { CostsScreen } from '../features/settings/CostsScreen'
 import { StockScreen } from '../features/stock/StockScreen'
@@ -49,15 +49,7 @@ export function AppRoutes() {
             <Route path="trades" element={<TradesScreen />} />
             <Route path="trades/:id" element={<TradeScreen />} />
             <Route path="portfolio" element={<PortfolioScreen />} />
-            <Route
-              path="record"
-              element={
-                <ComingSoonScreen
-                  title="Track record"
-                  description="How earlier chances turned out arrives here."
-                />
-              }
-            />
+            <Route path="record" element={<RecordScreen />} />
           </Route>
         </Route>
         {/* First use comes before every screen that needs costs. Data and About stay open. */}

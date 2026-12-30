@@ -5,6 +5,7 @@ import {
   formatDay,
   formatDayWithYear,
   formatMoney,
+  formatMonth,
   formatNumber,
   formatPercent,
   formatPercentage,
@@ -14,6 +15,11 @@ import {
 } from './format.ts'
 
 describe('format', () => {
+  it('spells out a month of the record', () => {
+    expect(formatMonth('2027-01')).toBe('January 2027')
+    expect(formatMonth('2026-12')).toBe('December 2026')
+  })
+
   it('spells out a date with its year', () => {
     expect(formatDayWithYear('2027-01-18')).toBe('18 Jan 2027')
   })

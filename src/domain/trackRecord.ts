@@ -7,8 +7,9 @@ import type { Hold, RecordMonth, RecordPlan } from './contract.ts'
 
 /** Fewer closed plans than this say too little to show a rate. */
 export const MIN_CLOSED = 30
-const SIDE_COST = 0.0015
-/** The stop and the target are 2 and 3 ATR from the limit: 5 ATR apart. */
+/** The record's fixed cost of a purchase or a sale. */
+export const SIDE_COST = 0.0015
+/** The stop is 2 ATR under the close and the target 3 ATR over it: 5 ATR apart. */
 const ATR_BETWEEN_STOP_AND_TARGET = 5
 
 export interface RecordLine {
