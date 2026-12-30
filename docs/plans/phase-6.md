@@ -74,7 +74,7 @@ export interface RuleOutcome { status: 'waiting' | 'not_filled' | 'open' | 'clos
   exitDate: string | null; reason: 'target' | 'stop' | 'time' | null; r: number | null; session: number }
 ```
 
-- [ ] **Step 1: Write the failing test.** Run every case in the file and compare all fields, with `exit_date` read as `exitDate` and `r` to 6 decimals. Then:
+- [x] **Step 1: Write the failing test.** Run every case in the file and compare all fields, with `exit_date` read as `exitDate` and `r` to 6 decimals. Then:
 
 ```ts
 test('with a real purchase price, the entry session cannot refuse the trade', () => {
@@ -84,10 +84,10 @@ test('with a real purchase price, the entry session cannot refuse the trade', ()
 })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/rule.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement** the same steps in the same order as `follow` in `engine/swing/trade.py`. If a case fails, the Python version and the spec decide, never the TypeScript.
-- [ ] **Step 4: Run again.** Expected: PASS for every case.
-- [ ] **Step 5: Commit** `feat(phase-6): follow a trade on the device`
+- [x] **Step 2: Run** `npx vitest run src/domain/rule.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement** the same steps in the same order as `follow` in `engine/swing/trade.py`. If a case fails, the Python version and the spec decide, never the TypeScript.
+- [x] **Step 4: Run again.** Expected: PASS for every case.
+- [x] **Step 5: Commit** `feat(phase-6): follow a trade on the device`
 
 ---
 
