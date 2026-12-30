@@ -10,7 +10,7 @@ concurrency: { group: nightly, cancel-in-progress: false }
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions: { contents: write, actions: write }
     outputs: { deploy: '${{ steps.publish.outputs.deploy }}' }
     steps:
@@ -29,6 +29,13 @@ jobs:
       - run: node scripts/unseal.mjs .data .data-raw
         env: { ABOVE_PAR_PASSPHRASE: '${{ secrets.ABOVE_PAR_PASSPHRASE }}' }
       - run: PYTHONPATH=engine python3 -m swing.scan --raw .data-raw
+      # Does something only when due, so the second run of a Friday also retries
+      # a failed first one. A missing weekly file never stops the nightly list.
+      # Every weekly file stays in the history of the data branch, so never
+      # squash or force-push that branch.
+      - name: Company figures (Fridays)
+        continue-on-error: true
+        run: PYTHONPATH=engine python3 -m swing.companies --raw .data-raw
       - run: npm run check:data -- .data-raw
       - run: node scripts/seal.mjs .data-raw .data
         env: { ABOVE_PAR_PASSPHRASE: '${{ secrets.ABOVE_PAR_PASSPHRASE }}' }

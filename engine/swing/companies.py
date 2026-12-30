@@ -2,14 +2,27 @@
 and the rules that choose among them. See "Company facts and rating" in
 docs/PLAN.md. Amounts are plain rupees; only the app turns them into crore.
 
-A figure that cannot be trusted becomes `{'missing': ...}`, never a guess."""
+A figure that cannot be trusted becomes `{'missing': ...}`, never a guess.
 
+The weekly run, after the nightly scan on Fridays:
+    PYTHONPATH=engine python3 -m swing.companies --raw .data-raw [--force] [--show SYMBOL ...]"""
+
+import argparse
+import csv
 import json
 import math
+import sys
 import urllib.parse
-from collections.abc import Sequence
-from datetime import date, timedelta
+from collections.abc import Callable, Sequence
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import NamedTuple
+
+from . import http
+from .http import SourceError
+from .prices import PriceError, fetch_chart, parse_quotes
+from .publish import write_files
+from .rating import FINANCIAL, group_of, merge_small, rate
 
 URL = 'https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries'
 # 1 Jan 2010: earlier than anything Yahoo keeps.
@@ -369,3 +382,203 @@ def figures(
             result['priceToBook'] = _ratio(market_value / rupees(equity), equity.date, 'date')
 
     return result, reported
+
+
+# The weekly run.
+
+EXCHANGE = 'NSE'
+FILE = 'companies'
+DOLLAR_RATE = 'INR=X'  # rupees for one dollar
+FINANCIALS = Path(__file__).parent.parent / 'data' / 'financials.csv'
+# More failures than this share keep the previous file.
+MAX_FAILED = 0.30
+FRIDAY = 4
+# On another day a file this old is renewed, which covers a Friday holiday.
+LATE_AFTER_DAYS = 8
+# An answer without any of these holds nothing to show.
+CORE_TYPES = (
+    'annualOperatingRevenue',
+    'trailingOperatingRevenue',
+    'annualNetIncome',
+    'trailingNetIncome',
+    'annualStockholdersEquity',
+    'quarterlyStockholdersEquity',
+    *SHARE_TYPES,
+)
+
+
+def due(as_of: str | None, signal_date: str) -> bool:
+    """Whether the weekly file should be renewed on this signal day."""
+    if as_of is None:
+        return True
+    signal = date.fromisoformat(signal_date)
+    if signal.weekday() == FRIDAY:
+        return as_of != signal_date
+    return (signal - date.fromisoformat(as_of)).days >= LATE_AFTER_DAYS
+
+
+def load_financials(path: Path = FINANCIALS) -> dict[str, str]:
+    with path.open(newline='', encoding='utf-8') as file:
+        return {row['symbol']: row['kind'] for row in csv.DictReader(file)}
+
+
+def _read_json(path: Path):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+
+
+def _dollar_rate(get: Callable[[str], bytes]) -> float | None:
+    try:
+        return parse_quotes(fetch_chart(get, DOLLAR_RATE, '5d')).bars[-1].close
+    except (SourceError, PriceError, IndexError):
+        return None
+
+
+class _Stocks(NamedTuple):
+    signal: str
+    rows: dict[str, dict]  # symbol -> latest row
+    splits: dict[str, list[tuple[str, float]]]
+
+
+def _stocks(raw: Path) -> _Stocks | None:
+    latest = _read_json(raw / 'latest.json')
+    if latest is None:
+        return None
+    prices = _read_json(raw / 'prices.json') or {'rows': []}
+    return _Stocks(
+        latest['markets'][EXCHANGE]['signalDate'],
+        {row['symbol']: row for row in latest['rows']},
+        {row['symbol']: [(s['date'], s['ratio']) for s in row.get('splits', [])] for row in prices['rows']},
+    )
+
+
+def _read_company(get, stocks: _Stocks, symbol: str, usd_inr: float | None, now: datetime):
+    series = parse_series(get(timeseries_url(symbol, int(now.timestamp()))))
+    if not any(key in series for key in CORE_TYPES):
+        raise CompanyError('no figures in the answer')
+    return figures(series, stocks.rows[symbol]['close'], stocks.splits.get(symbol, []), usd_inr, stocks.signal)
+
+
+AMOUNTS = ('marketValue', 'revenue', 'netIncome', 'freeCashFlow', 'debt', 'equity')
+PERIOD_WORDS = {'fourQuarters': 'four quarters to', 'year': 'year to', 'date': 'on'}
+
+
+def _shown(key: str, figure: dict) -> str:
+    if 'missing' in figure:
+        return f'{key:<20} {figure["missing"]}'
+    value = figure['value']
+    if key in AMOUNTS:
+        text = f'{value / 10_000_000:,.2f} crore'
+    elif key == 'shares':
+        text = f'{value:,}'
+    elif key == 'eps':
+        text = f'{value:,.2f} rupees'
+    else:
+        text = f'{value:.4f}'
+    return f'{key:<20} {text:>22}  {PERIOD_WORDS[figure["period"]]} {figure["periodEnd"]}'
+
+
+def _show(get, stocks: _Stocks, symbols: Sequence[str], now: datetime) -> int:
+    """Prints the figures of the named companies, to compare with their reports."""
+    usd_inr = _dollar_rate(get)
+    for symbol in symbols:
+        if symbol not in stocks.rows:
+            print(f'{symbol}: not in latest.json')
+            continue
+        try:
+            result, reported = _read_company(get, stocks, symbol, usd_inr, now)
+        except (SourceError, CompanyError) as error:
+            print(f'{symbol}: {error}')
+            continue
+        print(f'{symbol}, reported in {reported}')
+        for key in FIGURE_KEYS:
+            print(f'  {_shown(key, result[key])}')
+    return 0
+
+
+def run(
+    raw: Path,
+    now: datetime,
+    get: Callable[[str], bytes],
+    *,
+    force: bool = False,
+    show: Sequence[str] = (),
+    financials: Path = FINANCIALS,
+) -> int:
+    """0 when the file was renewed or not due, 1 when it was kept because
+    too much failed. The log names no company and no figure."""
+    stocks = _stocks(raw)
+    if stocks is None:
+        print('companies: no latest.json. Run the scan first.', file=sys.stderr)
+        return 1
+    if show:
+        return _show(get, stocks, show, now)
+    previous = _read_json(raw / f'{FILE}.json')
+    if not force and not due(previous and previous.get('asOf'), stocks.signal):
+        print(f'companies {stocks.signal}: not due')
+        return 0
+
+    usd_inr = _dollar_rate(get)
+    kinds = load_financials(financials)
+    earlier = {row['symbol']: row for row in (previous or {}).get('rows', [])}
+    rows, read, kept, failed, unlisted, left_out = [], 0, 0, 0, 0, 0
+    for symbol in sorted(stocks.rows):
+        placed = group_of(symbol, stocks.rows[symbol]['industry'], kinds)
+        if placed is None:
+            unlisted += 1
+        try:
+            result, reported = _read_company(get, stocks, symbol, usd_inr, now)
+            read += 1
+        except (SourceError, CompanyError):
+            # Includes dollar reporters when the rate could not be read.
+            failed += 1
+            if symbol not in earlier:
+                left_out += 1
+                continue
+            result, reported = earlier[symbol]['figures'], earlier[symbol]['reportedIn']
+            kept += 1
+        group, kind = placed if placed is not None else (None, 'company')
+        rows.append({'symbol': symbol, 'group': group, 'kind': kind, 'reportedIn': reported, 'figures': result})
+
+    if failed > MAX_FAILED * len(stocks.rows):
+        print(
+            f'companies {stocks.signal}: {failed} of {len(stocks.rows)} could not be read, '
+            f'more than {MAX_FAILED:.0%}. The previous file was kept.',
+            file=sys.stderr,
+        )
+        return 1
+
+    rows = merge_small(rows)
+    grades = rate(rows)
+    write_files(raw, {FILE: {
+        'asOf': stocks.signal,
+        'rows': [
+            {
+                'symbol': row['symbol'],
+                'exchange': EXCHANGE,
+                # A financial company missing from financials.csv has no grades
+                # until it is added.
+                'group': row['group'] or FINANCIAL,
+                'kind': row['kind'],
+                'reportedIn': row['reportedIn'],
+                'figures': row['figures'],
+                'grades': grades[row['symbol']],
+            }
+            for row in rows
+        ],
+    }})
+    line = f'companies {stocks.signal}: {read} read, {kept} kept, {unlisted} not in financials.csv'
+    print(line + (f', {left_out} left out' if left_out else ''))
+    return 0
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description='The weekly company figures.')
+    parser.add_argument('--raw', required=True, help='folder of the readable data files')
+    parser.add_argument('--force', action='store_true', help='renew the file even when it is not due')
+    parser.add_argument('--show', nargs='+', metavar='SYMBOL', default=(), help='print these companies, write nothing')
+    args = parser.parse_args(argv)
+    return run(Path(args.raw), datetime.now(timezone.utc), http.get, force=args.force, show=args.show)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

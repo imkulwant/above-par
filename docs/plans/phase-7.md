@@ -170,16 +170,16 @@ def due(as_of: str | None, signal_date: str) -> bool
 def main(argv: Sequence[str]) -> int            # --raw <folder> [--force] [--show SYMBOL ...]
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. `due`: no file → true. A Friday → true, unless the file is from that day. Another weekday → only when the file is 8 days old or more, which covers a Friday holiday.
   2. Not due: exit 0, the file is unchanged, and no request was made.
   3. One company fails: it keeps its row from the previous file, the rest are new.
   4. More than 30% fail: exit 1 and the previous file is unchanged.
   5. `INR=X` fails: dollar reporters keep their previous row.
   6. The log line holds counts only: `companies 2027-01-15: 489 read, 7 kept, 1 not in financials.csv`. No symbol and no figure.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Requests go through `http.get`, which waits 0.5 s and retries once. Write to a temporary name, then rename. `--show` prints the figures of the named companies in crore with their periods and writes nothing.
-- [ ] **Step 4: Add the step to `nightly.yml`,** between the scan and `check:data`. `due` decides whether it does anything, so the second run of a Friday also retries a failed first one:
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** Requests go through `http.get`, which waits 0.5 s and retries once. Write to a temporary name, then rename. `--show` prints the figures of the named companies in crore with their periods and writes nothing.
+- [x] **Step 4: Add the step to `nightly.yml`,** between the scan and `check:data`. `due` decides whether it does anything, so the second run of a Friday also retries a failed first one:
 
 ```yaml
       - name: Company figures (Fridays)
@@ -189,7 +189,7 @@ def main(argv: Sequence[str]) -> int            # --raw <folder> [--force] [--sh
 
   `continue-on-error` is deliberate: a missing weekly file must never stop the nightly list. Raise the job's `timeout-minutes` to 45. Every weekly file stays in the history of the `data` branch, so do not squash or force-push that branch.
 - [ ] **Step 5: Check for real, on the Mac:** `PYTHONPATH=engine python3 -m swing.companies --raw .data-raw --force && npm run check:data -- .data-raw`. Expected: about 490 rows, exit 0, and the contract accepts the file.
-- [ ] **Step 6: Commit** `feat(phase-7): refresh company figures every Friday`
+- [x] **Step 6: Commit** `feat(phase-7): refresh company figures every Friday`
 
 ---
 

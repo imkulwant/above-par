@@ -1,5 +1,10 @@
+import contextlib
+import io
 import json
+import tempfile
 import unittest
+import urllib.parse
+from datetime import datetime, timezone
 from pathlib import Path
 
 from swing.companies import (
@@ -8,10 +13,15 @@ from swing.companies import (
     CompanyError,
     NoRate,
     Point,
+    due,
     figures,
     parse_series,
+    run as run_companies,
     timeseries_url,
 )
+from swing.http import SourceError
+from swing.types import Bar
+from tests.fakes import chart
 
 FIXTURES = Path(__file__).parent / 'fixtures'
 TODAY = '2026-12-26'
@@ -314,6 +324,191 @@ class RecordedTest(FigureCase):
         for body in (b'<!DOCTYPE html><html>Too Many Requests</html>', b'{"timeseries": {"result": null, "error": "x"}}', b'{}'):
             with self.assertRaises(CompanyError):
                 parse_series(body)
+
+
+
+class DueTest(unittest.TestCase):
+    def test_due(self):
+        self.assertTrue(due(None, '2027-01-15'))
+        # Fridays, unless the file is from that day.
+        self.assertTrue(due('2027-01-08', '2027-01-15'))
+        self.assertFalse(due('2027-01-15', '2027-01-15'))
+        # Other days only when the file is 8 days old, as after a Friday holiday.
+        self.assertFalse(due('2027-01-08', '2027-01-14'))
+        self.assertFalse(due('2027-01-11', '2027-01-18'))
+        self.assertTrue(due('2027-01-08', '2027-01-18'))
+
+
+SIGNAL = '2027-01-15'
+NOW = datetime(2027, 1, 15, 15, 0, tzinfo=timezone.utc)
+STOCKS = (
+    ('ALFA', 'Capital Goods', 3000.0),
+    ('BETA', 'Capital Goods', 250.0),
+    ('GAMA', 'Information Technology', 1600.0),  # reports in dollars
+    ('NEWFIN', 'Financial Services', 80.0),  # not in financials.csv yet
+)
+
+
+def answer(points: dict, currency: str = 'INR') -> bytes:
+    """An answer in Yahoo's form, for invented figures."""
+    result = [
+        {
+            'meta': {'type': [key]},
+            key: [
+                {'asOfDate': day, 'periodType': '12M', 'currencyCode': currency, 'reportedValue': {'raw': value}}
+                for day, value in values
+            ],
+        }
+        for key, values in points.items()
+    ]
+    return json.dumps({'timeseries': {'result': result, 'error': None}}).encode()
+
+
+SMALL = {
+    'annualOperatingRevenue': [('2025-03-31', 40 * BN), ('2026-03-31', 50 * BN)],
+    'annualNetIncome': [('2025-03-31', 4 * BN), ('2026-03-31', 5 * BN)],
+    'quarterlyStockholdersEquity': [('2026-09-30', 30 * BN)],
+    'quarterlyOrdinarySharesNumber': [('2026-09-30', 100_000_000)],
+}
+
+
+class FakeYahoo:
+    def __init__(self, fail=(), rate=92.849):
+        self.fail, self.rate, self.calls = set(fail), rate, []
+        self.bodies = {
+            'ALFA': (FIXTURES / 'fundamentals_alfa.json').read_bytes(),
+            'BETA': answer(SMALL),
+            'GAMA': answer({**SMALL, 'quarterlyOrdinarySharesNumber': [('2026-09-30', 4_000_000_000)]}, 'USD'),
+            'NEWFIN': answer(SMALL),
+        }
+
+    def __call__(self, url: str) -> bytes:
+        self.calls.append(url)
+        if '/v8/finance/chart/' in url:
+            if self.rate is None:
+                raise SourceError(500)
+            # A rate has no volume, so its prices must differ to count as trading.
+            return chart([Bar(SIGNAL, self.rate, self.rate + 0.1, self.rate - 0.1, self.rate, 0)])
+        symbol = urllib.parse.unquote(url.split('/timeseries/')[1].split('.NS?')[0])
+        if symbol in self.fail:
+            raise SourceError(500)
+        return self.bodies[symbol]
+
+
+class WeeklyRunTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.raw = Path(folder.name)
+        latest = {
+            'markets': {'NSE': {'signalDate': SIGNAL}},
+            'rows': [{'symbol': s, 'industry': i, 'close': c} for s, i, c in STOCKS],
+        }
+        (self.raw / 'latest.json').write_text(json.dumps(latest))
+        prices = {'rows': [{'symbol': s, 'splits': []} for s, _, _ in STOCKS]}
+        (self.raw / 'prices.json').write_text(json.dumps(prices))
+
+    def previous(self, as_of='2027-01-08'):
+        """An earlier file in which every revenue is 1 rupee."""
+        rows = []
+        for symbol, _, _ in STOCKS:
+            values = {key: {'missing': 'notAvailable'} for key in FIGURE_KEYS}
+            values['revenue'] = {'value': 1, 'periodEnd': '2026-03-31', 'period': 'year'}
+            rows.append(
+                {'symbol': symbol, 'exchange': 'NSE', 'group': 'Capital Goods', 'kind': 'company',
+                 'reportedIn': 'USD' if symbol == 'GAMA' else 'INR', 'figures': values, 'grades': {}}
+            )
+        (self.raw / 'companies.json').write_text(json.dumps({'asOf': as_of, 'rows': rows}))
+        return (self.raw / 'companies.json').read_bytes()
+
+    def run_with(self, web, **options):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = run_companies(self.raw, NOW, web, **options)
+        return code, out.getvalue(), err.getvalue()
+
+    def written(self):
+        return {row['symbol']: row for row in json.loads((self.raw / 'companies.json').read_text())['rows']}
+
+    def test_a_first_file(self):
+        code, out, _ = self.run_with(FakeYahoo())
+        self.assertEqual(code, 0)
+        data = json.loads((self.raw / 'companies.json').read_text())
+        self.assertEqual(data['asOf'], SIGNAL)
+        self.assertEqual([row['symbol'] for row in data['rows']], ['ALFA', 'BETA', 'GAMA', 'NEWFIN'])
+        rows = self.written()
+        self.assertEqual(rows['ALFA']['figures']['revenue']['value'], 873_050_000_000)
+        self.assertEqual(list(rows['ALFA']['figures']), list(FIGURE_KEYS))
+        self.assertEqual(rows['GAMA']['reportedIn'], 'USD')
+        self.assertEqual(rows['GAMA']['figures']['revenue']['value'], round(50 * BN * 92.849))
+        self.assertEqual((rows['NEWFIN']['group'], rows['NEWFIN']['kind'], rows['NEWFIN']['grades']),
+                         ('Financial companies', 'company', {}))
+        self.assertEqual(rows['ALFA']['group'], 'Capital Goods')
+        self.assertEqual(out, f'companies {SIGNAL}: 4 read, 0 kept, 1 not in financials.csv\n')
+
+    def test_not_due_asks_nothing_and_changes_nothing(self):
+        before = self.previous(as_of=SIGNAL)
+        web = FakeYahoo()
+        code, out, _ = self.run_with(web)
+        self.assertEqual(code, 0)
+        self.assertEqual(web.calls, [])
+        self.assertEqual((self.raw / 'companies.json').read_bytes(), before)
+        self.assertEqual(out, f'companies {SIGNAL}: not due\n')
+
+    def test_force_reads_even_when_not_due(self):
+        self.previous(as_of=SIGNAL)
+        code, _, _ = self.run_with(FakeYahoo(), force=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.written()['ALFA']['figures']['revenue']['value'], 873_050_000_000)
+
+    def test_a_company_that_fails_keeps_its_row(self):
+        self.previous()
+        code, _, _ = self.run_with(FakeYahoo(fail={'BETA'}))
+        self.assertEqual(code, 0)
+        rows = self.written()
+        self.assertEqual(rows['BETA']['figures']['revenue']['value'], 1)
+        self.assertEqual(rows['ALFA']['figures']['revenue']['value'], 873_050_000_000)
+
+    def test_more_than_30_percent_failing_changes_nothing(self):
+        before = self.previous()
+        code, out, err = self.run_with(FakeYahoo(fail={'ALFA', 'BETA'}))
+        self.assertEqual(code, 1)
+        self.assertEqual((self.raw / 'companies.json').read_bytes(), before)
+        self.assertEqual(out, '')
+        self.assertIn('2 of 4', err)
+        self.assertNotIn('ALFA', err)
+
+    def test_without_the_dollar_rate_dollar_reporters_keep_their_row(self):
+        self.previous()
+        code, out, _ = self.run_with(FakeYahoo(rate=None))
+        self.assertEqual(code, 0)
+        rows = self.written()
+        self.assertEqual(rows['GAMA']['figures']['revenue']['value'], 1)
+        self.assertEqual(rows['GAMA']['reportedIn'], 'USD')
+        self.assertEqual(rows['BETA']['figures']['revenue']['value'], 50 * BN)
+        # Counts only: no symbol and no figure.
+        self.assertEqual(out, f'companies {SIGNAL}: 3 read, 1 kept, 1 not in financials.csv\n')
+
+    def test_an_answer_without_any_figure_is_a_failure(self):
+        self.previous()
+        web = FakeYahoo()
+        web.bodies['BETA'] = answer({})
+        self.run_with(web)
+        self.assertEqual(self.written()['BETA']['figures']['revenue']['value'], 1)
+
+    def test_a_split_from_prices_rescales_the_shares(self):
+        prices = {'rows': [{'symbol': s, 'splits': [{'date': '2026-12-23', 'ratio': 5}] if s == 'BETA' else []}
+                           for s, _, _ in STOCKS]}
+        (self.raw / 'prices.json').write_text(json.dumps(prices))
+        self.run_with(FakeYahoo())
+        self.assertEqual(self.written()['BETA']['figures']['shares']['value'], 500_000_000)
+
+    def test_show_prints_in_crore_and_writes_nothing(self):
+        code, out, _ = self.run_with(FakeYahoo(), show=['ALFA'])
+        self.assertEqual(code, 0)
+        self.assertFalse((self.raw / 'companies.json').exists())
+        self.assertIn('87,305.00 crore', out)
+        self.assertIn('year to 2026-03-31', out)
 
 
 if __name__ == '__main__':
