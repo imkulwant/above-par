@@ -112,7 +112,7 @@ export function adviceFor(t: Trade, market: MarketInfo, prices: PriceRow | undef
 export function applySplits(t: Trade, prices: PriceRow, tick: number): Trade
 ```
 
-- [ ] **Step 1: Write the failing test** as a table. `now` is 14:00 Stockholm time on the last session given. "Confirmed" means `exitsSetAt` is set.
+- [x] **Step 1: Write the failing test** as a table. `now` is 14:00 Stockholm time on the last session given. "Confirmed" means `exitsSetAt` is set.
 
 | Trade and sessions from 12 Jan | kind | text, and other fields |
 | --- | --- | --- |
@@ -153,8 +153,8 @@ test('a dividend above 2% asks again with the same prices, a smaller one does no
 ```
 
   Also: a last session in July gives "before 12:00".
-- [ ] **Step 2: Run** `npx vitest run src/domain/advice.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** `tradeSessions` lists every market session from `entryDate` to `market.signalDate`, with `null` when the stock has no bar or volume 0. An open trade passes its own `fill` to `follow`. First match wins:
+- [x] **Step 2: Run** `npx vitest run src/domain/advice.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** `tradeSessions` lists every market session from `entryDate` to `market.signalDate`, with `null` when the stock has no bar or volume 0. An open trade passes its own `fill` to `follow`. First match wins:
   1. A break on or after the entry date: `paused`.
   2. Ordered: before the entry session closes, `place_order`. After it, `not_filled` when the rule says so, otherwise `ask_bought`.
   3. The rule has closed the trade: `exit_stop`, `exit_target` or `exit_time`.
@@ -164,8 +164,8 @@ test('a dividend above 2% asks again with the same prices, a smaller one does no
   7. Sessions 1 and 2: `no_exit_yet`. Otherwise `hold`.
 
   `ratio` is new shares for one old share. `applySplits` uses splits after `signalDate` that are not in `splitsApplied`: divide the prices, `fill` and `atr`, multiply the shares and round them down, round stop and target to the nearest tick and the limit down. The caller passes the `tick` of the row in `latest`, or `plan.tick` when the stock has left the list.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-6): say what to do with each trade`
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-6): say what to do with each trade`
 
 ---
 

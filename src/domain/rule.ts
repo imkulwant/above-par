@@ -141,3 +141,22 @@ export function follow(
   }
   return outcome('open', sessions.length, fill)
 }
+
+/** Room for float noise, such as 1012.5 / 0.1 = 10124.999999999998. */
+const EPSILON = 1e-9
+
+/** A whole number of ticks, as `round_to` in engine/swing/ticks.py: 'nearest' rounds halves up. */
+export function roundToTick(
+  price: number,
+  tick: number,
+  mode: 'nearest' | 'down' | 'up',
+): number {
+  const steps = price / tick
+  const count =
+    mode === 'nearest'
+      ? Math.floor(steps + 0.5 + EPSILON)
+      : mode === 'down'
+        ? Math.floor(steps + EPSILON)
+        : Math.ceil(steps - EPSILON)
+  return Math.round(count * tick * 100) / 100
+}
