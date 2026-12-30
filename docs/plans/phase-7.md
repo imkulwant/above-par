@@ -85,7 +85,7 @@ The address is `https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/f
 
 A figure whose end date is more than 15 months before `today` is `notAvailable`.
 
-- [ ] **Step 1: Write the failing tests.** `today` is `2026-12-26`. Compare ratios to 4 decimals.
+- [x] **Step 1: Write the failing tests.** `today` is `2026-12-26`. Compare ratios to 4 decimals.
 
 | Case | Input | Expected |
 | --- | --- | --- |
@@ -107,10 +107,10 @@ A figure whose end date is more than 15 months before `today` is `notAvailable`.
 | Too old | newest end date `2025-09-25` | `notAvailable`. With `2025-09-26` it is kept. |
 | `null` in a list, or a type missing | recorded fixture | skipped, every `FigureKey` is present in the result |
 
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.companies'`.
-- [ ] **Step 3: Implement.** Apply only splits dated after the date of the share count. Checked on 26 Dec 2026: Yahoo still gave the old count for the four stocks that had split since their last report (`TECHM`, `BOSCHLTD`, `CHOICEIN`, `CONCORDBIO`), but corrects older counts itself once a newer report arrives.
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-7): read company figures`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.companies'`.
+- [x] **Step 3: Implement.** Apply only splits dated after the date of the share count. Checked on 26 Dec 2026: Yahoo still gave the old count for the four stocks that had split since their last report (`TECHM`, `BOSCHLTD`, `CHOICEIN`, `CONCORDBIO`), but corrects older counts itself once a newer report arrives.
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-7): read company figures`
 
 ---
 
