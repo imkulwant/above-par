@@ -440,8 +440,8 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 - Consumes: `planView`, `prices`, `plannedDay`, `breakEven`.
 - Produces: `StockScreen` with tabs Plan and What-if (Company and News come in Phase 7), and an empty slot under the plan for "I bought this" (Task 6.5).
 
-- [ ] **Step 1: Write the failing unit test:** `chartScale({ values: [950, 1075, 1000], height: 200, pad: 8 })` maps 1,075 to y 8 and 950 to y 192, and returns a flat middle line at 100 when all values are equal.
-- [ ] **Step 2: Write the failing e2e spec** for `/stock/ALFA`:
+- [x] **Step 1: Write the failing unit test:** `chartScale({ values: [950, 1075, 1000], height: 200, pad: 8 })` maps 1,075 to y 8 and 950 to y 192, and returns a flat middle line at 100 when all values are equal.
+- [x] **Step 2: Write the failing e2e spec** for `/stock/ALFA`:
   1. "49%", "par is 46%" and "between 48% and 50%".
   2. A three-part bar with the texts "Target 36%", "Last day 25%", "Stop 40%" (whole percentages, so they may add up to 101).
   3. The plan in words: "Buy at ₹1,012.50 or less on Tue 12 Jan. Sell at ₹950.00 if it falls, at ₹1,075.00 if it rises, and otherwise on Tue 9 Feb."
@@ -453,9 +453,9 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
   9. `/stock/NOPE` shows "NOPE is not in today's list."
   10. ALFA shows "Daily price limit 20%". BETA, without `bandPct`, shows "No fixed daily price limit".
 - [ ] **Step 3: Run both.** Expected: FAIL.
-- [ ] **Step 4: Implement.** The chart is hand-written SVG over the last 120 bars, with no inline style attribute (the CSP forbids it). The bar and chart never use colour alone: each part has its text. While `prices` loads, show the plan at once and a placeholder for the chart.
+- [x] **Step 4: Implement.** The chart is hand-written SVG over the last 120 bars, with no inline style attribute (the CSP forbids it). The bar and chart never use colour alone: each part has its text. While `prices` loads, show the plan at once and a placeholder for the chart.
 - [ ] **Step 5: Run at three projects,** plus axe on `/stock/ALFA`. Expected: PASS, 0 violations.
-- [ ] **Step 6: Commit** `feat(phase-5): add the stock screen`
+- [x] **Step 6: Commit** `feat(phase-5): add the stock screen`
 
 ---
 

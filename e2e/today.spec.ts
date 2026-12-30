@@ -167,9 +167,3 @@ test('a row opens the stock', async ({ page }, testInfo) => {
   await page.keyboard.press('/')
   await expect(search(page)).toHaveValue('/')
 })
-
-test('a stock that is not in the list says so', async ({ page }) => {
-  await openApp(page)
-  await page.goto('stock/NOPE')
-  await expect(page.getByText("NOPE is not in today's list.")).toBeVisible()
-})

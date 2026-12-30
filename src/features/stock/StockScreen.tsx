@@ -1,16 +1,79 @@
+import { useId, useState, type KeyboardEvent } from 'react'
 import { useParams } from 'react-router'
-import { formatPercent } from '../../domain/format'
+import { formatDay } from '../../domain/format'
+import { staleText } from '../../domain/marketTime'
 import { Loading } from '../../ui/Loading'
 import { Screen } from '../../ui/Screen'
 import { usePlans } from '../today/usePlans'
+import { PlanTab } from './PlanTab'
 
 /** The list is beside the stock from 1024 px, so Back is needed only below that. */
 const BACK = { back: '/', backClassName: 'lg:hidden' } as const
 
-/** One stock: its chance against par. Task 5.10 adds the plan, chart and costs. */
+type TabId = 'plan' | 'what-if'
+
+/** Company and News come in Phase 7. */
+const TABS: readonly { id: TabId; label: string }[] = [
+  { id: 'plan', label: 'Plan' },
+  { id: 'what-if', label: 'What-if' },
+]
+
+/** Tabs as ARIA describes them: only the open tab is in the Tab order, and the arrows move between tabs. */
+function Tabs({
+  value,
+  onChange,
+  idOf,
+}: {
+  value: TabId
+  onChange: (tab: TabId) => void
+  idOf: (part: 'tab' | 'panel', tab: TabId) => string
+}) {
+  function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, at: number) {
+    const step =
+      event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+    if (step === 0) return
+    event.preventDefault()
+    const next = TABS[(at + step + TABS.length) % TABS.length]!
+    onChange(next.id)
+    document.getElementById(idOf('tab', next.id))?.focus()
+  }
+
+  return (
+    <div role="tablist" className="flex gap-1 border-b border-border">
+      {TABS.map((tab, at) => {
+        const open = tab.id === value
+        return (
+          <button
+            key={tab.id}
+            id={idOf('tab', tab.id)}
+            type="button"
+            role="tab"
+            aria-selected={open}
+            aria-controls={idOf('panel', tab.id)}
+            tabIndex={open ? 0 : -1}
+            onClick={() => onChange(tab.id)}
+            onKeyDown={(event) => onKeyDown(event, at)}
+            className={`tap-target -mb-px border-b-2 px-4 font-semibold ${
+              open
+                ? 'border-accent-fg text-accent-fg'
+                : 'border-transparent text-muted'
+            }`}
+          >
+            {tab.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** One stock: its chance against par, the plan, and what-if. */
 export function StockScreen() {
   const { symbol = '' } = useParams()
   const state = usePlans()
+  const [tab, setTab] = useState<TabId>('plan')
+  const base = useId()
+  const idOf = (part: 'tab' | 'panel', id: TabId) => `${base}-${part}-${id}`
 
   if (state.status !== 'ready')
     return (
@@ -31,20 +94,36 @@ export function StockScreen() {
       </Screen>
     )
 
-  const { row, chance } = view
+  const { row } = view
+  const { market } = state
+  // The whole list is old, or only this stock's price is.
+  const stale = state.stale
+    ? staleText(market.signalDate)
+    : row.oldSignalDate &&
+      `This plan is from ${formatDay(row.oldSignalDate)}, because the newest price was missing. Prices have moved, so do not buy from it.`
+
   return (
     <Screen title={row.name} {...BACK}>
-      <p className="text-muted">
+      <p className="-mt-3 text-muted">
         {row.symbol} · {row.industry}
       </p>
-      <p className="flex items-baseline gap-3">
-        <span className="text-4xl font-bold tabular-nums">
-          {formatPercent(chance.profit)}
-        </span>
-        <span className="text-muted tabular-nums">
-          par is {formatPercent(chance.par)}
-        </span>
-      </p>
+      {stale && (
+        <p className="rounded-card border border-warning p-3 font-semibold text-warning">
+          {stale}
+        </p>
+      )}
+      <Tabs value={tab} onChange={setTab} idOf={idOf} />
+      <div
+        role="tabpanel"
+        id={idOf('panel', tab)}
+        aria-labelledby={idOf('tab', tab)}
+      >
+        {tab === 'plan' ? (
+          <PlanTab view={view} market={market} />
+        ) : (
+          <p className="text-muted">What-if arrives in Task 5.11.</p>
+        )}
+      </div>
     </Screen>
   )
 }

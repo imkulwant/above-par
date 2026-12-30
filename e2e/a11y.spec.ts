@@ -40,3 +40,22 @@ test('Today with every row and the stale notice has no automatically detectable 
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
 })
+
+for (const theme of ['dark', 'light'] as const) {
+  test(`the plan of ALFA has no automatically detectable accessibility problems in ${theme}`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('par.theme', value),
+      theme,
+    )
+    await openApp(page)
+    await page.goto('stock/ALFA')
+    await expect(heading(page, 'Alfa Industries')).toBeVisible()
+    await expect(
+      page.getByRole('img', { name: /^Price of Alfa Industries/ }),
+    ).toBeVisible()
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+  })
+}

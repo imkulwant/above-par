@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 import { Outlet, useLocation, useMatch } from 'react-router'
 import { TodayScreen } from './TodayScreen'
 import { PlansContext, useLoadPlans } from './usePlans'
+import { PricesContext, useLoadPrices } from './usePrices'
 
 /**
  * Below 1024 px the whole page scrolls, and the list and a stock are two
@@ -39,6 +40,7 @@ function useListScroll(
  */
 export function TodayLayout() {
   const plans = useLoadPlans()
+  const prices = useLoadPrices(plans.status === 'ready')
   const symbol = useMatch('/stock/:symbol')?.params.symbol ?? null
   const { pathname } = useLocation()
   const root = useRef<HTMLDivElement>(null)
@@ -46,24 +48,26 @@ export function TodayLayout() {
 
   return (
     <PlansContext value={plans}>
-      <div ref={root} className="lg:flex lg:h-full">
-        <div
-          className={`screen-enter lg:block lg:w-[26rem] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-border ${
-            symbol ? 'hidden' : ''
-          }`}
-        >
-          <TodayScreen selected={symbol} />
+      <PricesContext value={prices}>
+        <div ref={root} className="lg:flex lg:h-full">
+          <div
+            className={`screen-enter lg:block lg:w-[26rem] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-border ${
+              symbol ? 'hidden' : ''
+            }`}
+          >
+            <TodayScreen selected={symbol} />
+          </div>
+          {/* Keyed, so each stock starts at its top with the usual fade. */}
+          <div
+            key={pathname}
+            className={`screen-enter min-w-0 lg:block lg:flex-1 lg:overflow-y-auto ${
+              symbol ? '' : 'hidden'
+            }`}
+          >
+            <Outlet />
+          </div>
         </div>
-        {/* Keyed, so each stock starts at its top with the usual fade. */}
-        <div
-          key={pathname}
-          className={`screen-enter min-w-0 lg:block lg:flex-1 lg:overflow-y-auto ${
-            symbol ? '' : 'hidden'
-          }`}
-        >
-          <Outlet />
-        </div>
-      </div>
+      </PricesContext>
     </PlansContext>
   )
 }
