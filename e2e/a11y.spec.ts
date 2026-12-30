@@ -94,3 +94,19 @@ test('Trades and one trade have no automatically detectable accessibility proble
   ;({ violations } = await new AxeBuilder({ page }).analyze())
   expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
 })
+
+test('the company facts of ALFA have no automatically detectable accessibility problems', async ({
+  page,
+}) => {
+  await openApp(page)
+  await page.goto('stock/ALFA')
+  await expect(heading(page, 'Alfa Industries')).toBeVisible()
+  await page.getByRole('tab', { name: 'Company' }).click()
+  await expect(
+    page
+      .getByRole('tabpanel', { name: 'Company' })
+      .getByRole('heading', { name: 'Valuation' }),
+  ).toBeVisible()
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+})

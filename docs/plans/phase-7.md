@@ -252,7 +252,7 @@ export function upcomingResults(rows: LatestRow[], symbols: readonly string[], t
 - Consumes: `companyGroups`, the data client's `companies`.
 - Produces: `<CompanyTab symbol={string} />`, `<FigureTable group={FigureGroup} />`, `<GradeList grades={CompanyRow['grades']} group={string} />`.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. `/stock/ALFA`, tab Company: six headings, "₹87,305 crore" with "Year to 31 Mar 2026", and "Figures from" with the date of the file.
   2. Grades are words and letters, not only colour: "Price: B", and "Compared with" and the group name.
   3. "This describes the company. It does not predict the next few weeks." is visible whenever a grade is. Also check that no grade appears on Today, Plan or What-if.
@@ -261,9 +261,9 @@ export function upcomingResults(rows: LatestRow[], symbols: readonly string[], t
   6. `ETA` shows "Not available" and "Not enough data". `THETA` shows "No company facts for this stock yet."
   7. `companies` cannot be loaded: this tab says so, and the Plan tab still works.
 - [ ] **Step 2: Run** `npx playwright test e2e/company.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Load `companies` only when the tab opens. One column at 390 px, two at 1280 px.
+- [x] **Step 3: Implement.** Load `companies` only when the tab opens. One column at 390 px, two at 1280 px.
 - [ ] **Step 4: Run at three projects,** with axe. Expected: PASS, 0 violations.
-- [ ] **Step 5: Commit** `feat(phase-7): add the company tab`
+- [x] **Step 5: Commit** `feat(phase-7): add the company tab`
 
 ### Task 7.9: News tab
 

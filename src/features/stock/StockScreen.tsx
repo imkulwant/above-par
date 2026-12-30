@@ -6,18 +6,19 @@ import { Loading } from '../../ui/Loading'
 import { Screen } from '../../ui/Screen'
 import { usePlans } from '../today/usePlans'
 import { WatchButton } from '../today/WatchButton'
+import { CompanyTab } from './CompanyTab'
 import { PlanTab } from './PlanTab'
 import { WhatIfTab } from './WhatIfTab'
 
 /** The list is beside the stock from 1024 px, so Back is needed only below that. */
 const BACK = { back: '/', backClassName: 'lg:hidden' } as const
 
-type TabId = 'plan' | 'what-if'
+type TabId = 'plan' | 'what-if' | 'company'
 
-/** Company and News come in Phase 7. */
 const TABS: readonly { id: TabId; label: string }[] = [
   { id: 'plan', label: 'Plan' },
   { id: 'what-if', label: 'What-if' },
+  { id: 'company', label: 'Company' },
 ]
 
 /** Tabs as ARIA describes them: only the open tab is in the Tab order, and the arrows move between tabs. */
@@ -55,7 +56,7 @@ function Tabs({
             tabIndex={open ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => onKeyDown(event, at)}
-            className={`tap-target -mb-px border-b-2 px-4 font-semibold ${
+            className={`tap-target -mb-px border-b-2 px-3 font-semibold sm:px-4 ${
               open
                 ? 'border-accent-fg text-accent-fg'
                 : 'border-transparent text-muted'
@@ -69,7 +70,7 @@ function Tabs({
   )
 }
 
-/** One stock: its chance against par, the plan, and what-if. */
+/** One stock: its chance against par, the plan, what-if and the company. */
 export function StockScreen() {
   const { symbol = '' } = useParams()
   const state = usePlans()
@@ -124,14 +125,15 @@ export function StockScreen() {
         id={idOf('panel', tab)}
         aria-labelledby={idOf('tab', tab)}
       >
-        {tab === 'plan' ? (
+        {tab === 'plan' && (
           <PlanTab
             view={view}
             market={market}
             inputs={state.inputs}
             stale={state.stale}
           />
-        ) : (
+        )}
+        {tab === 'what-if' && (
           <WhatIfTab
             row={row}
             market={market}
@@ -139,6 +141,7 @@ export function StockScreen() {
             planShares={view.shares}
           />
         )}
+        {tab === 'company' && <CompanyTab symbol={row.symbol} />}
       </div>
     </Screen>
   )
