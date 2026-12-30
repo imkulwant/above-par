@@ -440,7 +440,7 @@
   "scanned": 12,
   "failed": [],
   "checkedWithExchange": true,
-  "resultsChecked": true,
+  "resultsChecked": false,
   "rows": [
     {
       "symbol": "ALFA",
@@ -663,7 +663,6 @@
           "se": 0.006
         }
       },
-      "resultsOn": "2027-01-13",
       "news": [
         {
           "title": "Alfa Industries wins a turbine order",

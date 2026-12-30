@@ -289,13 +289,13 @@ export function upcomingResults(rows: LatestRow[], symbols: readonly string[], t
 - Consumes: `upcomingResults`, `watchedSymbols`, `resultsChecked` in `latest` (Task 4.3), open trades and holdings from the repositories.
 - Produces: `<ResultsCalendar items={ReturnType<typeof upcomingResults>} checked={boolean} />`
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. With an open trade in `ALFA`, Portfolio lists "Alfa Industries" and "Results on Wed 13 Jan". The same when ALFA is only starred. A stock Kul neither owns nor watches is not listed.
   2. Nothing owned or watched has a date: "No date announced yet".
   3. `resultsChecked` false: "Result dates unavailable", in Portfolio and on the Company tab, and never "No date announced yet".
 - [ ] **Step 2: Run** `npx playwright test e2e/results.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement,** then run at three projects with axe. Expected: PASS.
-- [ ] **Step 4: Commit** `feat(phase-7): add the results calendar`
+- [ ] **Step 3: Implement,** then run at three projects with axe. Expected: PASS. (Implemented; the run waits for Kul.)
+- [x] **Step 4: Commit** `feat(phase-7): add the results calendar`
 
 ---
 

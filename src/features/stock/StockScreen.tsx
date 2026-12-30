@@ -143,7 +143,13 @@ export function StockScreen() {
             planShares={view.shares}
           />
         )}
-        {tab === 'company' && <CompanyTab symbol={row.symbol} />}
+        {tab === 'company' && (
+          <CompanyTab
+            symbol={row.symbol}
+            resultsOn={row.resultsOn}
+            resultsChecked={state.resultsChecked}
+          />
+        )}
         {tab === 'news' && <NewsTab items={row.news} />}
       </div>
     </Screen>

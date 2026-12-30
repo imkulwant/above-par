@@ -6,7 +6,7 @@ import {
   type FigureKey,
   type LatestRow,
 } from './contract.ts'
-import { companyGroups, upcomingResults } from './companyView.ts'
+import { companyGroups, resultsLine, upcomingResults } from './companyView.ts'
 
 const NOT_AVAILABLE: Figure = { missing: 'notAvailable' }
 
@@ -132,5 +132,32 @@ describe('upcomingResults', () => {
   it('is empty when nothing asked for has a date', () => {
     expect(upcomingResults(rows, ['ETA'], '2027-01-11')).toEqual([])
     expect(upcomingResults(rows, [], '2027-01-11')).toEqual([])
+  })
+})
+
+describe('resultsLine', () => {
+  it('names an announced date from today on', () => {
+    expect(resultsLine('2027-01-13', true, '2027-01-11')).toBe(
+      'Results on Wed 13 Jan',
+    )
+    expect(resultsLine('2027-01-11', true, '2027-01-11')).toBe(
+      'Results on Mon 11 Jan',
+    )
+  })
+  it('says no date is announced, and never guesses one', () => {
+    expect(resultsLine(undefined, true, '2027-01-11')).toBe(
+      'No date announced yet',
+    )
+    expect(resultsLine('2027-01-08', true, '2027-01-11')).toBe(
+      'No date announced yet',
+    )
+  })
+  it('does not claim there is no date when the calendar was not read', () => {
+    expect(resultsLine(undefined, false, '2027-01-11')).toBe(
+      'Result dates unavailable',
+    )
+    expect(resultsLine('2027-01-13', false, '2027-01-11')).toBe(
+      'Result dates unavailable',
+    )
   })
 })

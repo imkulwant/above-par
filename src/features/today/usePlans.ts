@@ -27,6 +27,8 @@ export type PlansState =
       stale: boolean
       /** The newest list could not be fetched, and this is the last saved copy. */
       saved: boolean
+      /** False when the results calendar could not be read for this list. */
+      resultsChecked: boolean
     }
 
 /** Filled by the Today layout, so the list and the stock beside it share one copy. */
@@ -99,6 +101,7 @@ export function useLoadPlans(): PlansState {
       market,
       inputs,
       saved: file.saved,
+      resultsChecked: file.value.resultsChecked,
     }
   }, [latest, settings])
 

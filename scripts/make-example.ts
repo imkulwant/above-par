@@ -14,7 +14,10 @@ import {
 
 const ROOT = new URL('../', import.meta.url)
 const SIGNAL = '2027-01-11'
-/** Four sessions after SIGNAL: the day Trades sees the example order reach its target. */
+/**
+ * Four sessions after SIGNAL: the day Trades sees the example order reach its
+ * target, and an evening without the results calendar.
+ */
 const LATER = '2027-01-15'
 const PAST = 250
 const AHEAD = 65
@@ -559,6 +562,14 @@ export function makeLater() {
   return {
     latest: {
       ...latest,
+      // The NSE's calendar could not be read that evening, so no row has a
+      // result date: the scan never guesses one.
+      resultsChecked: false,
+      rows: latest.rows.map((row) =>
+        Object.fromEntries(
+          Object.entries(row).filter(([key]) => key !== 'resultsOn'),
+        ),
+      ),
       markets: {
         NSE: {
           ...latest.markets.NSE,

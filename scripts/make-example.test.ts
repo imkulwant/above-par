@@ -120,6 +120,14 @@ test('every run gives the same files, and the committed ones are current', () =>
   expect(read('companies')).toEqual(companies)
 })
 
+test('the later example is an evening without the results calendar', () => {
+  const l = LatestSchema.parse(makeLater().latest)
+  expect(l.resultsChecked).toBe(false)
+  // Without the calendar the scan names no date: it never guesses one.
+  expect(l.rows.filter((row) => row.resultsOn)).toEqual([])
+  expect(LatestSchema.parse(makeExample().latest).resultsChecked).toBe(true)
+})
+
 test('the later example is four sessions on, with ALFA reaching its target', () => {
   const l = LatestSchema.parse(makeLater().latest)
   const p = PricesSchema.parse(makeLater().prices)

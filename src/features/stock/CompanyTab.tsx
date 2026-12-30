@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
 import { dataClient } from '../../data/dataFiles/client'
-import { companyGroups } from '../../domain/companyView'
+import { companyGroups, resultsLine } from '../../domain/companyView'
 import type { CompanyRow } from '../../domain/contract'
+import { toLocalDate } from '../../domain/dates'
 import { formatDayWithYear } from '../../domain/format'
 import { Loading } from '../../ui/Loading'
+import { useNow } from '../../ui/useNow'
 import { FigureTable } from './FigureTable'
 import { GradeList } from './GradeList'
+
+/** One minute is close enough to notice that the day changed. */
+const TODAY_CHECK_MS = 60_000
 
 type State =
   | { status: 'loading' }
@@ -21,8 +26,17 @@ type State =
  * What the company earns, owes and is worth, with its grades. The weekly file
  * loads only when this tab opens, and a failure here leaves the plan alone.
  */
-export function CompanyTab({ symbol }: { symbol: string }) {
+export function CompanyTab({
+  symbol,
+  resultsOn,
+  resultsChecked,
+}: {
+  symbol: string
+  resultsOn: string | undefined
+  resultsChecked: boolean
+}) {
   const [state, setState] = useState<State>({ status: 'loading' })
+  const today = toLocalDate(useNow(TODAY_CHECK_MS))
 
   useEffect(() => {
     let cancelled = false
@@ -49,20 +63,41 @@ export function CompanyTab({ symbol }: { symbol: string }) {
     }
   }, [])
 
-  if (state.status === 'loading') return <Loading />
+  const results = (
+    <p className="font-semibold">
+      {resultsLine(resultsOn, resultsChecked, today)}
+    </p>
+  )
+  if (state.status === 'loading')
+    return (
+      <div className="flex flex-col gap-4">
+        {results}
+        <Loading />
+      </div>
+    )
   if (state.status === 'error')
     return (
-      <p className="text-warning">
-        The company facts could not be loaded. The plan does not depend on them.
-      </p>
+      <div className="flex flex-col gap-4">
+        {results}
+        <p className="text-warning">
+          The company facts could not be loaded. The plan does not depend on
+          them.
+        </p>
+      </div>
     )
 
   const row = state.bySymbol.get(symbol)
   if (!row)
-    return <p className="text-muted">No company facts for this stock yet.</p>
+    return (
+      <div className="flex flex-col gap-4">
+        {results}
+        <p className="text-muted">No company facts for this stock yet.</p>
+      </div>
+    )
 
   return (
     <div className="flex flex-col gap-4">
+      {results}
       <GradeList grades={row.grades} group={row.group} />
       {row.reportedIn === 'USD' && (
         <p className="text-muted">

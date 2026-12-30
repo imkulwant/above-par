@@ -1,6 +1,7 @@
 import type { CompanyRow, Figure, FigureKey, LatestRow } from './contract.ts'
 import {
   formatCrore,
+  formatDay,
   formatDayWithYear,
   formatMoney,
   formatNumber,
@@ -179,4 +180,19 @@ export function upcomingResults(
       a.resultsOn.localeCompare(b.resultsOn) ||
       a.symbol.localeCompare(b.symbol),
   )
+}
+
+/**
+ * The result date of one stock: an announced date from today on, or that none
+ * is announced. When the calendar could not be read it says only that.
+ */
+export function resultsLine(
+  resultsOn: string | undefined,
+  checked: boolean,
+  today: string,
+): string {
+  if (!checked) return 'Result dates unavailable'
+  if (resultsOn && resultsOn >= today)
+    return `Results on ${formatDay(resultsOn)}`
+  return 'No date announced yet'
 }

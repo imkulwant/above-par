@@ -4,6 +4,8 @@ import { dataClient } from '../../data/dataFiles/client'
 import { listHoldings } from '../../data/repositories/holdings'
 import { getSetting, setSetting } from '../../data/repositories/settings'
 import { listTrades } from '../../data/repositories/trades'
+import { watchedSymbols } from '../../data/repositories/watchlist'
+import { upcomingResults } from '../../domain/companyView'
 import type { Latest } from '../../domain/contract'
 import { toLocalDate } from '../../domain/dates'
 import { formatDay, formatMoney } from '../../domain/format'
@@ -20,6 +22,7 @@ import { TextField } from '../../ui/TextField'
 import { useAsync } from '../../ui/useAsync'
 import { useNow } from '../../ui/useNow'
 import { HoldingForm } from './HoldingForm'
+import { ResultsCalendar } from './ResultsCalendar'
 import { SplitBars } from './SplitBars'
 
 const KINDS = [
@@ -33,12 +36,24 @@ const kronor = (value: number) => formatMoney(value, 'SEK')
 const TODAY_CHECK_MS = 60_000
 
 const readDevice = async () => {
-  const [trades, holdings, rates] = await Promise.all([
+  const [trades, holdings, rates, watched] = await Promise.all([
     listTrades(),
     listHoldings(),
     getSetting('rates'),
+    watchedSymbols(),
   ])
-  return { trades, holdings, rates }
+  return { trades, holdings, rates, watched }
+}
+
+/** Stocks in an ordered or open trade of either kind, held or starred. */
+function followedSymbols(device: Awaited<ReturnType<typeof readDevice>>) {
+  return [
+    ...device.trades
+      .filter((t) => t.status === 'ordered' || t.status === 'open')
+      .map((t) => t.symbol),
+    ...device.holdings.flatMap((h) => (h.symbol ? [h.symbol] : [])),
+    ...device.watched,
+  ]
 }
 
 /** Kronor for one unit of `currency` today, typed by Kul. */
@@ -331,6 +346,10 @@ function PortfolioView({
           </div>
         </>
       )}
+      <ResultsCalendar
+        items={upcomingResults(latest.rows, followedSymbols(device), today)}
+        checked={latest.resultsChecked}
+      />
       <Sheet
         open={sheet !== null}
         onClose={() => setSheet(null)}
