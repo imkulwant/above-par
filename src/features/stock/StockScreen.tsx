@@ -6,6 +6,7 @@ import { Loading } from '../../ui/Loading'
 import { Screen } from '../../ui/Screen'
 import { usePlans } from '../today/usePlans'
 import { PlanTab } from './PlanTab'
+import { WhatIfTab } from './WhatIfTab'
 
 /** The list is beside the stock from 1024 px, so Back is needed only below that. */
 const BACK = { back: '/', backClassName: 'lg:hidden' } as const
@@ -121,7 +122,12 @@ export function StockScreen() {
         {tab === 'plan' ? (
           <PlanTab view={view} market={market} />
         ) : (
-          <p className="text-muted">What-if arrives in Task 5.11.</p>
+          <WhatIfTab
+            row={row}
+            market={market}
+            inputs={state.inputs}
+            planShares={view.shares}
+          />
         )}
       </div>
     </Screen>

@@ -469,7 +469,7 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 - Consumes: `planView(row, market, inputs, shares)`, `CostForm`.
 - Produces: nothing for later tasks. Nothing on this tab is stored.
 
-- [ ] **Step 1: Write the failing e2e spec** on `/stock/ALFA`, tab What-if:
+- [x] **Step 1: Write the failing e2e spec** on `/stock/ALFA`, tab What-if:
   1. It starts with ₹77,963, 4 weeks and the saved costs, and shows the same chance and "Break-even ₹1,015.00" as the Plan tab. Changing to 1 week changes the last day from Tue 9 Feb to Mon 18 Jan.
   2. Amount `25 000` gives "24 shares, ₹24,300", cost "₹69", "49%" and "par is 46%".
   3. Opening "Costs" and setting Commission `0,5` and Highest commission `50` gives cost "₹187", "47%", "par is 45%" and "At your costs, trades like this lose 0.03R on average."
@@ -477,9 +477,9 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
   5. Stop and target are shown as text, with "The stop and target are fixed, because the chances are only tested for this rule."
   6. "Start again" restores the plan. Leaving and returning also does. The saved costs are unchanged in More → Costs.
 - [ ] **Step 2: Run** `npx playwright test e2e/what-if.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Shares are the whole number that fits the amount at the highest price. Show the break-even price, and rupees and kronor for the target, the stop and the average.
+- [x] **Step 3: Implement.** Shares are the whole number that fits the amount at the highest price. Show the break-even price, and rupees and kronor for the target, the stop and the average.
 - [ ] **Step 4: Run at three projects.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-5): add what-if`
+- [x] **Step 5: Commit** `feat(phase-5): add what-if`
 
 ---
 
