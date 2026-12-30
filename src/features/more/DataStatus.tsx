@@ -65,7 +65,10 @@ export function DataStatus() {
                 ? 'This device is locked.'
                 : 'The passphrase was changed. Enter the new one. Your trades and settings are still here.'}
             </p>
-            <Link to="/" className="font-semibold text-accent-fg">
+            <Link
+              to="/"
+              className="tap-target inline-flex items-center self-start font-semibold text-accent-fg"
+            >
               Unlock
             </Link>
           </>

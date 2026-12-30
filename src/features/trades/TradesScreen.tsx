@@ -98,7 +98,10 @@ function TradeCard({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <Heading id={nameId} className="text-lg font-semibold">
-          <Link to={`/trades/${trade.id}`} className="text-accent-fg">
+          <Link
+            to={`/trades/${trade.id}`}
+            className="tap-target inline-flex items-center text-accent-fg"
+          >
             {trade.name}
           </Link>
         </Heading>
