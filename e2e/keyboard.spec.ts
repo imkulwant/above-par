@@ -29,10 +29,14 @@ async function expectFocusVisible(page: Page) {
   expect(shown).toBe(true)
 }
 
-/** Presses Tab until `name` has focus, checking the ring at every stop. */
-async function tabTo(page: Page, name: string) {
+/**
+ * Presses Tab until `name` has focus, checking the ring at every stop. Like
+ * Safari, WebKit moves to buttons and links only with Option-Tab.
+ */
+async function tabTo(page: Page, name: string, browserName: string) {
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
   for (let i = 0; i < 60; i++) {
-    await page.keyboard.press('Tab')
+    await page.keyboard.press(tab)
     await expectFocusVisible(page)
     const label = await page.evaluate(
       () =>
@@ -45,7 +49,10 @@ async function tabTo(page: Page, name: string) {
   throw new Error(`Tab never reached ${name}`)
 }
 
-test('a paper trade recorded with the keyboard only', async ({ page }) => {
+test('a paper trade recorded with the keyboard only', async ({
+  page,
+  browserName,
+}) => {
   await openApp(page)
   const rows = page.getByRole('list', { name: 'Stocks' }).getByRole('link')
   await expect(rows.first()).toBeVisible()
@@ -59,7 +66,7 @@ test('a paper trade recorded with the keyboard only', async ({ page }) => {
   await expect(heading(page, 'Alfa Industries')).toBeVisible()
 
   // Closing the sheet gives focus back to the button that opened it.
-  await tabTo(page, 'I bought this')
+  await tabTo(page, 'I bought this', browserName)
   const opener = page.getByRole('button', { name: 'I bought this' })
   await page.keyboard.press('Enter')
   const sheet = page.getByRole('dialog', { name: 'I bought this' })
@@ -72,7 +79,7 @@ test('a paper trade recorded with the keyboard only', async ({ page }) => {
   // Paper is chosen already: save it.
   await page.keyboard.press('Enter')
   await expect(sheet).toBeVisible()
-  await tabTo(page, 'Save as ordered')
+  await tabTo(page, 'Save as ordered', browserName)
   await page.keyboard.press('Enter')
   await expect(heading(page, 'Trades')).toBeVisible()
   const [saved] = await storedTrades(page)

@@ -86,6 +86,9 @@ export function ModalShell({
       ref={ref}
       aria-labelledby={titleId}
       onClose={handleClose}
+      // Escape: the state follows at once, so a key pressed right after it
+      // reaches a closed sheet that can open again.
+      onCancel={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
