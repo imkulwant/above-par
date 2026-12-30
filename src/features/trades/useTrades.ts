@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react'
 import { dataClient } from '../../data/dataFiles/client'
 import { listTrades, updateTrade } from '../../data/repositories/trades'
 import { adviceFor, applySplits, type Advice } from '../../domain/advice'
-import type { MarketInfo } from '../../domain/contract'
+import type { MarketInfo, PriceRow } from '../../domain/contract'
 import type { Trade } from '../../domain/types'
 import { useAsync } from '../../ui/useAsync'
 import { useNow } from '../../ui/useNow'
@@ -12,6 +12,8 @@ import { useLoadPrices } from '../today/usePrices'
 export interface TradeItem {
   trade: Trade
   advice: Advice
+  /** The stock's prices, when it is in the files and they are read. */
+  prices: PriceRow | undefined
 }
 
 export type TradesState =
@@ -81,9 +83,9 @@ export function useTrades(): TradesState {
   return {
     status: 'ready',
     market,
-    trades: current.map((trade) => ({
-      trade,
-      advice: adviceFor(trade, market, bySymbol?.get(trade.symbol), now),
-    })),
+    trades: current.map((trade) => {
+      const prices = bySymbol?.get(trade.symbol)
+      return { trade, advice: adviceFor(trade, market, prices, now), prices }
+    }),
   }
 }

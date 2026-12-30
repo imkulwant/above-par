@@ -1,7 +1,13 @@
 import { describe, expect, test } from 'vitest'
 import latest from '../../fixtures/contract/latest.json'
 import { exampleTrade } from '../test/exampleTrade.ts'
-import { adviceFor, applySplits, tradeSessions, type Advice } from './advice.ts'
+import {
+  adviceFor,
+  applySplits,
+  compareTrades,
+  tradeSessions,
+  type Advice,
+} from './advice.ts'
 import type { MarketInfo, PriceRow } from './contract.ts'
 import type { Trade } from './types.ts'
 
@@ -268,4 +274,25 @@ test('the sessions of a trade run from the entry to the list, with gaps as null'
   ])
   expect(tradeSessions(open, m, prices)[1]).toBeNull()
   expect(tradeSessions(open, m, undefined)).toEqual([null, null, null])
+})
+
+test('questions first, then the standing order, then the nearest last day', () => {
+  const item = (id: string, asks: Advice['asks'], lastExitDate: string) => ({
+    trade: { ...open, id, plan: { ...open.plan, lastExitDate } },
+    advice: { ...advise(confirmed, times(6)), asks },
+  })
+  const items = [
+    item('late', null, '2027-02-10'),
+    item('soon', null, '2027-02-01'),
+    item('exits', 'exits_set', '2027-03-01'),
+    item('sold', 'sold', '2027-03-02'),
+    item('bought', 'bought', '2027-03-03'),
+  ]
+  expect(items.sort(compareTrades).map((i) => i.trade.id)).toEqual([
+    'sold',
+    'bought',
+    'exits',
+    'soon',
+    'late',
+  ])
 })

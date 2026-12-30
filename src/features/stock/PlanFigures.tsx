@@ -1,12 +1,10 @@
 import { useId, type ReactNode } from 'react'
-import { formatMoney, formatR } from '../../domain/format'
+import {
+  formatMoney,
+  formatR,
+  formatSignedMoney as signed,
+} from '../../domain/format'
 import type { PlanView } from '../../domain/planView'
-
-/** Rupees with a sign when above 0: +₹4,619, −₹4,996, ₹0. */
-function signed(amount: number): string {
-  const text = formatMoney(amount, 'INR')
-  return amount > 0 && text !== '₹0' ? `+${text}` : text
-}
 
 /** The same amount in kronor, without a sign: the rupees beside it carry it. */
 const kronor = (rupees: number, perSek: number) =>

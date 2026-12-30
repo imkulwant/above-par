@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import cases from '../../fixtures/replay/cases.json'
 import type { Hold, Odds } from './contract.ts'
-import { randomFrom, replay, seedOf } from './replay.ts'
+import latest from '../../fixtures/contract/latest.json'
+import prices from '../../fixtures/contract/prices.json'
+import { exampleTrade } from '../test/exampleTrade.ts'
+import { LatestSchema, PricesSchema } from './contract.ts'
+import { randomFrom, replay, replayInputFor, seedOf } from './replay.ts'
 import type { RuleBar, RulePlan } from './rule.ts'
 
 interface ReplayCase {
@@ -51,4 +55,35 @@ test('one replay of 2,000 runs takes well under 200 ms', () => {
   const start = performance.now()
   replay({ ...input, runs: 2000 })
   expect(performance.now() - start).toBeLessThan(200)
+})
+
+test('an open trade is replayed from its sessions and the bars of the stock', () => {
+  const market = LatestSchema.parse(latest).markets.NSE
+  const alfa = PricesSchema.parse(prices).rows.find((r) => r.symbol === 'ALFA')!
+  // Entered on Fri 8 Jan: two sessions in the list of 11 Jan.
+  const t = {
+    ...exampleTrade,
+    plan: { ...exampleTrade.plan, entryDate: '2027-01-08' },
+  }
+  const input = replayInputFor(t, market, alfa)!
+  expect(input.sessions.map((b) => b?.date)).toEqual([
+    '2027-01-08',
+    '2027-01-11',
+  ])
+  expect(input.history).toHaveLength(250)
+  expect(input.history.at(-1)!.date).toBe('2027-01-11')
+  expect([input.fill, input.key]).toEqual([
+    1010,
+    '2027-01-12-ALFA-20|2027-01-11',
+  ])
+  // Not yet bought, before the entry session, or past the last day: no replay.
+  expect(replayInputFor({ ...t, status: 'ordered' }, market, alfa)).toBeNull()
+  expect(replayInputFor(exampleTrade, market, alfa)).toBeNull()
+  expect(
+    replayInputFor(
+      { ...t, plan: { ...t.plan, hold: 5, entryDate: '2027-01-04' } },
+      market,
+      alfa,
+    ),
+  ).toBeNull()
 })

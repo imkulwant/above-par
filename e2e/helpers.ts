@@ -87,10 +87,73 @@ export const SCREENS: readonly (readonly [string, string])[] = [
   ['more/about', 'About'],
 ]
 
+/** The costs first use saves: India's standard charges, every other cost 0. */
+export const FIRST_USE_COSTS = {
+  feePct: 0,
+  feeFixed: 0,
+  feePerShare: 0,
+  feeMin: 0,
+  feeMax: 0,
+  feeTaxPct: 18,
+  buyPct: 0.1187,
+  sellPct: 0.1037,
+  sellFixed: 15.34,
+  fxPct: 0,
+  spreadPct: 0,
+  holdPct: 0,
+  feeCurrency: 'trade',
+}
+
 /**
- * Writes trades straight into the device's database, then reloads so the
- * screens read them. Each trade has the shape of `Trade` in src/domain/types.ts.
+ * A stored trade, in the shape of `Trade` in src/domain/types.ts: the plan
+ * of ALFA from the list of 11 Jan, bought at 1010 on 12 Jan with its
+ * standing order set. `change` replaces fields, and `change.plan` fields of
+ * the plan.
  */
+export function alfaTrade(
+  id: string,
+  change: Record<string, unknown> = {},
+): Record<string, unknown> {
+  const { plan, ...rest } = change
+  return {
+    id,
+    planId: '2027-01-12-ALFA-20',
+    kind: 'paper',
+    symbol: 'ALFA',
+    name: 'Alfa Industries',
+    status: 'open',
+    plan: {
+      limit: 1012.5,
+      stop: 950,
+      target: 1075,
+      atr: 25,
+      hold: 20,
+      tick: 0.1,
+      signalDate: '2027-01-11',
+      entryDate: '2027-01-12',
+      lastExitDate: '2027-02-09',
+      ...(plan as object | undefined),
+    },
+    shares: 77,
+    fill: 1010,
+    fillDate: '2027-01-12',
+    exit: null,
+    exitDate: null,
+    exitReason: null,
+    costs: FIRST_USE_COSTS,
+    realCosts: null,
+    fxAtBuy: 0.1132,
+    fxAtSell: null,
+    exitsSetAt: 0,
+    notes: '',
+    splitsApplied: [],
+    createdAt: 0,
+    updatedAt: 0,
+    ...rest,
+  }
+}
+
+/** Writes trades straight into the device's database, then reloads so the screens read them. */
 export async function seedTrades(page: Page, trades: object[]) {
   await page.evaluate(
     (rows) =>

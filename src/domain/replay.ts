@@ -3,8 +3,10 @@
 // as engine/swing/replay.py, to the letter: fixtures/replay/cases.json holds
 // both languages to the same numbers. FNV-1a seeds mulberry32, so the same
 // key always gives the same odds.
-import type { Odds } from './contract.ts'
+import { tradeSessions } from './advice.ts'
+import type { MarketInfo, Odds, PriceRow } from './contract.ts'
 import { follow, type RuleBar, type RulePlan } from './rule.ts'
+import type { Trade } from './types.ts'
 
 const RUNS = 2000
 const HISTORY = 250
@@ -118,5 +120,36 @@ export function replay({
         : Array.from({ length: 11 }, () => 0),
     avgR: rs.reduce((sum, r) => sum + r, 0) / runs,
     se: Math.sqrt((won * (1 - won)) / runs),
+  }
+}
+
+/**
+ * What `replay` needs for an open trade: its sessions so far and the
+ * stock's bars up to the list. null when there is nothing left to replay:
+ * not bought, before the entry session, or past the last day.
+ */
+export function replayInputFor(
+  t: Trade,
+  market: MarketInfo,
+  prices: PriceRow,
+): ReplayInput | null {
+  if (t.status !== 'open' || t.fill === null) return null
+  const sessions = tradeSessions(t, market, prices)
+  if (sessions.length === 0 || sessions.length >= t.plan.hold) return null
+  const history: RuleBar[] = []
+  prices.sessions.forEach((date, i) => {
+    const bar = prices.bars[i]
+    if (!bar || date > market.signalDate) return
+    const [open, high, low, close, volume] = bar
+    // A day without a price has no ratio to the close before.
+    if (close > 0) history.push({ date, open, high, low, close, volume })
+  })
+  if (history.length < 2) return null
+  return {
+    plan: t.plan,
+    fill: t.fill,
+    sessions,
+    history,
+    key: `${t.planId}|${market.signalDate}`,
   }
 }

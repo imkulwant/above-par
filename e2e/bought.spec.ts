@@ -1,66 +1,34 @@
 import { expect, test, type Page } from '@playwright/test'
-import { heading, openApp, seedTrades, storedTrades } from './helpers.ts'
+import {
+  alfaTrade,
+  heading,
+  openApp,
+  seedTrades,
+  storedTrades,
+} from './helpers.ts'
 
 // "I bought this" and the question after the entry session. The example list
 // is from Mon 11 Jan 2027, entry Tue 12 Jan. Its prices end on 11 Jan, so the
 // trades that need a price from the rule are entered on Fri 8 Jan.
 
-/** The costs first use saves: India's standard charges, every other cost 0. */
-const COSTS = {
-  feePct: 0,
-  feeFixed: 0,
-  feePerShare: 0,
-  feeMin: 0,
-  feeMax: 0,
-  feeTaxPct: 18,
-  buyPct: 0.1187,
-  sellPct: 0.1037,
-  sellFixed: 15.34,
-  fxPct: 0,
-  spreadPct: 0,
-  holdPct: 0,
-  feeCurrency: 'trade',
-}
-
 /** An ordered ALFA trade entered on Fri 8 Jan. That day opened at 1,001.70. */
 function trade(id: string, change: Record<string, unknown> = {}) {
   const { plan, ...rest } = change
-  return {
-    id,
+  return alfaTrade(id, {
     planId: '2027-01-08-ALFA-20',
-    kind: 'paper',
-    symbol: 'ALFA',
-    name: 'Alfa Industries',
     status: 'ordered',
     plan: {
-      limit: 1012.5,
-      stop: 950,
-      target: 1075,
-      atr: 25,
-      hold: 20,
-      tick: 0.1,
       signalDate: '2027-01-07',
       entryDate: '2027-01-08',
       lastExitDate: '2027-02-05',
       ...(plan as object | undefined),
     },
-    shares: 77,
     fill: null,
     fillDate: null,
-    exit: null,
-    exitDate: null,
-    exitReason: null,
-    costs: COSTS,
-    realCosts: null,
     fxAtBuy: null,
-    fxAtSell: null,
     exitsSetAt: null,
-    notes: '',
-    splitsApplied: [],
-    createdAt: 0,
-    updatedAt: 0,
     ...rest,
-  }
+  })
 }
 
 const card = (page: Page) =>

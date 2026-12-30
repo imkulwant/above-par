@@ -7,6 +7,7 @@ import { FirstUseGate } from '../features/onboarding/FirstUseGate'
 import { AccountScreen } from '../features/settings/AccountScreen'
 import { CostsScreen } from '../features/settings/CostsScreen'
 import { StockScreen } from '../features/stock/StockScreen'
+import { TradeScreen } from '../features/trades/TradeScreen'
 import { TradesScreen } from '../features/trades/TradesScreen'
 import { NoStockChosen, TodayLayout } from '../features/today/TodayLayout'
 import { UnlockGate } from '../features/unlock/UnlockGate'
@@ -45,6 +46,7 @@ export function AppRoutes() {
               <Route path="stock/:symbol" element={<StockScreen />} />
             </Route>
             <Route path="trades" element={<TradesScreen />} />
+            <Route path="trades/:id" element={<TradeScreen />} />
             <Route
               path="portfolio"
               element={

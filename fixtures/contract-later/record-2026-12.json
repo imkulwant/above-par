@@ -1,0 +1,118 @@
+{
+  "plans": [
+    {
+      "id": "2026-12-28-ALFA-20",
+      "symbol": "ALFA",
+      "exchange": "NSE",
+      "signalDate": "2026-12-24",
+      "entryDate": "2026-12-28",
+      "hold": 20,
+      "rank": 1,
+      "limit": 1250.1,
+      "stop": 1171.8,
+      "target": 1328.6,
+      "profit": 0.4738,
+      "par": 0.4533,
+      "status": "waiting"
+    },
+    {
+      "id": "2026-12-21-BETA-20",
+      "symbol": "BETA",
+      "exchange": "NSE",
+      "signalDate": "2026-12-18",
+      "entryDate": "2026-12-21",
+      "hold": 20,
+      "rank": 2,
+      "limit": 1250.1,
+      "stop": 1171.8,
+      "target": 1328.6,
+      "profit": 0.4738,
+      "par": 0.4533,
+      "status": "open",
+      "fill": 1012.5,
+      "session": 4
+    },
+    {
+      "id": "2026-12-14-GAMA-10",
+      "symbol": "GAMA",
+      "exchange": "NSE",
+      "signalDate": "2026-12-11",
+      "entryDate": "2026-12-14",
+      "hold": 10,
+      "rank": 3,
+      "limit": 1250.1,
+      "stop": 1171.8,
+      "target": 1328.6,
+      "profit": 0.4738,
+      "par": 0.4533,
+      "status": "not_filled"
+    },
+    {
+      "id": "2026-12-22-DELTA-20",
+      "symbol": "DELTA",
+      "exchange": "NSE",
+      "signalDate": "2026-12-21",
+      "entryDate": "2026-12-22",
+      "hold": 20,
+      "rank": 4,
+      "limit": 1250.1,
+      "stop": 1171.8,
+      "target": 1328.6,
+      "profit": 0.4738,
+      "par": 0.4533,
+      "status": "paused"
+    },
+    {
+      "id": "2026-12-08-EPSI-20",
+      "symbol": "EPSI",
+      "exchange": "NSE",
+      "signalDate": "2026-12-07",
+      "entryDate": "2026-12-08",
+      "hold": 20,
+      "rank": 5,
+      "limit": 1250.1,
+      "stop": 1171.8,
+      "target": 1328.6,
+      "profit": 0.4738,
+      "par": 0.4533,
+      "status": "void"
+    },
+    {
+      "id": "2026-12-01-ALFA-5",
+      "symbol": "ALFA",
+      "exchange": "NSE",
+      "signalDate": "2026-11-30",
+      "entryDate": "2026-12-01",
+      "hold": 5,
+      "rank": 1,
+      "limit": 1250.1,
+      "stop": 1171.8,
+      "target": 1328.6,
+      "profit": 0.4738,
+      "par": 0.4533,
+      "status": "closed",
+      "fill": 1250.1,
+      "exit": 1328.6,
+      "exitDate": "2026-12-04",
+      "exitReason": "target",
+      "r": 1.0,
+      "session": 4
+    }
+  ],
+  "days": [
+    {
+      "signalDate": "2026-12-23",
+      "exchange": "NSE",
+      "hold": 20,
+      "averageR": 0.03,
+      "profitRate": 0.46
+    },
+    {
+      "signalDate": "2026-12-24",
+      "exchange": "NSE",
+      "hold": 20,
+      "averageR": -0.02,
+      "profitRate": 0.44
+    }
+  ]
+}

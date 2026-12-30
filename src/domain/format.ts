@@ -83,6 +83,12 @@ export function formatMoney(
   return currency === 'INR' ? `${sign}₹${text}` : `${sign}${text} kr`
 }
 
+/** Whole rupees with a sign when above 0: +₹4,619, −₹4,996, ₹0. */
+export function formatSignedMoney(amount: number): string {
+  const text = formatMoney(amount, 'INR')
+  return amount > 0 && text !== '₹0' ? `+${text}` : text
+}
+
 /** A chance as a whole percentage: 0.4738 -> 47%. */
 export function formatPercent(chance: number): string {
   return `${Math.round(chance * 100)}%`

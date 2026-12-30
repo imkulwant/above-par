@@ -7,6 +7,7 @@ import {
   formatNumber,
   formatPercent,
   formatR,
+  formatSignedMoney,
 } from './format.ts'
 
 describe('format', () => {
@@ -44,5 +45,13 @@ describe('format', () => {
     expect(formatR(0.0758)).toBe('+0.08R')
     expect(formatR(-0.0504)).toBe('−0.05R')
     expect(formatR(0.001)).toBe('0.00R')
+  })
+})
+
+describe('formatSignedMoney', () => {
+  it('has a plus above 0, a minus below, and none for 0', () => {
+    expect(formatSignedMoney(4811.5)).toBe('+₹4,812')
+    expect(formatSignedMoney(-4996)).toBe('−₹4,996')
+    expect(formatSignedMoney(0.4)).toBe('₹0')
   })
 })

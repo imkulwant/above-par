@@ -1,12 +1,15 @@
 // Writes the example data every screen test uses: fixtures/contract/latest.json
-// and prices.json. Prices and names are invented. Sessions follow the real NSE
+// and prices.json, and the same four sessions later in fixtures/contract-later/,
+// for the trades. Prices and names are invented. Sessions follow the real NSE
 // calendar in engine/data/holidays.json.
 // Run as: node scripts/make-example.ts
-import { readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = new URL('../', import.meta.url)
 const SIGNAL = '2027-01-11'
+/** Four sessions after SIGNAL: the day Trades sees the example order reach its target. */
+const LATER = '2027-01-15'
 const PAST = 250
 const AHEAD = 65
 const HOLDS = ['5', '10', '20', '40', '60'] as const
@@ -166,23 +169,34 @@ function rows() {
   return [alfa, ...middle, mu]
 }
 
-export function makeExample(): { latest: unknown; prices: unknown } {
-  const calendar = JSON.parse(
+function readCalendar(): Holidays {
+  return JSON.parse(
     readFileSync(new URL('engine/data/holidays.json', ROOT), 'utf8'),
   ) as Holidays
-  const all = sessionsBetween(calendar, '2025-11-01', '2027-06-30')
-  const k = all.indexOf(SIGNAL)
+}
+
+/** The 250 sessions up to `signal`, the list's calendar, and its exit dates. */
+function marketDates(signal: string) {
+  const all = sessionsBetween(readCalendar(), '2025-11-01', '2027-06-30')
+  const k = all.indexOf(signal)
   const past = all.slice(k + 1 - PAST, k + 1)
-  const sessions = [...past, ...all.slice(k + 1, k + 1 + AHEAD)]
+  return {
+    past,
+    sessions: [...past, ...all.slice(k + 1, k + 1 + AHEAD)],
+    entryDate: all[k + 1]!,
+    lastExitDate: Object.fromEntries(HOLDS.map((h) => [h, all[k + Number(h)]])),
+  }
+}
+
+export function makeExample() {
+  const { past, sessions, entryDate, lastExitDate } = marketDates(SIGNAL)
   const list = rows()
   const latest = {
     markets: {
       NSE: {
         signalDate: SIGNAL,
-        entryDate: all[k + 1],
-        lastExitDate: Object.fromEntries(
-          HOLDS.map((h) => [h, all[k + Number(h)]]),
-        ),
+        entryDate,
+        lastExitDate,
         sessions,
         method: 'B',
         beatsPar: true,
@@ -213,16 +227,82 @@ export function makeExample(): { latest: unknown; prices: unknown } {
   return { latest, prices }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+/** A quiet session at `close`, on the tick. */
+const quiet = (close: number, tick: number) => [
+  close,
+  onTick(close * 1.004, tick),
+  onTick(close * 0.996, tick),
+  close,
+  100_000,
+]
+
+const Q = [1000, 1010, 990, 1005, 1000]
+/** ALFA from 12 Jan, the entry of the example order: bought at 1010, the target on 15 Jan. */
+const ALFA_LATER = [
+  [1010, 1015, 1000, 1005, 1000],
+  Q,
+  Q,
+  [1040, 1080, 1035, 1070, 1000],
+]
+
+/**
+ * The example on Fri 15 Jan: four more sessions, and chances that do not
+ * beat par. The rows are those of 11 Jan.
+ */
+export function makeLater() {
   const { latest, prices } = makeExample()
-  for (const [name, value] of [
-    ['latest', latest],
-    ['prices', prices],
-  ] as const) {
-    writeFileSync(
-      fileURLToPath(new URL(`fixtures/contract/${name}.json`, ROOT)),
-      `${JSON.stringify(value, null, 2)}\n`,
-    )
+  const { past, sessions, entryDate, lastExitDate } = marketDates(LATER)
+  const added = past.filter((date) => date > SIGNAL)
+  const ticks = new Map(latest.rows.map((row) => [row.symbol, row]))
+  return {
+    latest: {
+      ...latest,
+      markets: {
+        NSE: {
+          ...latest.markets.NSE,
+          signalDate: LATER,
+          entryDate,
+          lastExitDate,
+          sessions,
+          beatsPar: false,
+        },
+      },
+    },
+    prices: {
+      rows: prices.rows.map((row) => {
+        const { close, tick } = ticks.get(row.symbol)!
+        const extra =
+          row.symbol === 'ALFA'
+            ? ALFA_LATER
+            : added.map(() => quiet(close, tick))
+        return {
+          ...row,
+          sessions: past,
+          bars: [...row.bars.slice(added.length), ...extra],
+        }
+      }),
+    },
   }
-  console.log('wrote fixtures/contract/latest.json and prices.json')
+}
+
+/** The files of fixtures/contract that stay the same four sessions later. */
+export const UNCHANGED = ['companies', 'record-2026-12'] as const
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const path = (folder: string, name: string) =>
+    fileURLToPath(new URL(`fixtures/${folder}/${name}.json`, ROOT))
+  for (const [folder, files] of [
+    ['contract', makeExample()],
+    ['contract-later', makeLater()],
+  ] as const) {
+    mkdirSync(fileURLToPath(new URL(`fixtures/${folder}/`, ROOT)), {
+      recursive: true,
+    })
+    for (const [name, value] of Object.entries(files))
+      writeFileSync(path(folder, name), `${JSON.stringify(value, null, 2)}\n`)
+  }
+  // seal.mjs refuses a folder without the published record.
+  for (const name of UNCHANGED)
+    copyFileSync(path('contract', name), path('contract-later', name))
+  console.log('wrote fixtures/contract/ and fixtures/contract-later/')
 }

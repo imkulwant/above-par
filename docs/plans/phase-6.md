@@ -244,7 +244,7 @@ export function tradeResult(t: Trade, price: number, fxNow: number): { costs: nu
 // r is after costs: profit ÷ (shares × 2 × ATR). For a closed trade pass its exit and fxAtSell.
 ```
 
-- [ ] **Step 1: Write the failing unit test**
+- [x] **Step 1: Write the failing unit test**
 
 ```ts
 const x = tradeResult(alfa, 1075, 0.114)
@@ -257,7 +257,7 @@ expect(tradeResult({ ...alfa, realCosts: 210 }, 1075, 0.114).profit).toBeCloseTo
 ```
 
   `perSek` for the costs is `1 / fxAtBuy`. `realCosts` replaces the calculated costs. The formula for `fromRate` is in Task 6.7.
-- [ ] **Step 2: Write the failing e2e spec.** `make-example.ts` also writes `fixtures/contract-later/`: signal date 2027-01-15, `beatsPar` false, and ALFA from 12 Jan `[1010, 1015, 1000, 1005]`, `q`, `q`, `[1040, 1080, 1035, 1070]`. Copy the other files of `fixtures/contract/` into it, because `seal.mjs` refuses a folder without the published record. `npm run example` then also runs `rm -rf .data-later && cp -R .data .data-later` and seals `fixtures/contract-later` into it. Sealing over a copy keeps the salt, so the device keeps its key. The spec serves `.data-later/` with `page.route('**/data/**')` and `serviceWorkers: 'block'`.
+- [x] **Step 2: Write the failing e2e spec.** `make-example.ts` also writes `fixtures/contract-later/`: signal date 2027-01-15, `beatsPar` false, and ALFA from 12 Jan `[1010, 1015, 1000, 1005]`, `q`, `q`, `[1040, 1080, 1035, 1070]`. Copy the other files of `fixtures/contract/` into it, because `seal.mjs` refuses a folder without the published record. `npm run example` then also runs `rm -rf .data-later && cp -R .data .data-later` and seals `fixtures/contract-later` into it. Sealing over a copy keeps the salt, so the device keeps its key. The spec serves `.data-later/` with `page.route('**/data/**')` and `serviceWorkers: 'block'`.
   1. **Order to exit:** order ALFA on 11 Jan. Open the app on 15 Jan at 14:00. Answer Yes with 1 010. The trade now shows "The price reached your target. Did your broker sell?" Yes, 1 075: it moves to Closed with "+₹4,812" and "+1.25R".
   2. No on that question shows "Sell at the next opening." and the question stays at the top after a reload.
   3. `set_exits` has the button "I have set it". Afterwards the text is gone. It also says "Your broker may need a signed DDPI, or the order is rejected." and "Choose a market order with price protection if your broker has it. Otherwise set the limit at ₹937.50.", which is half an ATR below the stop.
@@ -267,9 +267,9 @@ expect(tradeResult({ ...alfa, realCosts: 210 }, 1075, 0.114).profit).toBeCloseTo
   7. A closed trade can be edited and deleted. Deleting asks "Delete this trade?" first. Notes are saved and shown again.
   8. With this later data, Today shows "These chances are close to par. Treat the order as a rough ranking."
 - [ ] **Step 3: Run both.** Expected: FAIL.
-- [ ] **Step 4: Implement.** `exitReason` is filled in from the advice. The replay runs once per trade and list date, after the first paint. Leave the updated chance out if Kul decided so in `docs/DECISIONS.md` (Task 3.9). When the newest bar is older than the list, show "Last price from" and its day.
+- [x] **Step 4: Implement.** `exitReason` is filled in from the advice. The replay runs once per trade and list date, after the first paint. Leave the updated chance out if Kul decided so in `docs/DECISIONS.md` (Task 3.9). When the newest bar is older than the list, show "Last price from" and its day.
 - [ ] **Step 5: Run at three projects,** plus axe on `/trades` and one trade. Expected: PASS, 0 violations.
-- [ ] **Step 6: Commit** `feat(phase-6): follow and close trades`
+- [x] **Step 6: Commit** `feat(phase-6): follow and close trades`
 
 ---
 

@@ -285,3 +285,21 @@ export function applySplits(t: Trade, prices: PriceRow, tick: number): Trade {
     },
   }
 }
+
+/** An unanswered question first, then the standing order, then the rest. */
+function urgency(advice: Advice): number {
+  if (advice.asks === 'bought' || advice.asks === 'sold') return 0
+  if (advice.asks === 'exits_set') return 1
+  return 2
+}
+
+/** The order of Trades: questions, then the standing order, then the nearest last day. */
+export function compareTrades(
+  a: { trade: Trade; advice: Advice },
+  b: { trade: Trade; advice: Advice },
+): number {
+  return (
+    urgency(a.advice) - urgency(b.advice) ||
+    a.trade.plan.lastExitDate.localeCompare(b.trade.plan.lastExitDate)
+  )
+}

@@ -8,10 +8,13 @@ import { Button } from '../../ui/Button'
 import { TextField } from '../../ui/TextField'
 import { TradeCosts } from './TradeCosts'
 
-type Answer = 'yes' | 'partly' | 'did_buy'
+type Answer = 'yes' | 'partly' | 'did_buy' | 'edit'
 
-/** The real price, and for a partial purchase the shares, of an ordered trade. */
-function BoughtForm({
+/**
+ * The real price, and for a partial purchase the shares, of an ordered trade.
+ * `edit` corrects a trade already bought, and changes nothing else.
+ */
+export function BoughtForm({
   trade,
   answer,
   rulePrice,
@@ -24,12 +27,17 @@ function BoughtForm({
   perSek: number
   onCancel: () => void
 }) {
+  const editing = answer === 'edit'
   const formId = useId()
   const askShares = answer !== 'yes'
-  const [price, setPrice] = useState(rulePrice?.toFixed(2) ?? '')
-  const [shares, setShares] = useState(
-    answer === 'did_buy' ? String(trade.shares) : '',
+  const [price, setPrice] = useState(
+    (editing ? trade.fill : rulePrice)?.toFixed(2) ?? '',
   )
+  const [shares, setShares] = useState(
+    answer === 'partly' ? '' : String(trade.shares),
+  )
+  // A partial purchase is at most the shares ordered. A correction can be more.
+  const most = editing ? Infinity : trade.shares
   const [costs, setCosts] = useState<CostSettings>(trade.costs)
   const [errors, setErrors] = useState<{ price?: string; shares?: string }>({})
   const [busy, setBusy] = useState(false)
@@ -43,21 +51,28 @@ function BoughtForm({
     const next: typeof errors = {}
     if (!paid.ok) next.price = NUMBER_ERRORS[paid.reason]
     else if (paid.value <= 0) next.price = 'Enter a price above 0.'
-    if (!count.ok || count.value < 1 || count.value > trade.shares)
-      next.shares = `Enter a whole number from 1 to ${trade.shares}.`
+    if (!count.ok || count.value < 1 || count.value > most)
+      next.shares = editing
+        ? 'Enter a whole number of shares, 1 or more.'
+        : `Enter a whole number from 1 to ${trade.shares}.`
     setErrors(next)
     if (!paid.ok || !count.ok || next.price || next.shares) return
     setBusy(true)
     try {
-      await updateTrade(trade.id, {
-        status: 'open',
-        fill: paid.value,
-        fillDate: trade.plan.entryDate,
-        shares: count.value,
-        costs,
-        // Kronor for one rupee on the day it is answered.
-        fxAtBuy: 1 / perSek,
-      })
+      const bought = { fill: paid.value, shares: count.value, costs }
+      await updateTrade(
+        trade.id,
+        editing
+          ? bought
+          : {
+              ...bought,
+              status: 'open',
+              fillDate: trade.plan.entryDate,
+              // Kronor for one rupee on the day it is answered.
+              fxAtBuy: 1 / perSek,
+            },
+      )
+      if (editing) onCancel()
     } finally {
       setBusy(false)
     }
