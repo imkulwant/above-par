@@ -66,9 +66,10 @@ test('what-if changes amount, holding time and costs, and stores nothing', async
     'At your costs, trades like this lose 0.03R on average.',
   )
 
+  // One share, still at the costs of this tab: ₹7 to buy, ₹22 to sell.
   await amount(page).fill('500')
   await expect(panel(page)).toContainText('One share costs ₹1,012.50.')
-  await expect(costs(page)).toContainText('₹18')
+  await expect(costs(page)).toContainText('In all ₹30')
 
   // Start again brings back the plan.
   await panel(page).getByRole('button', { name: 'Start again' }).click()

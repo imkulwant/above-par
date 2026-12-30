@@ -184,6 +184,30 @@ export async function seedTrades(page: Page, trades: object[]) {
   await seedStore(page, 'trades', trades)
 }
 
+/** The value of one setting stored on the device, read straight from its database. */
+export async function storedSetting(page: Page, key: string) {
+  return page.evaluate(
+    (name) =>
+      new Promise<unknown>((resolve, reject) => {
+        const open = indexedDB.open('above-par')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const db = open.result
+          const read = db
+            .transaction('settings')
+            .objectStore('settings')
+            .get(name) as IDBRequest<{ value: unknown } | undefined>
+          read.onsuccess = () => {
+            db.close()
+            resolve(read.result?.value)
+          }
+          read.onerror = () => reject(read.error)
+        }
+      }),
+    key,
+  )
+}
+
 /** The trades stored on the device, read straight from its database. */
 export async function storedTrades(page: Page) {
   return page.evaluate(

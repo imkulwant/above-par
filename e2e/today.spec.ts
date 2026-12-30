@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { heading, openApp } from './helpers.ts'
+import { heading, openApp, storedSetting } from './helpers.ts'
 
 // The example data of Task 5.7, with the costs and account openApp enters.
 
@@ -96,6 +96,8 @@ test('the holding time is kept after a reload', async ({ page }) => {
   await expect(
     holding.getByRole('radio', { name: '1 week', exact: true }),
   ).toBeChecked()
+  // The screen changes at once, the stored setting a moment later.
+  await expect.poll(() => storedSetting(page, 'hold')).toBe(5)
 
   await page.reload()
   await expect(heading(page, 'Today')).toBeVisible()
