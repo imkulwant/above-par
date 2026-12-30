@@ -32,6 +32,19 @@
   - `trades.spec.ts` needs `.data-later/`, which `npm run example` now writes next to `.data/`.
   - Still open for Kul: a backup moved from the Mac to the iPhone, and one paper trade recorded on the iPhone before 20:30 and answered the next day.
 
+- Phase 7: Tasks 7.1 and 7.3 to 7.10 built and committed on 2026-12-30. `npm run verify` passes: 310 Vitest tests, 211 engine tests, bundle 172.9 KB of 250 KB.
+  - Engine: `engine/data/financials.csv` (59 lenders, 10 insurers, 29 others), the company figures (`swing.companies`), the grades (`swing.rating`), the Friday step in `nightly.yml` (the job's limit is now 45 minutes), and headlines in the nightly scan (`swing.news`).
+  - The test fixture `fundamentals_alfa.json` is one Yahoo answer recorded on 2026-12-30, under the invented symbol ALFA. Its figures are the ones in the plan's examples.
+  - The engine's companies file passes the app's contract (checked with the fake answers), and so does a scan with headlines.
+  - App: the Company and News tabs, the result dates in Portfolio and on the Company tab.
+  - Example data: `companies.json` is now written by `npm run make-example`. DELTA is Delta Bank and EPSILON is Epsilon Insurance, both in Financial Services, so the lender and the insurer of the example are financial companies in the list too. The later list of 15 Jan is an evening without the results calendar: `resultsChecked` is false and no row has a result date.
+  - Not run yet (`docs/DECISIONS.md`, row 13): `e2e/company.spec.ts`, `news.spec.ts`, `results.spec.ts`, the new scan in `a11y.spec.ts`, and the whole `npm run test:e2e`. Their steps in `docs/plans/phase-7.md` stay unticked until Kul has run them.
+  - Still open for Kul:
+    - Task 7.2: read `engine/data/financials.csv`, hardest at `ABCAPITAL`, `AIIL`, `BAJAJFINSV`, `CHOLAHLDNG`, `JIOFIN`, `JMFINANCIL`, `MFSL` and `MOTILALOFS`. The agent then makes the changes and dates the check in `docs/DECISIONS.md`.
+    - Task 7.5 Step 5: the real run on the Mac, `PYTHONPATH=engine python3 -m swing.companies --raw .data-raw --force && npm run check:data -- .data-raw`. It needs a real `.data-raw/latest.json`, so it comes after a scan.
+    - Task 7.11: the 15 companies against their annual reports. Step 1, the table from `--show`, also needs a real `.data-raw/latest.json`.
+    - The phase checks: a Friday run that published `companies` and a later run that logged "not due", and Company, News and Portfolio opened on the iPhone and the Mac.
+
 ## Known issues and open items
 
 - `npm audit` reports 4 moderate advisories in `glob` and `minimatch`, reached only through `vite-plugin-pwa` and `workbox-build` at build time. The only fix offered is a breaking downgrade of `vite-plugin-pwa`, so it waits for an upstream release.
