@@ -1,31 +1,87 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { alfaTrade, heading, openApp, SCREENS, seedTrades } from './helpers.ts'
 
 // Screens fade in for 150 ms. A scan during the fade sees low contrast, so
 // these checks run with motion reduced, which turns the fade off.
 test.use({ reducedMotion: 'reduce' })
 
+/** Every route of the master plan: its address and its heading. */
+const ROUTES: readonly (readonly [string, string])[] = [
+  ...SCREENS,
+  ['stock/ALFA', 'Alfa Industries'],
+  ['watchlist', 'Today'],
+  ['trades/open', 'Alfa Industries'],
+]
+
+/** Words the spec never uses about a chance. */
+const PROMISES = /\b(safe|sure|guaranteed|winner)\b/i
+
+async function scan(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+}
+
+/** No promise in the visible text, and no button that seems to trade. */
+async function checkWords(page: Page) {
+  await expect(page.locator('body')).not.toContainText(PROMISES, {
+    useInnerText: true,
+  })
+  await expect(page.getByRole('button', { name: /^(Buy|Sell)/ })).toHaveCount(0)
+}
+
+async function useTheme(page: Page, theme: 'dark' | 'light') {
+  await page.addInitScript(
+    (value) => localStorage.setItem('par.theme', value),
+    theme,
+  )
+}
+
 for (const [theme, name] of [
   ['dark', 'Night'],
   ['light', 'Day'],
 ] as const) {
-  for (const [path, title] of SCREENS) {
-    test(`${title} has no automatically detectable accessibility problems in ${name}`, async ({
+  for (const [path, title] of ROUTES) {
+    test(`${path} has no automatically detectable accessibility problems in ${name}`, async ({
       page,
     }) => {
-      await page.addInitScript(
-        (value) => localStorage.setItem('par.theme', value),
-        theme,
-      )
+      await useTheme(page, theme)
       await openApp(page)
+      await seedTrades(page, [alfaTrade('open')])
       await page.goto(path)
       await expect(heading(page, title)).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-      const { violations } = await new AxeBuilder({ page }).analyze()
-      expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+      await scan(page)
+      await checkWords(page)
     })
   }
+
+  test(`the open sheets have no automatically detectable accessibility problems in ${name}`, async ({
+    page,
+  }) => {
+    await useTheme(page, theme)
+    await openApp(page)
+    await page.goto('stock/ALFA')
+    await page.getByRole('button', { name: 'I bought this' }).click()
+    await expect(
+      page.getByRole('dialog', { name: 'I bought this' }),
+    ).toBeVisible()
+    await scan(page)
+    await checkWords(page)
+    await page.keyboard.press('Escape')
+
+    await seedTrades(page, [alfaTrade('open')])
+    await page.goto('trades')
+    await page
+      .getByRole('article', { name: 'Alfa Industries' })
+      .getByRole('button', { name: 'I sold this' })
+      .click()
+    await expect(
+      page.getByRole('dialog', { name: 'I sold this' }),
+    ).toBeVisible()
+    await scan(page)
+    await checkWords(page)
+  })
 }
 
 test('Today with every row and the stale notice has no automatically detectable accessibility problems', async ({
@@ -109,4 +165,67 @@ test('the company facts of ALFA have no automatically detectable accessibility p
   ).toBeVisible()
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+})
+
+// The phone width, with three checks on every route.
+test.describe('at 390 px', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  /** Opens every route in turn and runs `check` on each. */
+  async function everyRoute(page: Page, check: () => Promise<void>) {
+    await openApp(page)
+    await seedTrades(page, [alfaTrade('open')])
+    for (const [path, title] of ROUTES) {
+      await page.goto(path)
+      await expect(heading(page, title)).toBeVisible()
+      await check()
+    }
+  }
+
+  test('no screen scrolls sideways with text at 200%', async ({ page }) => {
+    await everyRoute(page, async () => {
+      const wider = await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%'
+        return [document.documentElement, ...document.querySelectorAll('main')]
+          .filter((el) => el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.tagName)
+      })
+      expect(wider, page.url()).toEqual([])
+    })
+  })
+
+  test('every button and link outside running text is at least 44 px high', async ({
+    page,
+  }) => {
+    await everyRoute(page, async () => {
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('button, a[href]')]
+          .filter((el) => el.offsetParent !== null && !el.closest('p'))
+          .filter((el) => el.getBoundingClientRect().height < 43.5)
+          .map((el) => el.getAttribute('aria-label') ?? el.textContent?.trim()),
+      )
+      expect(small, page.url()).toEqual([])
+    })
+  })
+
+  test('with motion reduced, nothing moves', async ({ page }) => {
+    // The fade between screens, the sheets and the switch of the lock.
+    await page.goto('./')
+    await expect(heading(page, 'Unlock Above Par')).toBeVisible()
+    await page.getByRole('switch', { name: 'Show' }).click()
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+
+    await everyRoute(page, async () => {
+      expect(
+        await page.evaluate(() => document.getAnimations().length),
+        page.url(),
+      ).toBe(0)
+    })
+    await page.goto('stock/ALFA')
+    await page.getByRole('button', { name: 'I bought this' }).click()
+    await expect(
+      page.getByRole('dialog', { name: 'I bought this' }),
+    ).toBeVisible()
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  })
 })

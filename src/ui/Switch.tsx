@@ -36,7 +36,7 @@ export function Switch({
         }`}
       >
         <span
-          className={`size-6 rounded-full bg-text transition-transform ${
+          className={`size-6 rounded-full bg-text transition-transform motion-reduce:transition-none ${
             checked ? 'translate-x-6' : ''
           }`}
         />

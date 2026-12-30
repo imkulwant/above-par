@@ -107,11 +107,11 @@ expect(trackRecord([], 20)).toMatchObject({ months: [], against: null, total: { 
 
 **Interfaces:** Consumes `openApp`, `seedTrades` and the routes in the master plan. Produces nothing for later tasks.
 
-- [ ] **Step 1: Extend the axe scan** to every route in the master plan, both themes, plus the open sheets "I bought this" and "I sold this". On every route also check that no visible text matches `/\b(safe|sure|guaranteed|winner)\b/i` and that no button name starts with Buy or Sell.
-- [ ] **Step 2: Write `keyboard.spec.ts`,** desktop projects only: from Today, reach a stock with `/`, arrows and Enter, record a paper trade and close the sheet, without the mouse. Focus returns to the button that opened the sheet. Focus is always visible.
-- [ ] **Step 3: Add three checks at 390 px:** no screen scrolls sideways with text at 200% (`document.documentElement.style.fontSize = '200%'`), every button and link outside running text is at least 44 px high, and with `reducedMotion: 'reduce'` nothing moves.
-- [ ] **Step 4: Run at three projects,** fix what fails, run again. Expected: PASS, 0 violations.
-- [ ] **Step 5: Commit** `feat(phase-8): finish the accessibility pass`
+- [x] **Step 1: Extend the axe scan** to every route in the master plan, both themes, plus the open sheets "I bought this" and "I sold this". On every route also check that no visible text matches `/\b(safe|sure|guaranteed|winner)\b/i` and that no button name starts with Buy or Sell.
+- [x] **Step 2: Write `keyboard.spec.ts`,** desktop projects only: from Today, reach a stock with `/`, arrows and Enter, record a paper trade and close the sheet, without the mouse. Focus returns to the button that opened the sheet. Focus is always visible.
+- [x] **Step 3: Add three checks at 390 px:** no screen scrolls sideways with text at 200% (`document.documentElement.style.fontSize = '200%'`), every button and link outside running text is at least 44 px high, and with `reducedMotion: 'reduce'` nothing moves.
+- [ ] **Step 4: Run at three projects,** fix what fails, run again. Expected: PASS, 0 violations. (Not run. Found by reading: the knob of the switch on the lock screen moved with motion reduced; fixed. The rest waits for Kul's run.)
+- [x] **Step 5: Commit** `feat(phase-8): finish the accessibility pass`
 
 ---
 
