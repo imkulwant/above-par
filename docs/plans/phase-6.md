@@ -213,7 +213,7 @@ expect(o.target + o.stop + o.time).toBeCloseTo(1, 12)
 - Consumes: Tasks 6.1 and 6.3, `planView`, `CostForm`, `parseNumber`.
 - Produces: `useTrades(): { status; trades: { trade: Trade; advice: Advice }[] }`, which also stores the result of `applySplits`, and the e2e helper `seedTrades(page, trades: Trade[])`, which writes to IndexedDB and reloads.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. "I bought this" on ALFA opens a sheet with "Paper" (selected) and "Real money", 77 shares, and "Save as ordered". Saving shows the trade in Trades with the `place_order` text.
   2. After the entry session (a seeded ordered trade), Trades asks "Did you buy Alfa Industries?" with **Yes**, **Partly** and **No**. Yes asks for the price, filled in with the rule's price. `1 010,00` is accepted.
   3. Partly also asks for the number of shares, and refuses 0 and more than 77.
@@ -222,9 +222,9 @@ expect(o.target + o.stop + o.time).toBeCloseTo(1, 12)
   6. "Costs for this trade" opens `CostForm` with the saved costs. A change applies to this trade only.
   7. The button is missing when the list is stale or the row has an older date. With 5 open trades of that kind the sheet warns "You already have 5 open trades, your own limit." and still saves.
 - [ ] **Step 2: Run** `npx playwright test e2e/bought.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Save a copy of the plan and the costs, `fillDate` = `plan.entryDate`, and `fxAtBuy` = `1 / perSek` of the day it is answered.
+- [x] **Step 3: Implement.** Save a copy of the plan and the costs, `fillDate` = `plan.entryDate`, and `fxAtBuy` = `1 / perSek` of the day it is answered.
 - [ ] **Step 4: Run at three projects.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-6): record a purchase`
+- [x] **Step 5: Commit** `feat(phase-6): record a purchase`
 
 ---
 

@@ -86,3 +86,52 @@ export const SCREENS: readonly (readonly [string, string])[] = [
   ['more/data', 'Data'],
   ['more/about', 'About'],
 ]
+
+/**
+ * Writes trades straight into the device's database, then reloads so the
+ * screens read them. Each trade has the shape of `Trade` in src/domain/types.ts.
+ */
+export async function seedTrades(page: Page, trades: object[]) {
+  await page.evaluate(
+    (rows) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('above-par')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const db = open.result
+          const tx = db.transaction('trades', 'readwrite')
+          for (const row of rows) tx.objectStore('trades').put(row)
+          tx.oncomplete = () => {
+            db.close()
+            resolve()
+          }
+          tx.onerror = () => reject(tx.error)
+        }
+      }),
+    trades,
+  )
+  await page.reload()
+}
+
+/** The trades stored on the device, read straight from its database. */
+export async function storedTrades(page: Page) {
+  return page.evaluate(
+    () =>
+      new Promise<Record<string, unknown>[]>((resolve, reject) => {
+        const open = indexedDB.open('above-par')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const db = open.result
+          const read = db
+            .transaction('trades')
+            .objectStore('trades')
+            .getAll() as IDBRequest<Record<string, unknown>[]>
+          read.onsuccess = () => {
+            db.close()
+            resolve(read.result)
+          }
+          read.onerror = () => reject(read.error)
+        }
+      }),
+  )
+}

@@ -1,7 +1,8 @@
 import type { MarketInfo } from '../../domain/contract'
 import { formatMoney } from '../../domain/format'
 import { plannedDay } from '../../domain/marketTime'
-import type { PlanView } from '../../domain/planView'
+import type { PlanInputs, PlanView } from '../../domain/planView'
+import { BoughtButton } from '../trades/BoughtSheet'
 import { LIMIT_NAMES } from '../today/StockListRow'
 import { usePrices } from '../today/usePrices'
 import { ChanceCard } from './ChanceCard'
@@ -55,9 +56,14 @@ function Shares({ view }: { view: PlanView }) {
 export function PlanTab({
   view,
   market,
+  inputs,
+  stale,
 }: {
   view: PlanView
   market: MarketInfo
+  inputs: PlanInputs
+  /** A later session has closed since the list was made. */
+  stale: boolean
 }) {
   const prices = usePrices()
   const { row } = view
@@ -73,7 +79,10 @@ export function PlanTab({
       />
       <p className="text-lg">{planSentence(view, market)}</p>
       <Shares view={view} />
-      {/* Task 6.5 adds "I bought this" here. */}
+      {/* Prices have moved since an old plan: nothing to record from it. */}
+      {!stale && row.oldSignalDate === undefined && (
+        <BoughtButton view={view} market={market} inputs={inputs} />
+      )}
       <PlanFigures view={view} perSek={market.perSek} />
       <p className="text-sm text-muted">
         {row.bandPct === undefined

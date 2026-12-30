@@ -125,7 +125,12 @@ export function StockScreen() {
         aria-labelledby={idOf('tab', tab)}
       >
         {tab === 'plan' ? (
-          <PlanTab view={view} market={market} />
+          <PlanTab
+            view={view}
+            market={market}
+            inputs={state.inputs}
+            stale={state.stale}
+          />
         ) : (
           <WhatIfTab
             row={row}

@@ -6,6 +6,7 @@ import {
   deleteTrade,
   getTrade,
   listTrades,
+  openTradeCount,
   updateTrade,
 } from './trades'
 
@@ -67,4 +68,20 @@ test('the newest entry date comes first, and a trade can be deleted', async () =
   expect((await listTrades()).map((t) => t.id)).toEqual([late.id, early.id])
   await deleteTrade(late.id)
   expect((await listTrades()).map((t) => t.id)).toEqual([early.id])
+})
+
+test('ordered and open trades count against the limit, per kind', async () => {
+  await addTrade({ ...alfa, kind: 'paper', status: 'ordered', fill: null })
+  await addTrade({ ...alfa, kind: 'paper' })
+  await addTrade({ ...alfa, kind: 'real' })
+  await addTrade({
+    ...alfa,
+    kind: 'paper',
+    status: 'closed',
+    exit: 1075,
+    exitDate: '2027-01-15',
+    exitReason: 'target',
+  })
+  expect(await openTradeCount('paper')).toBe(2)
+  expect(await openTradeCount('real')).toBe(1)
 })

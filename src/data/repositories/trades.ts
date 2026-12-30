@@ -51,3 +51,12 @@ export async function getTrade(id: string): Promise<Trade | undefined> {
 export async function listTrades(): Promise<Trade[]> {
   return db.trades.orderBy('plan.entryDate').reverse().toArray()
 }
+
+/** Ordered and bought trades of one kind: each takes a place in Kul's own limit. */
+export async function openTradeCount(kind: Trade['kind']): Promise<number> {
+  return db.trades
+    .where('status')
+    .anyOf('ordered', 'open')
+    .filter((t) => t.kind === kind)
+    .count()
+}
