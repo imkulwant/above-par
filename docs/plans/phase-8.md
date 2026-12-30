@@ -122,11 +122,11 @@ expect(trackRecord([], 20)).toMatchObject({ months: [], against: null, total: { 
 
 **Interfaces:** Consumes `scripts/check-bundle-size.mjs`. Produces `APP_VERSION`, which Task 8.6 raises to `1.0.0`.
 
-- [ ] **Step 1: Run** `npm run build && node scripts/check-bundle-size.mjs`. Expected: under 250 KB. If not, load `/record` and `/portfolio` with `lazy` in the routes.
-- [ ] **Step 2: Write `README.md`:** what the app does, that it is not investment advice, install on Mac and iPhone, commands, how to change the passphrase, what to do when the nightly run fails, how to classify a price break, the yearly tasks (holidays, retraining, `INDIA_STANDARD`), and the credit to day-trader-skill with its MIT licence. No passphrase, address or real chance.
-- [ ] **Step 3: Set `APP_VERSION` to `1.0.0-rc.1`.** About shows it, with credits and "Not investment advice".
-- [ ] **Step 4: Run** `npm run verify && npm run test:e2e`. Expected: PASS.
-- [ ] **Step 5: Commit** `docs(phase-8): write the README`. Ask Kul before pushing.
+- [x] **Step 1: Run** `npm run build && node scripts/check-bundle-size.mjs`. Expected: under 250 KB. (175.1 KB, so nothing is loaded lazily.) If not, load `/record` and `/portfolio` with `lazy` in the routes.
+- [x] **Step 2: Write `README.md`:** what the app does, that it is not investment advice, install on Mac and iPhone, commands, how to change the passphrase, what to do when the nightly run fails, how to classify a price break, the yearly tasks (holidays, retraining, `INDIA_STANDARD`), and the credit to day-trader-skill with its MIT licence. No passphrase, address or real chance.
+- [x] **Step 3: Set `APP_VERSION` to `1.0.0-rc.1`.** About shows it, with credits and "Not investment advice".
+- [ ] **Step 4: Run** `npm run verify && npm run test:e2e`. Expected: PASS. (`npm run verify` passes; `test:e2e` waits for Kul.)
+- [x] **Step 5: Commit** `docs(phase-8): write the README`. Ask Kul before pushing.
 
 ---
 
