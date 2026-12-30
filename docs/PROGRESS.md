@@ -20,6 +20,11 @@
   - Task 3.8 done: `npm run research` wrote `engine/model/REPORT.md` and `backtest.json`, and two runs gave the same bytes.
   - Task 3.9: Kul chose to continue with chances close to par, and to show updated chances with a note (`docs/DECISIONS.md`, rows 10 and 11). Phase 3 done on 2026-12-28; all acceptance checks passed, including the engine tests in a clean environment without `numpy`.
 - Phases 4 to 8: Kul asked for all of them to be built without stopping at each phase (`docs/DECISIONS.md`, row 12).
+- Phase 4: Tasks 4.1 to 4.8 done. Task 4.9 (the first real runs on the Mac and on GitHub) and the acceptance list are still open.
+- Phase 5: Tasks 5.1 to 5.12 built and committed on 2026-12-30. `npm run verify` passes: 208 Vitest tests, 140 engine tests, bundle 158.0 KB of 250 KB.
+  - From Task 5.9 the agent does not run the Playwright specs (`docs/DECISIONS.md`, row 13). `today.spec.ts` was run once at three projects before that: 18 of 21 passed. The 3 failures were the holding-time test, which found a real flicker of the switch; the app was fixed, and the test was not run again.
+  - Not run yet: `e2e/today.spec.ts`, `stock.spec.ts`, `what-if.spec.ts`, `watchlist.spec.ts`, the new scans in `a11y.spec.ts`, and the whole `npm run test:e2e`. Their steps in `docs/plans/phase-5.md` stay unticked until Kul has run them.
+  - Still open for Kul: the acceptance checks by eye and offline, Today in under 2 seconds on the iPhone with real data, the real broker charges on both devices, and whether the list and the plan page read well. Then Phase 6.
 
 ## Known issues and open items
 

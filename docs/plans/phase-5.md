@@ -509,13 +509,13 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 
 ## Acceptance
 
-- [ ] Each cost field changes the result as in the two worked examples: `npx vitest run src/domain/costs.test.ts`
+- [x] Each cost field changes the result as in the two worked examples: `npx vitest run src/domain/costs.test.ts`
 - [ ] An empty field is refused and 0 is accepted: `npx playwright test e2e/first-use.spec.ts`
 - [ ] Changing a cost or the holding time updates every chance at once: change Commission from 0 to 0.5 in More → Costs, and check by eye that every row on Today changes without a reload
 - [ ] No chance appears without par: `npx playwright test e2e/today.spec.ts e2e/stock.spec.ts e2e/watchlist.spec.ts`
 - [ ] All flows pass at both sizes: `npm run test:e2e`, all three projects, 0 failures
 - [ ] All flows pass offline: in `e2e/pwa.spec.ts`, after one online visit go offline, reload, and open Today, ALFA and What-if
-- [ ] `npm run verify` passes and the bundle is under 250 KB
+- [x] `npm run verify` passes and the bundle is under 250 KB
 - [ ] With the real published data, Today opens in under 2 seconds on Kul's iPhone after the first visit
 
 **Phase done:** update `docs/PROGRESS.md`, commit, ask Kul before pushing `main`, and stop. Ask Kul to enter the real broker charges on both devices and to say whether the list and the plan page read well before Phase 6 starts.
