@@ -307,3 +307,19 @@ describe('a backup of everything', () => {
     ).toEqual({ ok: false, error: 'The backup repeats a record.' })
   })
 })
+
+it('opens a backup saved before trades, holdings and stars were in it', () => {
+  const old = JSON.stringify({
+    format: 'above-par-backup',
+    schemaVersion: 1,
+    exportedAt: NOW,
+    appVersion: '0.1.0',
+    data: { settings: [{ key: 'onboarded', value: true, updatedAt: 1 }] },
+  })
+  expect(parsed(old).data).toEqual({
+    trades: [],
+    holdings: [],
+    watchlist: [],
+    settings: [{ key: 'onboarded', value: true, updatedAt: 1 }],
+  })
+})

@@ -66,17 +66,18 @@ const watched = z.strictObject({
   updatedAt: epochMs,
 })
 
-// Version 1 gained trades, holdings and the watchlist before any file with
-// them existed, so the version stays 1.
+// Version 1 gained trades, holdings and the watchlist in Phase 6, so the
+// version stays 1. A file saved before then has only settings: the rest
+// reads as empty.
 export const backupSchema = z.strictObject({
   format: z.literal(BACKUP_FORMAT),
   schemaVersion: z.literal(BACKUP_SCHEMA_VERSION),
   exportedAt: epochMs,
   appVersion: z.string().min(1).max(50),
   data: z.strictObject({
-    trades: z.array(TradeSchema),
-    holdings: z.array(HoldingSchema),
-    watchlist: z.array(watched),
+    trades: z.array(TradeSchema).default([]),
+    holdings: z.array(HoldingSchema).default([]),
+    watchlist: z.array(watched).default([]),
     settings: z.array(setting),
   }),
 })

@@ -3,6 +3,7 @@ import {
   mergeBackup,
   replaceWithBackup,
   summariseBackup,
+  type BackupSummary,
 } from '../../data/backup/import'
 import {
   MAX_BACKUP_BYTES,
@@ -14,10 +15,30 @@ import { toLocalDate } from '../../domain/dates'
 import { formatDayWithYear } from '../../domain/format'
 import { dataMarker } from '../../platform/dataMarker'
 import { Button } from '../../ui/Button'
+import { Choice } from '../../ui/Choice'
 import { Dialog } from '../../ui/Dialog'
 import { Sheet } from '../../ui/Sheet'
 import { useToast } from '../../ui/Toast'
 import { SaveBackupButton } from './SaveBackupButton'
+
+type Mode = 'merge' | 'replace'
+
+const MODES = [
+  { value: 'merge', label: 'Add to what is here' },
+  { value: 'replace', label: 'Replace everything here' },
+] as const
+
+const count = (n: number, one: string, many: string) =>
+  `${n} ${n === 1 ? one : many}`
+
+/** "3 trades, 2 holdings, 4 watched stocks" */
+function contents(summary: BackupSummary): string {
+  return [
+    count(summary.trades, 'trade', 'trades'),
+    count(summary.holdings, 'holding', 'holdings'),
+    count(summary.watched, 'watched stock', 'watched stocks'),
+  ].join(', ')
+}
 
 export interface ImportBackupProps {
   /** Called after a merge or replace succeeded. */
@@ -40,6 +61,7 @@ export function ImportBackup({
   const [error, setError] = useState<string | null>(null)
   const [backup, setBackup] = useState<Backup | null>(null)
   const [confirmReplace, setConfirmReplace] = useState(false)
+  const [mode, setMode] = useState<Mode>('merge')
   const [busy, setBusy] = useState(false)
 
   const summary = backup ? summariseBackup(backup) : null
@@ -63,6 +85,7 @@ export function ImportBackup({
       setError(`${result.error} Nothing was changed.`)
       return
     }
+    setMode('merge')
     setBackup(result.backup)
   }
 
@@ -71,7 +94,7 @@ export function ImportBackup({
     setConfirmReplace(false)
   }
 
-  async function apply(mode: 'merge' | 'replace') {
+  async function apply(mode: Mode) {
     if (!backup) return
     setBusy(true)
     try {
@@ -127,26 +150,33 @@ export function ImportBackup({
 
       <Sheet open={summary !== null} onClose={close} title="Import backup">
         {summary && (
-          <div className="flex flex-col gap-3">
-            <dl className="grid grid-cols-3 gap-2">
-              <Count label="Settings" value={summary.settings} />
-            </dl>
-            <p className="text-muted">
-              Saved {formatDayWithYear(toLocalDate(summary.exportedAt))} by
-              version {summary.appVersion}.
-            </p>
-            <Button disabled={busy} onClick={() => void apply('merge')}>
-              Merge with what is here
-            </Button>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <p className="text-lg font-semibold">{contents(summary)}</p>
+              <p className="text-muted">
+                With {count(summary.settings, 'setting', 'settings')}. Saved{' '}
+                {formatDayWithYear(toLocalDate(summary.exportedAt))} by version{' '}
+                {summary.appVersion}.
+              </p>
+            </div>
+            <Choice
+              label="What to do"
+              options={MODES}
+              value={mode}
+              onChange={setMode}
+            />
             <p className="-mt-2 text-sm text-muted">
-              Keeps both. For a record in both, the newer edit wins.
+              {mode === 'merge'
+                ? 'Keeps both. For a record in both, the newer change wins.'
+                : 'Everything here is deleted, and the backup takes its place.'}
             </p>
             <Button
-              variant="danger"
               disabled={busy}
-              onClick={() => setConfirmReplace(true)}
+              onClick={() =>
+                mode === 'merge' ? void apply('merge') : setConfirmReplace(true)
+              }
             >
-              Replace everything
+              Continue
             </Button>
             <Button variant="ghost" onClick={close}>
               Cancel
@@ -180,14 +210,5 @@ export function ImportBackup({
         </div>
       </Dialog>
     </>
-  )
-}
-
-function Count({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex flex-col rounded-card bg-surface-2 p-3">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="text-2xl font-bold tabular-nums">{value}</dd>
-    </div>
   )
 }

@@ -8,6 +8,7 @@ import { parNotice } from '../../domain/planView'
 import { Button } from '../../ui/Button'
 import { Loading } from '../../ui/Loading'
 import { Screen } from '../../ui/Screen'
+import { BackupReminder } from './BackupReminder'
 import { HoldSwitch } from './HoldSwitch'
 import { MarketLine } from './MarketLine'
 import { focusFirstRow, StockList } from './StockList'
@@ -136,6 +137,7 @@ export function TodayScreen({
           </p>
         )}
       </div>
+      <BackupReminder />
       <MarketLine market={market} />
       <HoldSwitch
         value={chosenHold ?? inputs.hold}

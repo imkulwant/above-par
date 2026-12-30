@@ -27,8 +27,9 @@ test('a restored backup without user data is not taken for lost data after a rel
   await page.goto('more/data')
   await chooseBackup(page, ONLY_LAST_BACKUP)
   const sheet = page.getByRole('dialog', { name: 'Import backup' })
-  await expect(sheet).toContainText('Settings')
-  await sheet.getByRole('button', { name: 'Replace everything' }).click()
+  await expect(sheet).toContainText('0 trades, 0 holdings, 0 watched stocks')
+  await sheet.getByRole('radio', { name: 'Replace everything here' }).check()
+  await sheet.getByRole('button', { name: 'Continue' }).click()
   await page
     .getByRole('dialog', { name: 'Replace everything?' })
     .getByRole('button', { name: 'Replace', exact: true })
@@ -49,7 +50,10 @@ test('a merged backup without user data leaves a new device as it was', async ({
   await page.goto('more/data')
   await chooseBackup(page, ONLY_LAST_BACKUP)
   const sheet = page.getByRole('dialog', { name: 'Import backup' })
-  await sheet.getByRole('button', { name: 'Merge with what is here' }).click()
+  await expect(
+    sheet.getByRole('radio', { name: 'Add to what is here' }),
+  ).toBeChecked()
+  await sheet.getByRole('button', { name: 'Continue' }).click()
   await expect(page.getByText(/^Merged:/)).toBeVisible()
   expect(
     await page.evaluate(() => localStorage.getItem('par.hadData')),

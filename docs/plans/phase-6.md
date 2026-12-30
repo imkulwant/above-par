@@ -411,16 +411,16 @@ kind,status,symbol,name,signal_date,entry_date,hold_sessions,shares,limit,stop,t
 - Consumes: Task 6.9, `saveFile` from `src/platform/share.ts`, `RestoreScreen` and `dataMarker` from Phase 0.
 - Produces: nothing for later tasks.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. "Save backup" downloads `above-par-2027-01-11.json`. "Export trades (CSV)" downloads `above-par-trades-2027-01-11.csv`.
   2. Opening a backup first shows what is in it: "3 trades, 2 holdings, 4 watched stocks", then "Add to what is here" (selected) and "Replace everything here". Replace asks once more.
   3. A damaged file shows the reason and changes nothing.
   4. A change that is 15 days old without a backup shows a reminder on Today. Saving removes it.
   5. With `par.hadData` set to `1` in `localStorage` and an empty database, the app opens "Your data is missing". Opening a backup there brings back trades, holdings and stars.
 - [ ] **Step 2: Run** `npx playwright test e2e/backup.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** The reminder follows `../learn-swedish/src/features/today/BackupReminder.tsx`. A restore reloads settings and trades without a restart.
+- [x] **Step 3: Implement.** The reminder follows `../learn-swedish/src/features/today/BackupReminder.tsx`. A restore reloads settings and trades without a restart.
 - [ ] **Step 4: Run at three projects.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-6): move data between devices`
+- [x] **Step 5: Commit** `feat(phase-6): move data between devices`
 
 ---
 
