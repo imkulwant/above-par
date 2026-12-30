@@ -137,7 +137,7 @@ def rate(rows: list[dict]) -> dict[str, dict[str, str]]          # symbol -> gra
 **Fifths.** Grade number = 5 × (companies strictly better) ÷ companies, rounded down: 0 is A, 4 is E. Equal scores share the better grade. With fewer than 5 scores in a group nobody gets that grade.
 **Overall.** A counts 4 and E counts 0. Average the grades, then take fifths again.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. `ranks` of price to earnings 10, 20, 20, 30, 40, lower is better: 100, 62.5, 62.5, 25, 0.
   2. `fifths` of 90, 80, 80, 70, 60, 50, 40, 30, 20, 10, 5, 4, 3, 2, 1: `AAABBBCCCDDDEEE`.
   3. Four scores in a group: no grades.
@@ -149,9 +149,9 @@ def rate(rows: list[dict]) -> dict[str, dict[str, str]]          # symbol -> gra
   9. Two grades: no `overall`. Three: `overall`.
   10. 14 lenders are compared with all financial companies, 15 with each other.
   11. A financial company missing from the CSV gets `{}`.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.rating'`.
-- [ ] **Step 3: Implement,** then run again. Expected: PASS.
-- [ ] **Step 4: Commit** `feat(phase-7): grade companies within their group`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL, `No module named 'swing.rating'`.
+- [x] **Step 3: Implement,** then run again. Expected: PASS.
+- [x] **Step 4: Commit** `feat(phase-7): grade companies within their group`
 
 ---
 
