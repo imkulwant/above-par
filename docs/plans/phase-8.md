@@ -31,7 +31,7 @@ export function trackRecord(files: RecordMonth[], hold: Hold): RecordView
 
 **The sums.** Only `closed` plans of this holding time count. `costR = 0.003 × limit ÷ (2 × ATR)` with `ATR = (target − stop) ÷ 5`, as in Task 4.4. A plan made a profit when `r > costR`. `predicted` and `par` are the averages of `profit` and `par`, `actual` is the share with a profit, and `averageR` is the average of `r − costR`. A plan belongs to the month of its `signalDate`. `against` uses only signal days that have a row in `days`, so the top 10 and all stocks are compared over the same days. Each closed top 10 plan counts once, and each row of `days` counts once.
 
-- [ ] **Step 1: Write the failing test.** 30 closed plans with limit 1012.5, stop 950, target 1075, `profit` 0.48 and `par` 0.46: 14 with `r` 1.25, 1 with `r` 0.05, and 15 with `r` −1.25. Add one plan of each other status, and one closed plan with holding time 5.
+- [x] **Step 1: Write the failing test.** 30 closed plans with limit 1012.5, stop 950, target 1075, `profit` 0.48 and `par` 0.46: 14 with `r` 1.25, 1 with `r` 0.05, and 15 with `r` −1.25. Add one plan of each other status, and one closed plan with holding time 5.
 
 ```ts
 expect(v.total.closed).toBe(30)
@@ -44,10 +44,10 @@ expect(trackRecord(oneClosedLess, 20).total.enough).toBe(false)
 expect(trackRecord([], 20)).toMatchObject({ months: [], against: null, total: { closed: 0, enough: false } })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/trackRecord.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** With 0 closed plans every rate is 0 and `enough` is false.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-8): compare predictions with results`
+- [x] **Step 2: Run** `npx vitest run src/domain/trackRecord.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** With 0 closed plans every rate is 0 and `enough` is false.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-8): compare predictions with results`
 
 ---
 
