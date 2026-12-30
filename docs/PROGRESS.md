@@ -26,6 +26,12 @@
   - Not run yet: `e2e/today.spec.ts`, `stock.spec.ts`, `what-if.spec.ts`, `watchlist.spec.ts`, the new scans in `a11y.spec.ts`, and the whole `npm run test:e2e`. Their steps in `docs/plans/phase-5.md` stay unticked until Kul has run them.
   - Still open for Kul: the acceptance checks by eye and offline, Today in under 2 seconds on the iPhone with real data, the real broker charges on both devices, and whether the list and the plan page read well. Then Phase 6.
 
+- Phase 6: Tasks 6.1 to 6.10 built and committed on 2026-12-30. `npm run verify` passes: 286 Vitest tests, 140 engine tests, bundle 170.6 KB of 250 KB.
+  - Unit acceptance checked: every row of the exit table, the rule and the replay against the shared fixtures, and the hand-made portfolio.
+  - Not run yet, as in Phase 5 (`docs/DECISIONS.md`, row 13): `e2e/bought.spec.ts`, `trades.spec.ts`, `portfolio.spec.ts`, `backup.spec.ts`, the new tests in `a11y.spec.ts` and `privacy.spec.ts`, the changed imports in `settings.spec.ts`, and the whole `npm run test:e2e`. Their steps in `docs/plans/phase-6.md` stay unticked until Kul has run them.
+  - `trades.spec.ts` needs `.data-later/`, which `npm run example` now writes next to `.data/`.
+  - Still open for Kul: a backup moved from the Mac to the iPhone, and one paper trade recorded on the iPhone before 20:30 and answered the next day.
+
 ## Known issues and open items
 
 - `npm audit` reports 4 moderate advisories in `glob` and `minimatch`, reached only through `vite-plugin-pwa` and `workbox-build` at build time. The only fix offered is a breaking downgrade of `vite-plugin-pwa`, so it waits for an upstream release.

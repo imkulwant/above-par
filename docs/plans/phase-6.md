@@ -427,9 +427,9 @@ kind,status,symbol,name,signal_date,entry_date,hold_sessions,shares,limit,stop,t
 ## Acceptance
 
 - [ ] A trade can be followed from order to exit with a fixed clock: `npx playwright test e2e/trades.spec.ts`, all three projects
-- [ ] Every row of the exit table has a test: `npx vitest run src/domain/advice.test.ts`
-- [ ] Both languages follow the same rule and replay: `npm run test:engine && npx vitest run src/domain/rule.test.ts src/domain/replay.test.ts`
-- [ ] Portfolio totals match the hand-made example: `npx vitest run src/domain/portfolio.test.ts`
+- [x] Every row of the exit table has a test: `npx vitest run src/domain/advice.test.ts`
+- [x] Both languages follow the same rule and replay: `npm run test:engine && npx vitest run src/domain/rule.test.ts src/domain/replay.test.ts`
+- [x] Portfolio totals match the hand-made example: `npx vitest run src/domain/portfolio.test.ts`
 - [ ] No request leaves the site while trades and holdings are entered: `npx playwright test e2e/privacy.spec.ts`, extended with one trade and one holding
 - [ ] `npm run verify` and `npm run test:e2e` pass
 - [ ] **[HUMAN]** Kul saves a backup on the Mac, sends it to the iPhone, and opens it there. Trades, holdings, stars and costs are the same on both.
