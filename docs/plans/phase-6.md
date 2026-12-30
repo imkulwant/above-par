@@ -185,7 +185,7 @@ export function randomFrom(seed: number): () => number         // mulberry32, 0 
 export function replay(input: { plan: RulePlan; fill: number; sessions: (RuleBar | null)[]; history: RuleBar[]; key: string; runs?: number }): Odds
 ```
 
-- [ ] **Step 1: Write the failing test.** Every case in `fixtures/replay/cases.json` matches to 6 decimals. Then:
+- [x] **Step 1: Write the failing test.** Every case in `fixtures/replay/cases.json` matches to 6 decimals. Then:
 
 ```ts
 expect(seedOf('foobar')).toBe(3214735720)
@@ -195,10 +195,10 @@ const o = replay(input)
 expect(o.target + o.stop + o.time).toBeCloseTo(1, 12)
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/domain/replay.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement** the same steps as `engine/swing/replay.py`. `key` is `` `${planId}|${date of the last session}` ``, and `runs` is 2000. From the last 250 bars, take open, high, low and close as logarithms of their ratio to the previous close, and subtract the average close-to-close logarithm from all four. In every run draw exactly `hold + 5 − sessions.length` times with `Math.floor(random() * n)`, also when the trade ends early, or the random numbers no longer match the fixture. For each draw, build the bar from the last simulated close, and pass real and simulated sessions together to `follow` with `fill`. `se` is `√(p(1 − p) ÷ runs)` with `p` the share of runs with `r` above 0. If the Phase 3 file describes a step differently, that file wins, because the fixtures come from it.
-- [ ] **Step 4: Run again.** Expected: PASS, and one replay takes under 200 ms on the Mac.
-- [ ] **Step 5: Commit** `feat(phase-6): update the chances of open trades`
+- [x] **Step 2: Run** `npx vitest run src/domain/replay.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement** the same steps as `engine/swing/replay.py`. `key` is `` `${planId}|${date of the last session}` ``, and `runs` is 2000. From the last 250 bars, take open, high, low and close as logarithms of their ratio to the previous close, and subtract the average close-to-close logarithm from all four. In every run draw exactly `hold + 5 − sessions.length` times with `Math.floor(random() * n)`, also when the trade ends early, or the random numbers no longer match the fixture. For each draw, build the bar from the last simulated close, and pass real and simulated sessions together to `follow` with `fill`. `se` is `√(p(1 − p) ÷ runs)` with `p` the share of runs with `r` above 0. If the Phase 3 file describes a step differently, that file wins, because the fixtures come from it.
+- [x] **Step 4: Run again.** Expected: PASS, and one replay takes under 200 ms on the Mac.
+- [x] **Step 5: Commit** `feat(phase-6): update the chances of open trades`
 
 ---
 
