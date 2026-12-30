@@ -20,6 +20,7 @@ from . import http
 from .calendar import Calendar
 from .events import EVENTS_URL, EventsError, parse_events
 from .http import SourceError
+from .news import NewsError, headlines, news_url
 from .prices import (
     BREAKS,
     INDEX,
@@ -60,6 +61,8 @@ AVERAGE_WINDOW = 70
 # Sessions looked at for days that many stocks lack.
 THIN_WINDOW = 300
 RULE_HOLD = 20
+# Headlines are given up for the night after this many failures in a row.
+NEWS_GIVE_UP = 20
 HOLDS = (5, 10, 20, 40, 60)
 EXCHANGE = 'NSE'
 
@@ -333,7 +336,10 @@ class _Run:
         par = latest['markets'][EXCHANGE]['par']
         record['plans'] += [p for p in pick(latest['rows'], par, self.signal, entry) if p['id'] not in ids]
 
-        # 9: write everything at once
+        # 9: headlines, last, once every plan is ready. They change no plan.
+        self._headlines(latest['rows'])
+
+        # 10: write everything at once
         price_rows.sort(key=lambda r: r['symbol'])
         write_files(self.raw, {'latest': latest, 'prices': prices_file(price_rows), **records})
         # The small file of Phase 1. Without it here, seal.mjs drops it from the manifest.
@@ -345,6 +351,24 @@ class _Run:
               f'exchange {"yes" if nse_day is not None else "no"}, results {"yes" if results_ok else "no"}, '
               f'method {model["method"]}, {round(time.monotonic() - started)} s')
         return 0
+
+    def _headlines(self, rows: list[dict]) -> None:
+        """Adds `news` to the rows of today that have recent headlines. A
+        failure leaves that row without, and 20 in a row end the asking."""
+        failures = 0
+        for row in rows:
+            if row.get('oldSignalDate'):
+                continue
+            if failures >= NEWS_GIVE_UP:
+                break
+            try:
+                items = headlines(self.get(news_url(row['symbol'])), row['symbol'], self.now)
+            except (SourceError, NewsError):
+                failures += 1
+                continue
+            failures = 0
+            if items:
+                row['news'] = items
 
     def _averages(self, records: dict, sessions: list[str], follow_data: dict, members: set[str]) -> None:
         """Adds the average of every scanned stock for each signal day that has ended."""

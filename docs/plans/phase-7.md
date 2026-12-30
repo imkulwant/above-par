@@ -205,17 +205,17 @@ def main(argv: Sequence[str]) -> int            # --raw <folder> [--force] [--sh
 
 The address is `https://feeds.finance.yahoo.com/rss/2.0/headline?s=<SYM>.NS&region=IN&lang=en-IN`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   1. Newest first, at most 5, none older than 14 days, none without a date.
   2. The same title twice is kept once.
   3. A link that is not `https://` is dropped. This text comes from outside.
   4. `source` is the host of the link without `www.`.
   5. The empty feed gives `[]`, and the row in `latest` then has no `news`.
   6. In `scan.py`: news fails for one stock, or for all: the list is still published with the same plans. After 20 failures in a row the scan stops asking.
-- [ ] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Headlines are fetched last in the scan, 0.5 s apart, after every plan is ready.
-- [ ] **Step 4: Run** `npm run test:engine`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-7): add headlines`
+- [x] **Step 2: Run** `npm run test:engine`. Expected: FAIL.
+- [x] **Step 3: Implement.** Headlines are fetched last in the scan, 0.5 s apart, after every plan is ready.
+- [x] **Step 4: Run** `npm run test:engine`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-7): add headlines`
 
 ---
 

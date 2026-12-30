@@ -7,6 +7,10 @@ Parts of the engine are adapted from day-trader-skill:
 
 Functions copied from it name their source file in the module header.
 
+- `engine/swing/setups.py`: `rsi` and `find_setups`, from `trader-scanner/scan.py`
+- `engine/swing/prices.py`: the order of Yahoo's hosts, from `trader-scanner/scan.py`
+- `engine/swing/news.py`: `parse_time` and `parse_rss`, from `trader-news/news.py`
+
 ## Licence
 
 ```text

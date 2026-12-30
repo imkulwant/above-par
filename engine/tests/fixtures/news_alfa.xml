@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss version="2.0">
+    <channel>
+        <copyright>Invented for the tests, in the shape of Yahoo's headline feed.</copyright>
+        <description>Latest Financial News for ALFA.NS</description>
+        <image>
+            <height>45</height>
+            <link>http://finance.yahoo.com/q/h?s=ALFA.NS</link>
+            <title>Yahoo! Finance: ALFA.NS News</title>
+            <url>https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png</url>
+            <width>144</width>
+        </image>
+        <item>
+            <description>Alfa Industries said it will deliver the order over two years.</description>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000001</guid>
+            <link>https://finance.yahoo.com/news/alfa-industries-wins-turbine-order-063000001.html?.tsrc=rss</link>
+            <pubDate>Mon, 11 Jan 2027 06:30:00 +0000</pubDate>
+            <title>Alfa Industries wins a turbine order</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000002</guid>
+            <link>https://www.example.com/markets/alfa-industries-board-meeting.html</link>
+            <pubDate>Fri, 08 Jan 2027 10:00:00 +0000</pubDate>
+            <title>  Alfa Industries &amp; its board to consider results on 13 January </title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000003</guid>
+            <link>https://example.org/alfa-industries-board</link>
+            <pubDate>Thu, 07 Jan 2027 09:00:00 +0000</pubDate>
+            <title>Alfa Industries &amp; its board to consider results on 13 January</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000004</guid>
+            <link>http://news.example.net/alfa-industries-shares-rise</link>
+            <pubDate>Wed, 06 Jan 2027 08:15:00 +0000</pubDate>
+            <title>Alfa Industries shares rise 3%</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000005</guid>
+            <link>javascript:alert(1)</link>
+            <pubDate>Wed, 06 Jan 2027 07:00:00 +0000</pubDate>
+            <title>A link that runs a script</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000006</guid>
+            <link>https://finance.yahoo.com/news/capital-goods-stocks-to-watch-110000002.html?.tsrc=rss</link>
+            <pubDate>Tue, 05 Jan 2027 11:00:00 +0000</pubDate>
+            <title>Capital goods stocks to watch this week</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000007</guid>
+            <link>https://finance.yahoo.com/news/alfa-industries-adds-a-plant-000000003.html?.tsrc=rss</link>
+            <title>Alfa Industries adds a plant</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000008</guid>
+            <link>https://finance.yahoo.com/news/alfa-industries-names-a-new-chief-090000004.html?.tsrc=rss</link>
+            <pubDate>Mon, 04 Jan 2027 09:00:00 +0000</pubDate>
+            <title>Alfa Industries names a new chief executive</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000009</guid>
+            <link>https://www.example.com/markets/five-engineering-companies.html</link>
+            <pubDate>Fri, 01 Jan 2027 04:00:00 +0000</pubDate>
+            <title>Five engineering companies to watch in 2027</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000010</guid>
+            <link>https://finance.yahoo.com/news/alfa-industries-quarterly-review-120000005.html?.tsrc=rss</link>
+            <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+            <title>Alfa Industries: a quarterly review</title>
+        </item>
+        <item>
+            <guid isPermaLink="false">00000000-0000-0000-0000-000000000011</guid>
+            <link>https://finance.yahoo.com/news/alfa-industries-last-year-120000006.html?.tsrc=rss</link>
+            <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+            <title>Alfa Industries two weeks ago</title>
+        </item>
+    </channel>
+</rss>

@@ -13,6 +13,7 @@ from swing.calendar import Calendar
 from tests.fakes import SYMBOLS, FakeWeb, market
 
 ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = Path(__file__).parent / 'fixtures'
 INDIA = timezone(timedelta(hours=5, minutes=30))
 CALENDAR = Calendar.load()
 STOCKS, INDEX = market('2025-09-01', '2027-08-31')
@@ -208,6 +209,51 @@ class ScanTest(unittest.TestCase):
         code, log = self.run_on(later, self.web(later, members=members))
         self.assertEqual(code, 0, log)
         self.assertNotIn('ZETA', self.prices())
+
+    def run_into(self, folder, day, web):
+        self.raw, before = folder, self.raw
+        try:
+            return self.run_on(day, web)
+        finally:
+            self.raw = before
+
+    def test_headlines_never_change_the_plans(self):
+        feed = (FIXTURES / 'news_alfa.xml').read_bytes()
+        some = Path(self.temp.name) / 'some'
+        none = Path(self.temp.name) / 'none'
+        # Every stock has the same feed, except BETA, whose feed fails.
+        code, log = self.run_into(some, DAY, self.web(news={s: feed for s in SYMBOLS if s != 'BETA'}))
+        self.assertEqual(code, 0, log)
+        code, log = self.run_into(none, DAY, self.web(down={'news'}))
+        self.assertEqual(code, 0, log)
+
+        with_news = json.loads((some / 'latest.json').read_text())
+        without = json.loads((none / 'latest.json').read_text())
+        rows = {r['symbol']: r for r in with_news['rows']}
+        self.assertEqual(len(rows['ALFA']['news']), 5)
+        self.assertEqual(rows['ALFA']['news'][0]['title'], 'Alfa Industries wins a turbine order')
+        self.assertNotIn('news', rows['BETA'])
+        self.assertFalse(any('news' in r for r in without['rows']))
+        self.assertEqual([{k: v for k, v in r.items() if k != 'news'} for r in with_news['rows']], without['rows'])
+        for name in ('record-2027-01.json', 'prices.json'):
+            self.assertEqual((some / name).read_bytes(), (none / name).read_bytes(), name)
+        if shutil.which('node'):
+            done = subprocess.run(['node', 'scripts/check-data.ts', str(some)], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+
+    def test_an_empty_feed_gives_no_news(self):
+        empty = (FIXTURES / 'news_empty.xml').read_bytes()
+        self.run_on(DAY, self.web(news={'ALFA': empty}))
+        self.assertNotIn('news', {r['symbol']: r for r in self.latest()['rows']}['ALFA'])
+
+    def test_after_20_failed_headlines_in_a_row_the_scan_stops_asking(self):
+        many = SYMBOLS + ('CHI', 'PSI', 'OMEGA', 'ALEPH', 'BETH')
+        stocks, index = market('2025-09-01', DAY, many)
+        web = FakeWeb(stocks, index, DAY)
+        code, log = self.run_on(DAY, web)
+        self.assertEqual(code, 0, log)
+        self.assertEqual(len(self.latest()['rows']), 25)
+        self.assertEqual(sum(1 for url in web.urls if url.startswith('https://feeds.finance.yahoo.com/')), 20)
 
     def test_the_log_names_no_stock(self):
         _, log = self.run_on(DAY, self.web(no_answer={'ALFA'}, nse_changes={'BETA': 1.01}))

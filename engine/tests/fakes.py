@@ -6,6 +6,7 @@ import io
 import json
 import math
 import random
+import urllib.parse
 import zipfile
 from calendar import timegm
 from datetime import date
@@ -69,13 +70,14 @@ def nse_zip(day: str, bars: dict[str, Bar]) -> bytes:
 class FakeWeb:
     """stocks: symbol -> all bars, also later ones. until: the last day anyone knows.
 
-    Switches: down (names of sources that do not answer: 'list', 'nse', 'bands', 'fx', 'events', 'index'),
+    Switches: down (names of sources that do not answer: 'list', 'nse', 'bands', 'fx', 'events', 'index',
+    'news'), news (symbol -> the headline feed; any other symbol has none and gets a 404),
     no_answer (symbols Yahoo does not answer for), yahoo_missing (days Yahoo lacks for every stock and the
     index), holiday (days nobody has: no NSE file either), nse_changes (symbol -> factor for the NSE's close),
     members (the stock list, by default all), splits (symbol -> [(date, ratio)])."""
 
     def __init__(self, stocks, index, until, *, down=(), no_answer=(), yahoo_missing=(), holiday=(),
-                 nse_changes=None, members=None, splits=None, events=None):
+                 nse_changes=None, members=None, splits=None, events=None, news=None):
         self.stocks, self.index, self.until = stocks, index, until
         self.down, self.no_answer = set(down), set(no_answer)
         self.yahoo_missing, self.holiday = set(yahoo_missing), set(holiday)
@@ -83,6 +85,7 @@ class FakeWeb:
         self.members = list(members) if members is not None else list(stocks)
         self.splits = splits or {}
         self.events = events
+        self.news = news or {}
         self.urls: list[str] = []
 
     def _known(self, bars, yahoo=True):
@@ -109,6 +112,13 @@ class FakeWeb:
                 {'symbol': 'ALFA', 'company': 'Alfa Ltd', 'purpose': 'Financial Results', 'bm_desc': '',
                  'date': '28-Jan-2027'}]
             return json.dumps(items).encode()
+        if url.startswith('https://feeds.finance.yahoo.com/'):
+            if 'news' in self.down:
+                raise SourceError(503)
+            name = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)['s'][0].removesuffix('.NS')
+            if name not in self.news:
+                raise SourceError(404)
+            return self.news[name]
         if '/v8/finance/chart/' in url:
             name = url.split('/chart/')[1].split('?')[0]
             name = name.replace('%5E', '^').replace('.NS', '')
