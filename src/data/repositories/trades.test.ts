@@ -1,10 +1,12 @@
 import { beforeEach, expect, test } from 'vitest'
 import { exampleNewTrade as alfa } from '../../test/exampleTrade'
 import { resetDb } from '../../test/db'
+import { db } from '../db'
 import {
   addTrade,
   deleteTrade,
   getTrade,
+  listCheckedTrades,
   listTrades,
   openTradeCount,
   updateTrade,
@@ -84,4 +86,26 @@ test('ordered and open trades count against the limit, per kind', async () => {
   })
   expect(await openTradeCount('paper')).toBe(2)
   expect(await openTradeCount('real')).toBe(1)
+})
+
+test('the checked list has the same order as the plain one', async () => {
+  for (const [entryDate, kind] of [
+    ['2027-01-12', 'paper'],
+    ['2027-02-10', 'paper'],
+    ['2027-01-12', 'real'],
+  ] as const)
+    await addTrade({ ...alfa, kind, plan: { ...alfa.plan, entryDate } })
+  expect((await listCheckedTrades()).map((t) => t.id)).toEqual(
+    (await listTrades()).map((t) => t.id),
+  )
+})
+
+test('a damaged trade is left out of the plain list, and the checked one says so', async () => {
+  const good = await addTrade(alfa)
+  // Not written by the app: a record without its plan.
+  await db.trades.put({ ...good, id: 'damaged', plan: null as never })
+  expect((await listTrades()).map((t) => t.id)).toEqual([good.id])
+  await expect(listCheckedTrades()).rejects.toThrow(
+    '1 stored trade(s) are damaged.',
+  )
 })

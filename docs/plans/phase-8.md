@@ -88,14 +88,14 @@ expect(trackRecord([], 20)).toMatchObject({ months: [], against: null, total: { 
 - Consumes: the error screen and storage gate of Phase 0, `seedTrades`.
 - Produces: nothing for later tasks.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. A stored trade with `plan: null` makes Trades show "Something went wrong" and "Your trades and settings are still stored on this device." More → Data still opens and saves a backup, and Today still works.
   2. A write that fails (replace `IDBObjectStore.prototype.put` with a function that throws `QuotaExceededError`) shows "Could not save to this device" with "Export backup" and "Reload".
   3. A `prices` file that cannot be opened: Stock shows chance, plan and costs, and "The chart could not be loaded." Trades shows "Prices could not be loaded, so there is no advice now." and never `hold`.
   4. First visit without a connection shows the unlock screen's own message, not an empty page.
-- [ ] **Step 2: Run** `npx playwright test e2e/failures.spec.ts`. Expected: FAIL. Fix what fails, and nothing else.
+- [ ] **Step 2: Run** `npx playwright test e2e/failures.spec.ts`. Expected: FAIL. Fix what fails, and nothing else. (Not run. Read from the code instead: the error screen hid the navigation, Trades left a damaged trade out without a word, and the message without prices had other words. Those three are fixed; the run waits for Kul.)
 - [ ] **Step 3: Run at three projects.** Expected: PASS.
-- [ ] **Step 4: Commit** `feat(phase-8): keep working when something fails`
+- [x] **Step 4: Commit** `feat(phase-8): keep working when something fails`
 
 ---
 

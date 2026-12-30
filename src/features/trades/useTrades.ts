@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo } from 'react'
 import { dataClient } from '../../data/dataFiles/client'
-import { listTrades, updateTrade } from '../../data/repositories/trades'
+import { listCheckedTrades, updateTrade } from '../../data/repositories/trades'
 import { adviceFor, applySplits, type Advice } from '../../domain/advice'
 import type { MarketInfo, PriceRow } from '../../domain/contract'
 import type { Trade } from '../../domain/types'
@@ -31,7 +31,8 @@ const active = (t: Trade) => t.status === 'ordered' || t.status === 'open'
  * issue is worked into a trade once and stored, so it is never applied twice.
  */
 export function useTrades(): TradesState {
-  const trades = useLiveQuery(listTrades)
+  // A damaged trade throws here, and the screen's error boundary says so.
+  const trades = useLiveQuery(listCheckedTrades)
   const latest = useAsync(() => dataClient.latest(), 'latest')
   // The prices are a large file: only an ordered or bought trade needs them.
   const prices = useLoadPrices(trades?.some(active) ?? false)
@@ -76,7 +77,7 @@ export function useTrades(): TradesState {
   if (needsPrices && prices.status === 'error')
     return {
       status: 'error',
-      message: 'The prices could not be read, so there is no advice.',
+      message: 'Prices could not be loaded, so there is no advice now.',
     }
   const market = latest.value.value.markets.NSE
   const bySymbol = prices.status === 'ready' ? prices.bySymbol : undefined

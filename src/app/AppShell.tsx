@@ -1,4 +1,5 @@
 import { Outlet, useLocation } from 'react-router'
+import { ErrorBoundary } from './ErrorBoundary'
 import { tabFor } from './navigation'
 import { Sidebar } from './Sidebar'
 import { TabBar } from './TabBar'
@@ -23,7 +24,10 @@ export function AppShell() {
           key={today ? 'today' : pathname}
           className={today ? 'lg:h-full' : 'screen-enter'}
         >
-          <Outlet />
+          {/* A screen that fails leaves the navigation, so the others still open. */}
+          <ErrorBoundary resetKey={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </div>
       </main>
       <TabBar className="lg:hidden" />

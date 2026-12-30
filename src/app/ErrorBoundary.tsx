@@ -18,15 +18,30 @@ function Fallback() {
   )
 }
 
+interface Props {
+  children: ReactNode
+  /** A new value, such as the next address, tries the screen again. */
+  resetKey?: string
+}
+
 /** Catches an error thrown while drawing a screen, so the app never goes blank. */
 export class ErrorBoundary extends Component<
-  { children: ReactNode },
-  { failed: boolean }
+  Props,
+  { failed: boolean; resetKey: string | undefined }
 > {
-  state = { failed: false }
+  state = { failed: false, resetKey: this.props.resetKey }
 
   static getDerivedStateFromError() {
     return { failed: true }
+  }
+
+  static getDerivedStateFromProps(
+    props: Props,
+    state: { failed: boolean; resetKey: string | undefined },
+  ) {
+    return props.resetKey === state.resetKey
+      ? null
+      : { failed: false, resetKey: props.resetKey }
   }
 
   componentDidCatch(error: unknown) {
