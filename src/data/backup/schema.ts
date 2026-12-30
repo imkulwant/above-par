@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { Setting } from '../../domain/types'
+import { CostSettingsSchema, type Setting } from '../../domain/types'
 
 // The Content-Security-Policy forbids generated code, which Zod otherwise uses
 // to speed up parsing.
@@ -15,21 +15,7 @@ const epochMs = z.number().int().nonnegative().max(MAX_DATE_MS)
 
 const amount = z.number().finite().nonnegative()
 const percent = (max: number) => amount.max(max)
-const costSettings = z.strictObject({
-  feePct: percent(10),
-  feeFixed: amount,
-  feePerShare: amount,
-  feeMin: amount,
-  feeMax: amount,
-  feeTaxPct: percent(30),
-  buyPct: percent(10),
-  sellPct: percent(10),
-  sellFixed: amount,
-  fxPct: percent(10),
-  spreadPct: percent(10),
-  holdPct: percent(10),
-  feeCurrency: z.enum(['trade', 'SEK']),
-})
+const costSettings = CostSettingsSchema
 const localDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 
 const entry = <K extends string, V extends z.ZodType>(key: K, value: V) =>

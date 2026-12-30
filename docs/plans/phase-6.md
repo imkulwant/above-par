@@ -33,7 +33,7 @@ export function getTrade(id: string): Promise<Trade | undefined>
 export function listTrades(): Promise<Trade[]>                 // newest entry date first
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 test('the same plan as paper and real, and the stock bought again, are three trades', async () => {
@@ -52,10 +52,10 @@ test('refuses a trade that does not hold together', async () => {
 })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/data/repositories/trades.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** `id` is `crypto.randomUUID()`. Never look a trade up by `planId`. `TradeSchema` checks: `open` needs `fill` and `fillDate`; `closed` also needs `exit`, `exitDate` and `exitReason`; `shares` is a whole number above 0; prices are above 0; `notes` has at most 5,000 characters.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-6): store trades`
+- [x] **Step 2: Run** `npx vitest run src/data/repositories/trades.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** `id` is `crypto.randomUUID()`. Never look a trade up by `planId`. `TradeSchema` checks: `open` needs `fill` and `fillDate`; `closed` also needs `exit`, `exitDate` and `exitReason`; `shares` is a whole number above 0; prices are above 0; `notes` has at most 5,000 characters.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-6): store trades`
 
 ---
 
