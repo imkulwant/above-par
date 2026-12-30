@@ -7,18 +7,20 @@ import { Screen } from '../../ui/Screen'
 import { usePlans } from '../today/usePlans'
 import { WatchButton } from '../today/WatchButton'
 import { CompanyTab } from './CompanyTab'
+import { NewsTab } from './NewsTab'
 import { PlanTab } from './PlanTab'
 import { WhatIfTab } from './WhatIfTab'
 
 /** The list is beside the stock from 1024 px, so Back is needed only below that. */
 const BACK = { back: '/', backClassName: 'lg:hidden' } as const
 
-type TabId = 'plan' | 'what-if' | 'company'
+type TabId = 'plan' | 'what-if' | 'company' | 'news'
 
 const TABS: readonly { id: TabId; label: string }[] = [
   { id: 'plan', label: 'Plan' },
   { id: 'what-if', label: 'What-if' },
   { id: 'company', label: 'Company' },
+  { id: 'news', label: 'News' },
 ]
 
 /** Tabs as ARIA describes them: only the open tab is in the Tab order, and the arrows move between tabs. */
@@ -70,7 +72,7 @@ function Tabs({
   )
 }
 
-/** One stock: its chance against par, the plan, what-if and the company. */
+/** One stock: its chance against par, the plan, what-if, the company and its headlines. */
 export function StockScreen() {
   const { symbol = '' } = useParams()
   const state = usePlans()
@@ -142,6 +144,7 @@ export function StockScreen() {
           />
         )}
         {tab === 'company' && <CompanyTab symbol={row.symbol} />}
+        {tab === 'news' && <NewsTab items={row.news} />}
       </div>
     </Screen>
   )

@@ -274,10 +274,10 @@ export function upcomingResults(rows: LatestRow[], symbols: readonly string[], t
 **Interfaces:**
 - Produces: `<NewsTab items={LatestRow['news']} />`
 
-- [ ] **Step 1: Write the failing e2e spec.** `ALFA` lists two headlines with source and day. Each link has `target="_blank"` and `rel="noopener noreferrer"`. `BETA` shows "No recent headlines". Opening the tab sends no request to another site.
-- [ ] **Step 2: Run** it. Expected: FAIL. **Step 3: Implement.** Titles are shown as plain text, never as HTML.
+- [x] **Step 1: Write the failing e2e spec.** `ALFA` lists two headlines with source and day. Each link has `target="_blank"` and `rel="noopener noreferrer"`. `BETA` shows "No recent headlines". Opening the tab sends no request to another site.
+- [ ] **Step 2: Run** it. Expected: FAIL. **Step 3: Implement.** Titles are shown as plain text, never as HTML. (Step 3 done; the run waits for Kul.)
 - [ ] **Step 4: Run at three projects.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-7): add the news tab`
+- [x] **Step 5: Commit** `feat(phase-7): add the news tab`
 
 ### Task 7.10: Result dates
 
