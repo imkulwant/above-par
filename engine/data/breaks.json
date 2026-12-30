@@ -28,20 +28,6 @@
     "source": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/APR/cm23APR2024bhav.csv.zip, https://www.asterdmhealthcare.in/newsroom/detail/aster-dm-healthcare-announced-a-large-special-dividend-of-rs118-per-share-to-its-shareholders"
   },
   {
-    "symbol": "BOSCHLTD",
-    "date": "2026-02-01",
-    "kind": "cut",
-    "why": "A data error. A split of 1 into 5 and a bonus of 3 for 1 made 20 shares of one on 23 Dec 2026. Yahoo divides the earlier prices by 20 but lists only the split of 5, so this session, filled from the NSE file, is 4 times too high. Gap +300% against Yahoo's close, none in the NSE file.",
-    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260201_F_0000.csv.zip, https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261223_F_0000.csv.zip, notice not found, reported in https://www.businesstoday.in/markets/trending-stocks/story/bosch-stock-split-bonus-issue-record-date-set-for-december-23-how-1-share-will-become-20-569922-2026-11-27"
-  },
-  {
-    "symbol": "BOSCHLTD",
-    "date": "2026-02-02",
-    "kind": "cut",
-    "why": "The session after the one filled 4 times too high (see 2026-02-01). Yahoo's gap -75%, the NSE's none.",
-    "source": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260202_F_0000.csv.zip"
-  },
-  {
     "symbol": "CDSL",
     "date": "2017-07-03",
     "kind": "cut",

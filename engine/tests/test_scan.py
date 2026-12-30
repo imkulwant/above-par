@@ -129,6 +129,20 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(len(self.latest()['rows']), 20)
         self.assertEqual(self.prices()['ALFA']['sessions'][-1], DAY)
 
+    def test_a_fill_on_another_scale_is_left_out(self):
+        # Yahoo lacks the day for every stock, and the NSE's ALFA of that day is 4 times too high, as when
+        # Yahoo adjusts for a bonus it does not list as a split (docs/DECISIONS.md, row 15).
+        thin = '2027-01-05'
+        code, log = self.run_on(DAY, self.web(yahoo_missing={thin}, nse_scale={'ALFA': (thin, 4.0)}))
+        self.assertEqual(code, 0, log)
+        latest = self.latest()
+        self.assertEqual(latest['failed'], [])
+        self.assertIn('ALFA', [r['symbol'] for r in latest['rows']])
+        prices = self.prices()
+        self.assertNotIn(thin, prices['ALFA']['sessions'])
+        self.assertEqual(prices['ALFA']['breaks'], [])
+        self.assertIn(thin, prices['BETA']['sessions'])
+
     def test_the_evening_after_a_late_holiday(self):
         self.run_on('2027-01-08', self.web('2027-01-08'))
         self.run_on(DAY, self.web(holiday={DAY}))

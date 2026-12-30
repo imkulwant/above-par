@@ -98,6 +98,7 @@ The company figures on Fridays can fail without stopping the list: the app then 
 ## Classify a price break
 
 An opening price more than 20% from the previous close stops that stock until the break is in `engine/data/breaks.json`.
+A session filled from the NSE file that would open such a break is left out instead, because the NSE's price is then on another scale than Yahoo's.
 Its plans are paused, not published.
 
 1. Find the cause in the NSE's announcements and in its daily file for that day.

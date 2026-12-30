@@ -31,7 +31,7 @@ from .prices import (
     agrees,
     closes_on,
     fetch_chart,
-    fill_from_nse,
+    fill_if_on_scale,
     load_breaks,
     nse_url,
     on_sessions,
@@ -218,7 +218,7 @@ class _Run:
         for symbol, q in quotes.items():
             bars = real_bars(q.bars, self.calendar)
             for day, by_symbol in sorted(files.items()):
-                bars = fill_from_nse(bars, day, by_symbol.get(symbol), q.splits)
+                bars = fill_if_on_scale(bars, day, by_symbol.get(symbol), q.splits)
             bars_of[symbol] = bars
 
         index_closes = closes_on(index_bars, sessions)

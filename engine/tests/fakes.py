@@ -74,14 +74,16 @@ class FakeWeb:
     'news'), news (symbol -> the headline feed; any other symbol has none and gets a 404),
     no_answer (symbols Yahoo does not answer for), yahoo_missing (days Yahoo lacks for every stock and the
     index), holiday (days nobody has: no NSE file either), nse_changes (symbol -> factor for the NSE's close),
+    nse_scale (symbol -> (day, factor) for the NSE's whole bar of that day, as on another scale than Yahoo),
     members (the stock list, by default all), splits (symbol -> [(date, ratio)])."""
 
     def __init__(self, stocks, index, until, *, down=(), no_answer=(), yahoo_missing=(), holiday=(),
-                 nse_changes=None, members=None, splits=None, events=None, news=None):
+                 nse_changes=None, nse_scale=None, members=None, splits=None, events=None, news=None):
         self.stocks, self.index, self.until = stocks, index, until
         self.down, self.no_answer = set(down), set(no_answer)
         self.yahoo_missing, self.holiday = set(yahoo_missing), set(holiday)
         self.nse_changes = nse_changes or {}
+        self.nse_scale = nse_scale or {}
         self.members = list(members) if members is not None else list(stocks)
         self.splits = splits or {}
         self.events = events
@@ -151,5 +153,9 @@ class FakeWeb:
                 if bar:
                     factor = self.nse_changes.get(s, 1.0)
                     found[s] = bar._replace(close=round(bar.close * factor, 2))
+                    scale_day, scale = self.nse_scale.get(s, (None, 1.0))
+                    if scale_day == day:
+                        found[s] = bar._replace(open=round(bar.open * scale, 2), high=round(bar.high * scale, 2),
+                                                low=round(bar.low * scale, 2), close=round(bar.close * scale, 2))
             return nse_zip(day, found)
         raise SourceError(404)

@@ -22,7 +22,7 @@
   - Task 3.9: Kul chose to continue with chances close to par, and to show updated chances with a note (`docs/DECISIONS.md`, rows 10 and 11). Phase 3 done on 2026-12-28; all acceptance checks passed, including the engine tests in a clean environment without `numpy`.
 - Phases 4 to 8: Kul asked for all of them to be built without stopping at each phase (`docs/DECISIONS.md`, row 12).
 - Phase 4: Tasks 4.1 to 4.8 done. Task 4.9 (the first real runs on the Mac and on GitHub) and the acceptance list are still open.
-  - Task 4.9 Step 4 done on 2026-12-30: the one `price_break` of GitHub's runs was `BOSCHLTD`. Yahoo lists only the split of 23 Dec 2026 and not the bonus, so 1 Feb 2026, filled from the NSE file, was 4 times too high. Both days are now cuts in `engine/data/breaks.json`, and the stock is published again from the run of 31 Dec.
+  - Task 4.9 Step 4 done on 2026-12-30: the one `price_break` of GitHub's runs was `BOSCHLTD`. Yahoo lists only the split of 23 Dec 2026 and not the bonus, so 1 Feb 2026, filled from the NSE file, was 4 times too high. The nightly run now leaves such a fill out (`docs/DECISIONS.md`, row 15), so the stock is published again from the run of 31 Dec with its whole history.
   - Steps 1 to 3 need the passphrase in `.env` on the Mac, which is Kul's to put there.
 - Phase 5: Tasks 5.1 to 5.12 built and committed on 2026-12-30. `npm run verify` passes: 208 Vitest tests, 140 engine tests, bundle 158.0 KB of 250 KB.
   - From Task 5.9 the agent does not run the Playwright specs (`docs/DECISIONS.md`, row 13). `today.spec.ts` was run once at three projects before that: 18 of 21 passed. The 3 failures were the holding-time test, which found a real flicker of the switch; the app was fixed, and the test was not run again.
@@ -64,7 +64,6 @@
 ## Known issues and open items
 
 - GitHub starts the scheduled nightly runs 7 to 10 hours late: at 03:13 and 05:27 India time after 28 Dec, and at 00:43 and 03:04 after 29 Dec. The spec expects the data after 17:17, with the evening left for orders. A run started by hand begins at once. How to start it on time is Kul's choice.
-- When Yahoo lists a split but not a bonus, a session filled from the NSE file lands on another scale and stops the stock, as with `BOSCHLTD`. Each case is classified by hand. The research download already leaves such a fill out (`docs/DECISIONS.md`, row 9); doing the same in the nightly run would change the spec's rule, so it waits for Kul.
 
 - `npm audit` reports 4 moderate advisories in `glob` and `minimatch`, reached only through `vite-plugin-pwa` and `workbox-build` at build time. The only fix offered is a breaking downgrade of `vite-plugin-pwa`, so it waits for an upstream release.
 - Vitest prints Node's `ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.` `learn-swedish` prints it too. Tests that need storage pass their own, so it is harmless.

@@ -14,6 +14,7 @@ from swing.prices import (
     chart_url,
     closes_on,
     fill_from_nse,
+    fill_if_on_scale,
     last_trade_time,
     nse_url,
     on_sessions,
@@ -205,6 +206,17 @@ class RepairTest(unittest.TestCase):
         nse = Bar('2026-02-01', 3785.5, 3804.9, 3695, 3729, 610655)
         self.assertEqual(fill_from_nse(bars, '2026-02-01', nse, []), bars)
         self.assertEqual(fill_from_nse([b('2026-01-30')], '2026-02-01', None, []), [b('2026-01-30')])
+
+    def test_a_fill_on_another_scale_is_left_out(self):
+        bars = [b('2026-01-30', 100), b('2026-02-02', 101)]
+        nse = Bar('2026-02-01', 100.5, 101.5, 99.5, 100.5, 1000)
+        filled = fill_if_on_scale(bars, '2026-02-01', nse, [])
+        self.assertEqual([x.date for x in filled], ['2026-01-30', '2026-02-01', '2026-02-02'])
+        four_times = nse._replace(open=402, high=406, low=398, close=402)   # opens 302% above
+        self.assertEqual(fill_if_on_scale(bars, '2026-02-01', four_times, []), bars)
+        next_breaks = nse._replace(close=402)   # opens on scale, but the next bar opens 75% below it
+        self.assertEqual(fill_if_on_scale(bars, '2026-02-01', next_breaks, []), bars)
+        self.assertEqual(fill_if_on_scale(bars, '2026-02-01', None, []), bars)
 
     def test_agrees(self):
         self.assertTrue(agrees(b('d', 100.5), b('d', 100)))

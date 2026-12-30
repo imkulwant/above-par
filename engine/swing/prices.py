@@ -214,6 +214,18 @@ def fill_from_nse(bars: Sequence[Bar], day: str, nse: Bar | None, splits: Sequen
     return sorted([*bars, added], key=lambda bar: bar.date)
 
 
+def fill_if_on_scale(bars: Sequence[Bar], day: str, nse: Bar | None, splits: Sequence[tuple[str, float]]) -> list[Bar]:
+    """fill_from_nse, unless the added bar, or the one after it, would open more
+    than 20% from the close before. Yahoo also adjusts for bonus issues, rights
+    issues and demergers that it does not list as splits, so the NSE's price is
+    then on another scale, and the day stays empty (docs/DECISIONS.md, row 15)."""
+    filled = fill_from_nse(bars, day, nse, splits)
+    if len(filled) == len(bars):
+        return filled
+    i = next(k for k, bar in enumerate(filled) if bar.date == day)
+    return list(bars) if open_gaps(filled[max(i - 1, 0) : i + 2]) else filled
+
+
 def agrees(yahoo: Bar, nse: Bar) -> bool:
     """The closes are at most 0.5% apart, measured from the NSE's close."""
     return abs(yahoo.close - nse.close) <= AGREE_LIMIT * nse.close + 1e-9
