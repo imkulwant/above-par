@@ -4,6 +4,7 @@ import {
   downloadOnly,
   EXAMPLE_NOW,
   FIRST_USE_COSTS,
+  firstScreen,
   heading,
   openApp,
   seedStore,
@@ -169,7 +170,9 @@ test('lost data comes back from a backup: trades, holdings and stars', async ({
   ).toBeVisible()
   await chooseBackup(page, BACKUP)
   await preview(page).getByRole('button', { name: 'Continue' }).click()
-  // The key to the published data is never in a backup.
+  // The app goes on once the backup is stored. The key to the published data
+  // is never in a backup, so the device is unlocked after.
+  await expect(firstScreen(page)).toBeVisible()
   await unlock(page)
   await expect(heading(page, 'Today')).toBeVisible()
 

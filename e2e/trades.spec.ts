@@ -262,6 +262,9 @@ test('a closed trade can be edited and deleted, and keeps its notes', async ({
 
   await page.getByRole('textbox', { name: 'Notes' }).fill('Sold at the target.')
   await page.getByRole('button', { name: 'Save notes' }).click()
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Saved.' }),
+  ).toBeVisible()
   await page.reload()
   await expect(page.getByRole('textbox', { name: 'Notes' })).toHaveValue(
     'Sold at the target.',

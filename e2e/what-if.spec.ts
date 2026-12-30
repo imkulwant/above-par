@@ -10,7 +10,7 @@ const chance = (page: Page) =>
 const costs = (page: Page) =>
   panel(page).getByRole('region', { name: 'Costs', exact: true })
 const amount = (page: Page) =>
-  panel(page).getByRole('textbox', { name: 'Amount' })
+  panel(page).getByRole('textbox', { name: 'Amount', exact: true })
 
 async function openWhatIf(page: Page) {
   await page.getByRole('tab', { name: 'What-if' }).click()

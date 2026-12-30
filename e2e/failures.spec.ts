@@ -81,7 +81,9 @@ test('without prices the plan still shows, and Trades gives no advice', async ({
     page.getByRole('region', { name: 'Chance of a profit' }),
   ).toBeVisible()
   await expect(page.getByText(/^Buy at .* or less on /)).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Costs' })).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Costs', exact: true }),
+  ).toBeVisible()
 
   await page.goto('trades')
   await expect(heading(page, 'Trades')).toBeVisible()

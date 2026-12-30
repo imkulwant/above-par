@@ -4,6 +4,9 @@ import { heading, openApp } from './helpers.ts'
 // The example companies of Task 7.7. From 1024 px the list stays beside the
 // stock, so checks stay in the panel.
 
+// A service worker would fetch the company file past the route below.
+test.use({ serviceWorkers: 'block' })
+
 const SENTENCE =
   'This describes the company. It does not predict the next few weeks.'
 const GRADE = /^(Price|Growth|Profitability|Health|Overall): [A-E]$/

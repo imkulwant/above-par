@@ -80,6 +80,10 @@ test('a starred stock is kept, with its chance, par and change', async ({
   await page
     .getByRole('button', { name: 'Remove Beta Textiles from the watchlist' })
     .click()
+  // The star changes once the removal is stored.
+  await expect(
+    page.getByRole('button', { name: 'Add Beta Textiles to the watchlist' }),
+  ).toBeVisible()
   await page.goto('watchlist')
   await expect(watchlist(page).getByRole('link')).toHaveCount(1)
 })
