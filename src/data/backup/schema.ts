@@ -1,5 +1,13 @@
 import { z } from 'zod'
-import { CostSettingsSchema, type Setting } from '../../domain/types'
+import {
+  CostSettingsSchema,
+  HoldingSchema,
+  TradeSchema,
+  type Holding,
+  type Setting,
+  type Trade,
+  type WatchItem,
+} from '../../domain/types'
 
 // The Content-Security-Policy forbids generated code, which Zod otherwise uses
 // to speed up parsing.
@@ -53,18 +61,30 @@ const setting = z.discriminatedUnion('key', [
   ),
 ])
 
+const watched = z.strictObject({
+  symbol: z.string().min(1).max(30),
+  updatedAt: epochMs,
+})
+
+// Version 1 gained trades, holdings and the watchlist before any file with
+// them existed, so the version stays 1.
 export const backupSchema = z.strictObject({
   format: z.literal(BACKUP_FORMAT),
   schemaVersion: z.literal(BACKUP_SCHEMA_VERSION),
   exportedAt: epochMs,
   appVersion: z.string().min(1).max(50),
   data: z.strictObject({
+    trades: z.array(TradeSchema),
+    holdings: z.array(HoldingSchema),
+    watchlist: z.array(watched),
     settings: z.array(setting),
   }),
 })
 
-// Phase 6 adds trades, holdings and watchlist.
 export interface BackupData {
+  trades: Trade[]
+  holdings: Holding[]
+  watchlist: WatchItem[]
   settings: Setting[]
 }
 
@@ -97,6 +117,9 @@ export function parseBackup(
   text: string,
   now: number = Date.now(),
 ): ParseResult {
+  // Each character is at least one byte.
+  if (text.length > MAX_BACKUP_BYTES)
+    return { ok: false, error: 'This file is too large to be a backup.' }
   let json: unknown
   try {
     json = JSON.parse(text)
@@ -115,20 +138,30 @@ export function parseBackup(
     }
   }
   const backup = parsed.data as Backup
+  const { trades, holdings, watchlist, settings } = backup.data
   // A time in the future would show as a wrong date, hide the backup reminder
   // or win every later merge.
   const times = [
     backup.exportedAt,
-    ...backup.data.settings.flatMap((s) =>
+    ...settings.flatMap((s) =>
       s.key === 'lastBackupAt' && s.value !== null
         ? [s.updatedAt, s.value as number]
         : [s.updatedAt],
     ),
+    ...trades.flatMap((t) => [t.createdAt, t.updatedAt, t.exitsSetAt ?? 0]),
+    ...holdings.map((h) => h.updatedAt),
+    ...watchlist.map((w) => w.updatedAt),
   ]
   if (times.some((t) => t > latestAllowed(now)))
     return { ok: false, error: 'The backup has dates in the future.' }
-  const keys = backup.data.settings.map((s) => s.key)
-  if (new Set(keys).size !== keys.length)
+  const repeats = (keys: string[]) => new Set(keys).size !== keys.length
+  if (repeats(settings.map((s) => s.key)))
     return { ok: false, error: 'The backup repeats a setting.' }
+  if (
+    repeats(trades.map((t) => t.id)) ||
+    repeats(holdings.map((h) => h.id)) ||
+    repeats(watchlist.map((w) => w.symbol))
+  )
+    return { ok: false, error: 'The backup repeats a record.' }
   return { ok: true, backup }
 }

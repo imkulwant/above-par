@@ -382,7 +382,7 @@ export function oldestChangeSince(at: number | null): Promise<number | null>   /
 export function backupOverdue(s: { oldestUnsavedAt: number | null; now: number }): boolean    // after 14 days
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   - A backup of a full database, restored into an empty one, gives equal tables.
   - The text of a backup contains neither `"keys"` nor the word `passphrase`, and after `replaceWithBackup` the row in `keys` is still there.
   - Merge keeps the newer copy, in both directions. A merge never takes `lastBackupAt` from the file. A replace does.
@@ -393,10 +393,10 @@ export function backupOverdue(s: { oldestUnsavedAt: number | null; now: number }
 kind,status,symbol,name,signal_date,entry_date,hold_sessions,shares,limit,stop,target,bought_at,bought_on,sold_at,sold_on,reason,costs_inr,profit_inr,result_r,sek_per_inr_bought,sek_per_inr_sold,profit_sek,notes
 ```
 
-- [ ] **Step 2: Run** `npx vitest run src/data/backup src/domain/csv.test.ts src/domain/backupReminder.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Write in one transaction. The CSV uses commas, a decimal point, CRLF, a UTF-8 byte order mark, and quotes around fields with a comma, quote or line break. Text starting with `=`, `+`, `-` or `@` gets a `'` in front. Result columns stay empty until a trade is closed.
-- [ ] **Step 4: Run again.** Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-6): save and read backups`
+- [x] **Step 2: Run** `npx vitest run src/data/backup src/domain/csv.test.ts src/domain/backupReminder.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** Write in one transaction. The CSV uses commas, a decimal point, CRLF, a UTF-8 byte order mark, and quotes around fields with a comma, quote or line break. Text starting with `=`, `+`, `-` or `@` gets a `'` in front. Result columns stay empty until a trade is closed.
+- [x] **Step 4: Run again.** Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-6): save and read backups`
 
 ---
 

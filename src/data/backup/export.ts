@@ -11,12 +11,21 @@ export async function buildBackup(
   appVersion: string,
   now: number = Date.now(),
 ): Promise<Backup> {
-  const data = await db.transaction('r', [db.settings], async () => ({
-    settings: [
-      ...(await db.settings.toArray()).filter((s) => s.key !== 'lastBackupAt'),
-      { key: 'lastBackupAt', value: now, updatedAt: now },
-    ],
-  }))
+  const data = await db.transaction(
+    'r',
+    [db.trades, db.holdings, db.watchlist, db.settings],
+    async () => ({
+      trades: await db.trades.toArray(),
+      holdings: await db.holdings.toArray(),
+      watchlist: await db.watchlist.toArray(),
+      settings: [
+        ...(await db.settings.toArray()).filter(
+          (s) => s.key !== 'lastBackupAt',
+        ),
+        { key: 'lastBackupAt', value: now, updatedAt: now },
+      ],
+    }),
+  )
   return {
     format: BACKUP_FORMAT,
     schemaVersion: BACKUP_SCHEMA_VERSION,
@@ -32,4 +41,9 @@ export const serializeBackup = (backup: Backup): string =>
 /** `above-par-2026-12-26.json`, dated on the device's clock. */
 export function backupFileName(now: number = Date.now()): string {
   return `above-par-${toLocalDate(now)}.json`
+}
+
+/** `above-par-trades-2026-12-26.csv`, dated on the device's clock. */
+export function tradesFileName(now: number = Date.now()): string {
+  return `above-par-trades-${toLocalDate(now)}.csv`
 }

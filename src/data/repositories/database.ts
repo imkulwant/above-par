@@ -16,3 +16,23 @@ export async function hasUserData(): Promise<boolean> {
   }
   return getSetting('onboarded')
 }
+
+/**
+ * The earliest change after `at` in trades, holdings and the watchlist, or
+ * null when nothing changed since. With `at` null, every record counts.
+ */
+export async function oldestChangeSince(
+  at: number | null,
+): Promise<number | null> {
+  let oldest: number | null = null
+  for (const table of [db.trades, db.holdings, db.watchlist]) {
+    const rows: { updatedAt: number }[] = await table.toArray()
+    for (const { updatedAt } of rows)
+      if (
+        (at === null || updatedAt > at) &&
+        (oldest === null || updatedAt < oldest)
+      )
+        oldest = updatedAt
+  }
+  return oldest
+}
