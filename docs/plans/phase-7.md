@@ -188,7 +188,8 @@ def main(argv: Sequence[str]) -> int            # --raw <folder> [--force] [--sh
 ```
 
   `continue-on-error` is deliberate: a missing weekly file must never stop the nightly list. Raise the job's `timeout-minutes` to 45. Every weekly file stays in the history of the `data` branch, so do not squash or force-push that branch.
-- [ ] **Step 5: Check for real, on the Mac:** `PYTHONPATH=engine python3 -m swing.companies --raw .data-raw --force && npm run check:data -- .data-raw`. Expected: about 490 rows, exit 0, and the contract accepts the file.
+- [x] **Step 5: Check for real, on the Mac:** `PYTHONPATH=engine python3 -m swing.companies --raw .data-raw --force && npm run check:data -- .data-raw`. Expected: about 490 rows, exit 0, and the contract accepts the file.
+  Checked on GitHub instead, on 2026-12-30: with no companies file yet, the run was due. It logged "488 read, 0 kept, 0 not in financials.csv", exited 0, and `check:data` passed all 4 files.
 - [x] **Step 6: Commit** `feat(phase-7): refresh company figures every Friday`
 
 ---

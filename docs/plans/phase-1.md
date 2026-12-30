@@ -429,10 +429,11 @@ git push
 
 - [x] **Step 3: Start the first run** once Kul agrees: `gh workflow run nightly.yml && sleep 5 && gh run watch "$(gh run list --workflow nightly.yml --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status`. Expected: success, and `gh api "repos/imkulwant/above-par/contents/manifest.json?ref=data" --jq .name` prints `manifest.json`.
 - [x] **Step 4: [HUMAN] Unlock both devices,** and open More → Data.
-- [ ] **Step 5: Watch three sessions in a row.** On one of them, also start a run at about 16:45 Indian time, to see whether prices still change before 17:17. Read the logs with `gh run view <id> --log`.
-- [ ] **Step 6: Record the outcome in `docs/DECISIONS.md`:** for each source, whether it answered GitHub, when the day's price was there, and whether it changed later. If only the NSE refuses, publishing goes on without the check, and "not checked" is normal. If Yahoo refuses on all three days, do Task 1.9.
+- [x] **Step 5: Watch three sessions in a row.** On one of them, also start a run at about 16:45 Indian time, to see whether prices still change before 17:17. Read the logs with `gh run view <id> --log`.
+  Done for 28, 29 and 30 Dec 2026, with the extra run at 16:42 on 30 Dec. The log has only a summary line, so whether prices changed was measured from the Mac, at 16:43 and 17:14.
+- [x] **Step 6: Record the outcome in `docs/DECISIONS.md`:** for each source, whether it answered GitHub, when the day's price was there, and whether it changed later. If only the NSE refuses, publishing goes on without the check, and "not checked" is normal. If Yahoo refuses on all three days, do Task 1.9.
 - [x] **Step 7: Add "Change the passphrase" to `README.md`:** on the Mac, check out `data` into `.publish/`, run `unseal` with the old passphrase and `seal --new-passphrase` with the new one, push, then change the secret at once. Read each passphrase with `read -rs ABOVE_PAR_PASSPHRASE && export ABOVE_PAR_PASSPHRASE`, and never type one into a command, because the shell keeps its history.
-- [ ] **Step 8: Commit** `docs(phase-1): record how the sources behave`
+- [x] **Step 8: Commit** `docs(phase-1): record how the sources behave`
 
 ---
 
