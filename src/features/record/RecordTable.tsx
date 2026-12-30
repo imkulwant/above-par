@@ -65,44 +65,49 @@ function MonthTable({ months }: { months: RecordLine[] }) {
       <h3 id={id} className="text-sm text-muted">
         By month
       </h3>
-      <table aria-labelledby={id} className="w-full border-collapse">
-        <thead className="sr-only">
-          <tr>
-            <th scope="col">Month of the signal</th>
-            <th scope="col">Closed trades</th>
-            <th scope="col">Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          {months.map((line) => (
-            <tr
-              key={line.month}
-              className="border-t border-border first:border-t-0"
-            >
-              <th
-                scope="row"
-                className="py-2 pr-3 text-left align-top font-normal"
-              >
-                {formatMonth(line.month!)}
-              </th>
-              <td className="py-2 pr-3 align-top tabular-nums">
-                {trades(line.closed)}
-              </td>
-              <td className="py-2 text-right align-top tabular-nums">
-                {line.enough ? (
-                  <>
-                    Made a profit {formatPercent(line.actual)}, predicted{' '}
-                    {formatPercent(line.predicted)}, par{' '}
-                    {formatPercent(line.par)}, average {formatR(line.averageR)}
-                  </>
-                ) : (
-                  <span className="text-muted">Too few to say</span>
-                )}
-              </td>
+      {/* With large text the table is wider than a phone. It scrolls on its
+          own then, and the screen does not. */}
+      <div className="overflow-x-auto">
+        <table aria-labelledby={id} className="w-full border-collapse">
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">Month of the signal</th>
+              <th scope="col">Closed trades</th>
+              <th scope="col">Result</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {months.map((line) => (
+              <tr
+                key={line.month}
+                className="border-t border-border first:border-t-0"
+              >
+                <th
+                  scope="row"
+                  className="py-2 pr-3 text-left align-top font-normal"
+                >
+                  {formatMonth(line.month!)}
+                </th>
+                <td className="py-2 pr-3 align-top tabular-nums">
+                  {trades(line.closed)}
+                </td>
+                <td className="py-2 text-right align-top tabular-nums">
+                  {line.enough ? (
+                    <>
+                      Made a profit {formatPercent(line.actual)}, predicted{' '}
+                      {formatPercent(line.predicted)}, par{' '}
+                      {formatPercent(line.par)}, average{' '}
+                      {formatR(line.averageR)}
+                    </>
+                  ) : (
+                    <span className="text-muted">Too few to say</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   )
 }

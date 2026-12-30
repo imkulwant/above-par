@@ -44,7 +44,8 @@ function Tabs({
   }
 
   return (
-    <div role="tablist" className="flex gap-1 border-b border-border">
+    // With large text the four tabs wrap rather than widen the screen.
+    <div role="tablist" className="flex flex-wrap gap-1 border-b border-border">
       {TABS.map((tab, at) => {
         const open = tab.id === value
         return (
