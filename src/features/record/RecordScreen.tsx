@@ -83,7 +83,9 @@ export function RecordScreen() {
           />
           <LoadNotice loaded={loaded} />
           {view && loaded.files.length > 0 && (
-            <div className="grid items-start gap-4 lg:grid-cols-2">
+            // grid-cols-1 caps the column at the screen's width, so the
+            // table by month scrolls on its own with large text.
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               <RecordTable view={view} />
               <AgainstCard view={view} />
             </div>
