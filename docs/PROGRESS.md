@@ -45,6 +45,18 @@
     - Task 7.11: the 15 companies against their annual reports. Step 1, the table from `--show`, also needs a real `.data-raw/latest.json`.
     - The phase checks: a Friday run that published `companies` and a later run that logged "not due", and Company, News and Portfolio opened on the iPhone and the Mac.
 
+- Phase 8: Tasks 8.1 to 8.5 built and committed on 2026-12-30. `npm run verify` passes: 321 Vitest tests, 211 engine tests, bundle 175.1 KB of 250 KB. `APP_VERSION` is `1.0.0-rc.1`.
+  - App: the track record sums (`src/domain/trackRecord.ts`), the Track record screen with the backtest apart, the error screen inside the frame so the other screens still open, and the README.
+  - Trades now reads every stored trade and checks it. Before, a damaged trade was left out of the list without a word, because the index on the entry date skips it. Today, Portfolio and the sheets still use the plain list.
+  - The Trades message without prices is now "Prices could not be loaded, so there is no advice now." The switch on the lock screen no longer slides with motion reduced.
+  - Example data: `npm run make-example` writes `record-2026-12` and `record-2027-01`: the 30 closed plans of Task 8.1 over 25 signal days, one plan of each other status, and one closed plan of 1 week.
+  - Not run yet (`docs/DECISIONS.md`, row 13): `e2e/record.spec.ts`, `failures.spec.ts`, `keyboard.spec.ts`, the new tests in `a11y.spec.ts`, and the whole `npm run test:e2e`. Task 8.3 Step 2 and Task 8.4 Step 4 say "fix what fails": only what could be seen in the code is fixed. Expect the checks at 200% text to find tables and the holding-time switch too wide at 390 px.
+  - Nightly runs, checked with `gh run list --workflow nightly.yml` and the logs: 2026-12-28 and 2026-12-29 were published by the schedule, without help, with the code of Phase 6. Each logged "scanned 496, published 488, failed 8 (price_break 1, too_new 7)". Neither log has a stock, a chance or a plan. The code of Phases 7 and 8 runs from the session of 2026-12-30 on.
+  - Still open for Kul:
+    - The `price_break` in both runs: one stock is paused until its break is in `engine/data/breaks.json` (README, "Classify a price break").
+    - Task 8.6: two weeks of paper trades on both devices, the run of each weekday noted here, three closed trades compared by hand, and the decision on 1.0. The app stays `1.0.0-rc.1` until a clear yes.
+    - The phase checks: ten sessions in a row without help, and the three comparisons.
+
 ## Known issues and open items
 
 - `npm audit` reports 4 moderate advisories in `glob` and `minimatch`, reached only through `vite-plugin-pwa` and `workbox-build` at build time. The only fix offered is a breaking downgrade of `vite-plugin-pwa`, so it waits for an upstream release.
