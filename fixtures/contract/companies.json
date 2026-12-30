@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-21",
+  "asOf": "2027-01-08",
   "rows": [
     {
       "symbol": "ALFA",
@@ -9,270 +9,893 @@
       "reportedIn": "INR",
       "figures": {
         "marketValue": {
-          "value": 1.5,
+          "value": 887312335000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "shares": {
-          "value": 3.0,
+          "value": 887312335,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "revenue": {
-          "value": 4.5,
-          "periodEnd": "2026-09-30",
+          "value": 873050000000,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "netIncome": {
-          "value": 6.0,
+          "value": 70320000000,
           "periodEnd": "2026-09-30",
           "period": "fourQuarters"
         },
         "eps": {
-          "value": 7.5,
-          "periodEnd": "2026-09-30",
-          "period": "year"
-        },
-        "freeCashFlow": {
-          "value": 9.0,
+          "value": 79.25,
           "periodEnd": "2026-09-30",
           "period": "fourQuarters"
         },
+        "freeCashFlow": {
+          "value": 46880000000,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
         "revenueGrowth1y": {
-          "value": 10.5,
-          "periodEnd": "2026-09-30",
+          "value": 0.4479,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "revenueGrowth3y": {
-          "value": 12.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.2924,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "netIncomeGrowth1y": {
-          "value": 13.5,
-          "periodEnd": "2026-09-30",
+          "value": 0.5202,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "netIncomeGrowth3y": {
-          "value": 15.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.16,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "equityGrowth1y": {
-          "value": 16.5,
-          "periodEnd": "2026-09-30",
+          "value": 0.3509,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "grossMargin": {
-          "value": 18.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.194,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "operatingMargin": {
-          "value": 19.5,
-          "periodEnd": "2026-09-30",
+          "value": 0.0865,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "netMargin": {
-          "value": 21.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.0581,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "returnOnEquity": {
-          "value": 22.5,
-          "periodEnd": "2026-09-30",
+          "value": 0.3231,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "returnOnAssets": {
-          "value": 24.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.0838,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "debt": {
-          "value": 25.5,
+          "value": 399160000000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "equity": {
-          "value": 27.0,
+          "value": 182630000000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "debtToEquity": {
-          "value": 28.5,
+          "value": 2.1856,
           "periodEnd": "2026-09-30",
-          "period": "year"
+          "period": "date"
         },
         "cashFlowToDebt": {
-          "value": 30.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
-        },
-        "equityToAssets": {
-          "value": 31.5,
-          "periodEnd": "2026-09-30",
+          "value": 0.14,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
+        "equityToAssets": {
+          "value": 0.2543,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
         "priceToEarnings": {
-          "value": 33.0,
+          "value": 12.6181,
           "periodEnd": "2026-09-30",
           "period": "fourQuarters"
         },
         "priceToSales": {
-          "value": 34.5,
-          "periodEnd": "2026-09-30",
+          "value": 1.0163,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "priceToFreeCashFlow": {
-          "value": 36.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 18.9273,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "priceToBook": {
-          "value": 37.5,
+          "value": 4.8585,
           "periodEnd": "2026-09-30",
-          "period": "year"
+          "period": "date"
         }
       },
       "grades": {
-        "price": "C",
-        "growth": "B",
-        "profitability": "A",
-        "health": "B",
+        "price": "B",
+        "growth": "A",
+        "profitability": "B",
+        "health": "D",
         "overall": "B"
       }
     },
     {
       "symbol": "BETA",
       "exchange": "NSE",
-      "group": "Fast Moving Consumer Goods",
+      "group": "Consumer goods",
       "kind": "company",
-      "reportedIn": "USD",
+      "reportedIn": "INR",
       "figures": {
         "marketValue": {
-          "value": 1.2,
+          "value": 20000000000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "shares": {
-          "value": 2.4,
+          "value": 50000000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "revenue": {
-          "value": 3.6,
-          "periodEnd": "2026-09-30",
+          "value": 12000000000,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "netIncome": {
-          "value": 4.8,
+          "value": -850000000,
           "periodEnd": "2026-09-30",
           "period": "fourQuarters"
         },
         "eps": {
-          "value": 6.0,
+          "value": -17,
           "periodEnd": "2026-09-30",
-          "period": "year"
+          "period": "fourQuarters"
         },
         "freeCashFlow": {
-          "missing": "notAvailable"
+          "value": -300000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
         },
         "revenueGrowth1y": {
-          "value": 8.4,
-          "periodEnd": "2026-09-30",
+          "value": -0.042,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "revenueGrowth3y": {
-          "value": 9.6,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
-        },
-        "netIncomeGrowth1y": {
-          "value": 10.8,
-          "periodEnd": "2026-09-30",
+          "value": 0.018,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
+        "netIncomeGrowth1y": {
+          "missing": "notAvailable"
+        },
         "netIncomeGrowth3y": {
-          "value": 12.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "missing": "noProfit"
         },
         "equityGrowth1y": {
-          "value": 13.2,
-          "periodEnd": "2026-09-30",
+          "value": -0.06,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "grossMargin": {
-          "value": 14.4,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.21,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "operatingMargin": {
-          "value": 15.6,
-          "periodEnd": "2026-09-30",
+          "value": -0.035,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "netMargin": {
-          "value": 16.8,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": -0.071,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "returnOnEquity": {
-          "missing": "negativeEquity"
+          "value": -0.12,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "returnOnAssets": {
-          "value": 19.2,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": -0.05,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "debt": {
-          "value": 20.4,
+          "value": 4500000000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "equity": {
-          "value": 21.6,
+          "value": 7000000000,
           "periodEnd": "2026-09-30",
           "period": "date"
         },
         "debtToEquity": {
-          "value": 22.8,
+          "value": 0.6429,
           "periodEnd": "2026-09-30",
-          "period": "year"
+          "period": "date"
         },
         "cashFlowToDebt": {
-          "value": 24.0,
-          "periodEnd": "2026-09-30",
-          "period": "fourQuarters"
+          "value": 0.031,
+          "periodEnd": "2026-03-31",
+          "period": "year"
         },
         "equityToAssets": {
-          "value": 25.2,
+          "value": 0.41,
           "periodEnd": "2026-09-30",
-          "period": "year"
+          "period": "date"
         },
         "priceToEarnings": {
           "missing": "noProfit"
         },
         "priceToSales": {
-          "value": 27.6,
-          "periodEnd": "2026-09-30",
+          "value": 1.6667,
+          "periodEnd": "2026-03-31",
           "period": "year"
         },
         "priceToFreeCashFlow": {
-          "value": 28.8,
+          "missing": "notAvailable"
+        },
+        "priceToBook": {
+          "value": 2.8571,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        }
+      },
+      "grades": {
+        "price": "C",
+        "growth": "E",
+        "profitability": "E",
+        "health": "C",
+        "overall": "D"
+      }
+    },
+    {
+      "symbol": "GAMMA",
+      "exchange": "NSE",
+      "group": "Power",
+      "kind": "company",
+      "reportedIn": "INR",
+      "figures": {
+        "marketValue": {
+          "value": 80000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "shares": {
+          "value": 200000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "revenue": {
+          "value": 65000000000,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncome": {
+          "value": 1200000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "eps": {
+          "value": 6,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "freeCashFlow": {
+          "value": 2100000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "revenueGrowth1y": {
+          "value": 0.08,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "revenueGrowth3y": {
+          "value": 0.061,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth1y": {
+          "value": 0.35,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth3y": {
+          "missing": "notAvailable"
+        },
+        "equityGrowth1y": {
+          "missing": "notAvailable"
+        },
+        "grossMargin": {
+          "value": 0.28,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "operatingMargin": {
+          "value": 0.11,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netMargin": {
+          "value": 0.018,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnEquity": {
+          "missing": "negativeEquity"
+        },
+        "returnOnAssets": {
+          "value": 0.012,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "debt": {
+          "value": 95000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "equity": {
+          "value": -2000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "debtToEquity": {
+          "missing": "negativeEquity"
+        },
+        "cashFlowToDebt": {
+          "value": 0.09,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "equityToAssets": {
+          "value": -0.02,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "priceToEarnings": {
+          "value": 66.6667,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToSales": {
+          "value": 1.2308,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "priceToFreeCashFlow": {
+          "value": 38.0952,
           "periodEnd": "2026-09-30",
           "period": "fourQuarters"
         },
         "priceToBook": {
-          "value": 30.0,
-          "periodEnd": "2026-09-30",
-          "period": "year"
+          "missing": "negativeEquity"
         }
       },
       "grades": {
-        "growth": "D",
-        "health": "E"
+        "price": "D",
+        "growth": "B",
+        "profitability": "D",
+        "health": "E",
+        "overall": "D"
       }
+    },
+    {
+      "symbol": "DELTA",
+      "exchange": "NSE",
+      "group": "Lenders",
+      "kind": "lender",
+      "reportedIn": "INR",
+      "figures": {
+        "marketValue": {
+          "value": 600000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "shares": {
+          "value": 1500000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "revenue": {
+          "value": 310000000000,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncome": {
+          "value": 68000000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "eps": {
+          "value": 45.33,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "freeCashFlow": {
+          "missing": "notAvailable"
+        },
+        "revenueGrowth1y": {
+          "value": 0.14,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "revenueGrowth3y": {
+          "value": 0.17,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth1y": {
+          "value": 0.19,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth3y": {
+          "value": 0.22,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "equityGrowth1y": {
+          "value": 0.15,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "grossMargin": {
+          "missing": "notAvailable"
+        },
+        "operatingMargin": {
+          "value": 0.29,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netMargin": {
+          "value": 0.22,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnEquity": {
+          "value": 0.152,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnAssets": {
+          "value": 0.0171,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "debt": {
+          "value": 520000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "equity": {
+          "value": 450000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "debtToEquity": {
+          "value": 1.1556,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "cashFlowToDebt": {
+          "missing": "notAvailable"
+        },
+        "equityToAssets": {
+          "value": 0.1124,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "priceToEarnings": {
+          "value": 8.8235,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToSales": {
+          "value": 1.9355,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "priceToFreeCashFlow": {
+          "missing": "notAvailable"
+        },
+        "priceToBook": {
+          "value": 1.3333,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        }
+      },
+      "grades": {
+        "price": "A",
+        "growth": "B",
+        "profitability": "B",
+        "health": "C",
+        "overall": "B"
+      }
+    },
+    {
+      "symbol": "EPSILON",
+      "exchange": "NSE",
+      "group": "Financial companies",
+      "kind": "insurer",
+      "reportedIn": "INR",
+      "figures": {
+        "marketValue": {
+          "value": 400000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "shares": {
+          "value": 1000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "revenue": {
+          "value": 820000000000,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncome": {
+          "value": 18000000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "eps": {
+          "value": 18,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "freeCashFlow": {
+          "value": 45000000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "revenueGrowth1y": {
+          "value": 0.09,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "revenueGrowth3y": {
+          "value": 0.12,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth1y": {
+          "value": 0.11,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth3y": {
+          "value": 0.08,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "equityGrowth1y": {
+          "value": 0.13,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "grossMargin": {
+          "missing": "notAvailable"
+        },
+        "operatingMargin": {
+          "missing": "notAvailable"
+        },
+        "netMargin": {
+          "value": 0.022,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnEquity": {
+          "value": 0.142,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnAssets": {
+          "value": 0.0061,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "debt": {
+          "missing": "notAvailable"
+        },
+        "equity": {
+          "value": 130000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "debtToEquity": {
+          "missing": "notAvailable"
+        },
+        "cashFlowToDebt": {
+          "missing": "notAvailable"
+        },
+        "equityToAssets": {
+          "value": 0.044,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "priceToEarnings": {
+          "value": 22.2222,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToSales": {
+          "value": 0.4878,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "priceToFreeCashFlow": {
+          "value": 8.8889,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToBook": {
+          "value": 3.0769,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        }
+      },
+      "grades": {
+        "price": "C",
+        "growth": "B",
+        "profitability": "C",
+        "overall": "C"
+      }
+    },
+    {
+      "symbol": "ZETA",
+      "exchange": "NSE",
+      "group": "Automobile and Auto Components",
+      "kind": "company",
+      "reportedIn": "USD",
+      "figures": {
+        "marketValue": {
+          "value": 1200000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "shares": {
+          "value": 3000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "revenue": {
+          "value": 1891055583000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "netIncome": {
+          "value": 306680247000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "eps": {
+          "value": 102.23,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "freeCashFlow": {
+          "value": 250000000000,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "revenueGrowth1y": {
+          "value": 0.0457,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "revenueGrowth3y": {
+          "value": 0.0344,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth1y": {
+          "value": 0.031,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netIncomeGrowth3y": {
+          "value": 0.045,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "equityGrowth1y": {
+          "value": 0.05,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "grossMargin": {
+          "value": 0.31,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "operatingMargin": {
+          "value": 0.2028,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "netMargin": {
+          "value": 0.163,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnEquity": {
+          "value": 0.29,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "returnOnAssets": {
+          "value": 0.18,
+          "periodEnd": "2026-03-31",
+          "period": "year"
+        },
+        "debt": {
+          "value": 85000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "equity": {
+          "value": 1050000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "debtToEquity": {
+          "value": 0.081,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "cashFlowToDebt": {
+          "value": 3.9,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "equityToAssets": {
+          "value": 0.63,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "priceToEarnings": {
+          "value": 3.9129,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToSales": {
+          "value": 0.6346,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToFreeCashFlow": {
+          "value": 4.8,
+          "periodEnd": "2026-09-30",
+          "period": "fourQuarters"
+        },
+        "priceToBook": {
+          "value": 1.1429,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        }
+      },
+      "grades": {
+        "price": "A",
+        "growth": "C",
+        "profitability": "A",
+        "health": "A",
+        "overall": "A"
+      }
+    },
+    {
+      "symbol": "ETA",
+      "exchange": "NSE",
+      "group": "Healthcare",
+      "kind": "company",
+      "reportedIn": "INR",
+      "figures": {
+        "marketValue": {
+          "value": 16000000000,
+          "periodEnd": "2026-09-30",
+          "period": "date"
+        },
+        "shares": {
+          "missing": "notAvailable"
+        },
+        "revenue": {
+          "missing": "notAvailable"
+        },
+        "netIncome": {
+          "missing": "notAvailable"
+        },
+        "eps": {
+          "missing": "notAvailable"
+        },
+        "freeCashFlow": {
+          "missing": "notAvailable"
+        },
+        "revenueGrowth1y": {
+          "missing": "notAvailable"
+        },
+        "revenueGrowth3y": {
+          "missing": "notAvailable"
+        },
+        "netIncomeGrowth1y": {
+          "missing": "notAvailable"
+        },
+        "netIncomeGrowth3y": {
+          "missing": "notAvailable"
+        },
+        "equityGrowth1y": {
+          "missing": "notAvailable"
+        },
+        "grossMargin": {
+          "missing": "notAvailable"
+        },
+        "operatingMargin": {
+          "missing": "notAvailable"
+        },
+        "netMargin": {
+          "missing": "notAvailable"
+        },
+        "returnOnEquity": {
+          "missing": "notAvailable"
+        },
+        "returnOnAssets": {
+          "missing": "notAvailable"
+        },
+        "debt": {
+          "missing": "notAvailable"
+        },
+        "equity": {
+          "missing": "notAvailable"
+        },
+        "debtToEquity": {
+          "missing": "notAvailable"
+        },
+        "cashFlowToDebt": {
+          "missing": "notAvailable"
+        },
+        "equityToAssets": {
+          "missing": "notAvailable"
+        },
+        "priceToEarnings": {
+          "missing": "notAvailable"
+        },
+        "priceToSales": {
+          "missing": "notAvailable"
+        },
+        "priceToFreeCashFlow": {
+          "missing": "notAvailable"
+        },
+        "priceToBook": {
+          "missing": "notAvailable"
+        }
+      },
+      "grades": {}
     }
   ]
 }

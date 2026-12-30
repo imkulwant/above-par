@@ -236,11 +236,11 @@ export function companyGroups(row: CompanyRow): FigureGroup[]
 export function upcomingResults(rows: LatestRow[], symbols: readonly string[], today: string): { symbol: string; name: string; resultsOn: string }[]
 ```
 
-- [ ] **Step 1: Write the failing tests.** Periods read "Four quarters to 30 Sep 2026", "Year to 31 Mar 2026" and "On 30 Sep 2026". Missing figures read "Not available", "No profit" and "Negative equity", with `period` null. 0.0865 reads "8.7%", 2.1856 as a ratio "2.19". `upcomingResults` sorts by date, drops past dates and symbols not asked for, and names each symbol once. Every `FigureKey` is in exactly one group, with return on equity and on assets under Margins.
-- [ ] **Step 2: Run** `npx vitest run src/domain/companyView.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement,** and add to the example: `ALFA` complete, with revenue 873,050,000,000 for the year to `2026-03-31`, five grades with `price` B, and two headlines, `BETA` with a loss, `GAMMA` with negative equity, `DELTA` a lender, `EPSILON` an insurer without `health`, `ZETA` reporting in USD, `ETA` with only market value and no grades. `THETA` has no row.
-- [ ] **Step 4: Run** `npm run make-example && npm run check:data -- fixtures/contract && npx vitest run`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(phase-7): describe company figures in words`
+- [x] **Step 1: Write the failing tests.** Periods read "Four quarters to 30 Sep 2026", "Year to 31 Mar 2026" and "On 30 Sep 2026". Missing figures read "Not available", "No profit" and "Negative equity", with `period` null. 0.0865 reads "8.7%", 2.1856 as a ratio "2.19". `upcomingResults` sorts by date, drops past dates and symbols not asked for, and names each symbol once. Every `FigureKey` is in exactly one group, with return on equity and on assets under Margins.
+- [x] **Step 2: Run** `npx vitest run src/domain/companyView.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement,** and add to the example: `ALFA` complete, with revenue 873,050,000,000 for the year to `2026-03-31`, five grades with `price` B, and two headlines, `BETA` with a loss, `GAMMA` with negative equity, `DELTA` a lender, `EPSILON` an insurer without `health`, `ZETA` reporting in USD, `ETA` with only market value and no grades. `THETA` has no row.
+- [x] **Step 4: Run** `npm run make-example && npm run check:data -- fixtures/contract && npx vitest run`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(phase-7): describe company figures in words`
 
 ### Task 7.8: Company tab
 

@@ -663,7 +663,21 @@
           "se": 0.006
         }
       },
-      "resultsOn": "2027-01-13"
+      "resultsOn": "2027-01-13",
+      "news": [
+        {
+          "title": "Alfa Industries wins a turbine order",
+          "url": "https://finance.yahoo.com/news/alfa-industries-wins-turbine-order.html",
+          "source": "finance.yahoo.com",
+          "publishedAt": "2027-01-11T06:30:00Z"
+        },
+        {
+          "title": "Alfa Industries & its board to consider results on 13 January",
+          "url": "https://www.example.com/markets/alfa-industries-board-meeting.html",
+          "source": "example.com",
+          "publishedAt": "2027-01-08T10:00:00Z"
+        }
+      ]
     },
     {
       "symbol": "BETA",
@@ -905,11 +919,11 @@
     },
     {
       "symbol": "DELTA",
-      "name": "Delta Chemicals",
+      "name": "Delta Bank",
       "kind": "stock",
       "exchange": "NSE",
       "currency": "INR",
-      "industry": "Chemicals",
+      "industry": "Financial Services",
       "close": 400,
       "atr": 10,
       "tick": 0.05,
@@ -1024,11 +1038,11 @@
     },
     {
       "symbol": "EPSILON",
-      "name": "Epsilon Foods",
+      "name": "Epsilon Insurance",
       "kind": "stock",
       "exchange": "NSE",
       "currency": "INR",
-      "industry": "Fast Moving Consumer Goods",
+      "industry": "Financial Services",
       "close": 400,
       "atr": 10,
       "tick": 0.05,

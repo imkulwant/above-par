@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatBytes,
+  formatCrore,
   formatDay,
   formatDayWithYear,
   formatMoney,
   formatNumber,
   formatPercent,
+  formatPercentage,
   formatR,
+  formatRatio,
   formatSignedMoney,
 } from './format.ts'
 
@@ -53,5 +56,33 @@ describe('formatSignedMoney', () => {
     expect(formatSignedMoney(4811.5)).toBe('+₹4,812')
     expect(formatSignedMoney(-4996)).toBe('−₹4,996')
     expect(formatSignedMoney(0.4)).toBe('₹0')
+  })
+})
+
+describe('company figures', () => {
+  it.each([
+    [873_050_000_000, '₹87,305 crore'],
+    [2_661_937_005_000, '₹266,194 crore'],
+    [-100_820_000_000, '−₹10,082 crore'],
+    [45_000_000, '₹4.50 crore'],
+    [0, '₹0 crore'],
+  ])('rupees in crore: %d is %s', (rupees, text) => {
+    expect(formatCrore(rupees)).toBe(text)
+  })
+  it.each([
+    [0.0865, '8.7%'],
+    [0.5202, '52.0%'],
+    [-0.0344, '−3.4%'],
+    [-0.0004, '0.0%'],
+  ])('a share or a change: %d is %s', (value, text) => {
+    expect(formatPercentage(value)).toBe(text)
+  })
+  it.each([
+    [2.1856, '2.19'],
+    [12.6181, '12.62'],
+    [-0.2263, '−0.23'],
+    [0, '0.00'],
+  ])('a ratio: %d is %s', (value, text) => {
+    expect(formatRatio(value)).toBe(text)
   })
 })

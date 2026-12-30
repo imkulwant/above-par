@@ -1,10 +1,16 @@
-// Writes the example data every screen test uses: fixtures/contract/latest.json
-// and prices.json, and the same four sessions later in fixtures/contract-later/,
-// for the trades. Prices and names are invented. Sessions follow the real NSE
-// calendar in engine/data/holidays.json.
+// Writes the example data every screen test uses: fixtures/contract/latest.json,
+// prices.json and companies.json, and the same four sessions later in
+// fixtures/contract-later/, for the trades. Prices and names are invented. The
+// figures of ALFA are those of a real company on Yahoo on 26 Dec 2026, under the
+// invented name. Sessions follow the real NSE calendar in engine/data/holidays.json.
 // Run as: node scripts/make-example.ts
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import {
+  FIGURE_KEYS,
+  type Figure,
+  type FigureKey,
+} from '../src/domain/contract.ts'
 
 const ROOT = new URL('../', import.meta.url)
 const SIGNAL = '2027-01-11'
@@ -91,8 +97,8 @@ const byHold = <T>(value: T) => Object.fromEntries(HOLDS.map((h) => [h, value]))
 const NAMES = [
   ['BETA', 'Beta Textiles'],
   ['GAMMA', 'Gamma Power'],
-  ['DELTA', 'Delta Chemicals'],
-  ['EPSILON', 'Epsilon Foods'],
+  ['DELTA', 'Delta Bank'],
+  ['EPSILON', 'Epsilon Insurance'],
   ['ZETA', 'Zeta Motors'],
   ['ETA', 'Eta Pharma'],
   ['THETA', 'Theta Cement'],
@@ -103,8 +109,8 @@ const NAMES = [
 const INDUSTRIES = [
   'Textiles',
   'Power',
-  'Chemicals',
-  'Fast Moving Consumer Goods',
+  'Financial Services',
+  'Financial Services',
   'Automobile and Auto Components',
   'Healthcare',
   'Construction Materials',
@@ -135,6 +141,20 @@ function rows() {
     odds: byHold(odds(0.355, 0.395, 0.125, 0.006)),
     prevOdds: byHold(odds(0.335, 0.415, 0.125, 0.006)),
     resultsOn: '2027-01-13',
+    news: [
+      {
+        title: 'Alfa Industries wins a turbine order',
+        url: 'https://finance.yahoo.com/news/alfa-industries-wins-turbine-order.html',
+        source: 'finance.yahoo.com',
+        publishedAt: '2027-01-11T06:30:00Z',
+      },
+      {
+        title: 'Alfa Industries & its board to consider results on 13 January',
+        url: 'https://www.example.com/markets/alfa-industries-board-meeting.html',
+        source: 'example.com',
+        publishedAt: '2027-01-08T10:00:00Z',
+      },
+    ],
   }
   const middle = NAMES.map(([symbol, name], k) => ({
     ...stock(symbol, name, INDUSTRIES[k]!),
@@ -188,6 +208,288 @@ function marketDates(signal: string) {
   }
 }
 
+const year = (value: number): Figure => ({
+  value,
+  periodEnd: '2026-03-31',
+  period: 'year',
+})
+const quarters = (value: number): Figure => ({
+  value,
+  periodEnd: '2026-09-30',
+  period: 'fourQuarters',
+})
+const onDate = (value: number): Figure => ({
+  value,
+  periodEnd: '2026-09-30',
+  period: 'date',
+})
+const NO_PROFIT: Figure = { missing: 'noProfit' }
+const NEGATIVE_EQUITY: Figure = { missing: 'negativeEquity' }
+
+/** A row of companies.json. Figures not given are "Not available". */
+function company(
+  symbol: string,
+  group: string,
+  kind: 'company' | 'lender' | 'insurer',
+  figures: Partial<Record<FigureKey, Figure>>,
+  grades: Partial<
+    Record<'price' | 'growth' | 'profitability' | 'health' | 'overall', string>
+  >,
+  reportedIn: 'INR' | 'USD' = 'INR',
+) {
+  return {
+    symbol,
+    exchange: 'NSE',
+    group,
+    kind,
+    reportedIn,
+    figures: Object.fromEntries(
+      FIGURE_KEYS.map((key) => [
+        key,
+        figures[key] ?? { missing: 'notAvailable' },
+      ]),
+    ),
+    grades,
+  }
+}
+
+/**
+ * One company for each case the Company tab handles: ALFA complete, BETA with a
+ * loss, GAMMA with negative equity, DELTA a lender, EPSILON an insurer without
+ * a health grade, ZETA reporting in dollars, ETA with only its market value.
+ * THETA has no row.
+ */
+function companies() {
+  return {
+    asOf: '2027-01-08',
+    rows: [
+      company(
+        'ALFA',
+        'Capital Goods',
+        'company',
+        {
+          marketValue: onDate(887_312_335_000),
+          shares: onDate(887_312_335),
+          revenue: year(873_050_000_000),
+          netIncome: quarters(70_320_000_000),
+          eps: quarters(79.25),
+          freeCashFlow: year(46_880_000_000),
+          revenueGrowth1y: year(0.4479),
+          revenueGrowth3y: year(0.2924),
+          netIncomeGrowth1y: year(0.5202),
+          netIncomeGrowth3y: year(0.16),
+          equityGrowth1y: year(0.3509),
+          grossMargin: year(0.194),
+          operatingMargin: year(0.0865),
+          netMargin: year(0.0581),
+          returnOnEquity: year(0.3231),
+          returnOnAssets: year(0.0838),
+          debt: onDate(399_160_000_000),
+          equity: onDate(182_630_000_000),
+          debtToEquity: onDate(2.1856),
+          cashFlowToDebt: year(0.14),
+          equityToAssets: onDate(0.2543),
+          priceToEarnings: quarters(12.6181),
+          priceToSales: year(1.0163),
+          priceToFreeCashFlow: year(18.9273),
+          priceToBook: onDate(4.8585),
+        },
+        {
+          price: 'B',
+          growth: 'A',
+          profitability: 'B',
+          health: 'D',
+          overall: 'B',
+        },
+      ),
+      company(
+        'BETA',
+        'Consumer goods',
+        'company',
+        {
+          marketValue: onDate(20_000_000_000),
+          shares: onDate(50_000_000),
+          revenue: year(12_000_000_000),
+          netIncome: quarters(-850_000_000),
+          eps: quarters(-17),
+          freeCashFlow: quarters(-300_000_000),
+          revenueGrowth1y: year(-0.042),
+          revenueGrowth3y: year(0.018),
+          netIncomeGrowth3y: NO_PROFIT,
+          equityGrowth1y: year(-0.06),
+          grossMargin: year(0.21),
+          operatingMargin: year(-0.035),
+          netMargin: year(-0.071),
+          returnOnEquity: year(-0.12),
+          returnOnAssets: year(-0.05),
+          debt: onDate(4_500_000_000),
+          equity: onDate(7_000_000_000),
+          debtToEquity: onDate(0.6429),
+          cashFlowToDebt: year(0.031),
+          equityToAssets: onDate(0.41),
+          priceToEarnings: NO_PROFIT,
+          priceToSales: year(1.6667),
+          priceToBook: onDate(2.8571),
+        },
+        {
+          price: 'C',
+          growth: 'E',
+          profitability: 'E',
+          health: 'C',
+          overall: 'D',
+        },
+      ),
+      company(
+        'GAMMA',
+        'Power',
+        'company',
+        {
+          marketValue: onDate(80_000_000_000),
+          shares: onDate(200_000_000),
+          revenue: year(65_000_000_000),
+          netIncome: quarters(1_200_000_000),
+          eps: quarters(6),
+          freeCashFlow: quarters(2_100_000_000),
+          revenueGrowth1y: year(0.08),
+          revenueGrowth3y: year(0.061),
+          netIncomeGrowth1y: year(0.35),
+          grossMargin: year(0.28),
+          operatingMargin: year(0.11),
+          netMargin: year(0.018),
+          returnOnEquity: NEGATIVE_EQUITY,
+          returnOnAssets: year(0.012),
+          debt: onDate(95_000_000_000),
+          equity: onDate(-2_000_000_000),
+          debtToEquity: NEGATIVE_EQUITY,
+          cashFlowToDebt: year(0.09),
+          equityToAssets: onDate(-0.02),
+          priceToEarnings: quarters(66.6667),
+          priceToSales: year(1.2308),
+          priceToFreeCashFlow: quarters(38.0952),
+          priceToBook: NEGATIVE_EQUITY,
+        },
+        {
+          price: 'D',
+          growth: 'B',
+          profitability: 'D',
+          health: 'E',
+          overall: 'D',
+        },
+      ),
+      company(
+        'DELTA',
+        'Lenders',
+        'lender',
+        {
+          marketValue: onDate(600_000_000_000),
+          shares: onDate(1_500_000_000),
+          revenue: year(310_000_000_000),
+          netIncome: quarters(68_000_000_000),
+          eps: quarters(45.33),
+          revenueGrowth1y: year(0.14),
+          revenueGrowth3y: year(0.17),
+          netIncomeGrowth1y: year(0.19),
+          netIncomeGrowth3y: year(0.22),
+          equityGrowth1y: year(0.15),
+          operatingMargin: year(0.29),
+          netMargin: year(0.22),
+          returnOnEquity: year(0.152),
+          returnOnAssets: year(0.0171),
+          debt: onDate(520_000_000_000),
+          equity: onDate(450_000_000_000),
+          debtToEquity: onDate(1.1556),
+          equityToAssets: onDate(0.1124),
+          priceToEarnings: quarters(8.8235),
+          priceToSales: year(1.9355),
+          priceToBook: onDate(1.3333),
+        },
+        {
+          price: 'A',
+          growth: 'B',
+          profitability: 'B',
+          health: 'C',
+          overall: 'B',
+        },
+      ),
+      company(
+        'EPSILON',
+        'Financial companies',
+        'insurer',
+        {
+          marketValue: onDate(400_000_000_000),
+          shares: onDate(1_000_000_000),
+          revenue: year(820_000_000_000),
+          netIncome: quarters(18_000_000_000),
+          eps: quarters(18),
+          freeCashFlow: quarters(45_000_000_000),
+          revenueGrowth1y: year(0.09),
+          revenueGrowth3y: year(0.12),
+          netIncomeGrowth1y: year(0.11),
+          netIncomeGrowth3y: year(0.08),
+          equityGrowth1y: year(0.13),
+          netMargin: year(0.022),
+          returnOnEquity: year(0.142),
+          returnOnAssets: year(0.0061),
+          equity: onDate(130_000_000_000),
+          equityToAssets: onDate(0.044),
+          priceToEarnings: quarters(22.2222),
+          priceToSales: year(0.4878),
+          priceToFreeCashFlow: quarters(8.8889),
+          priceToBook: onDate(3.0769),
+        },
+        { price: 'C', growth: 'B', profitability: 'C', overall: 'C' },
+      ),
+      company(
+        'ZETA',
+        'Automobile and Auto Components',
+        'company',
+        {
+          marketValue: onDate(1_200_000_000_000),
+          shares: onDate(3_000_000_000),
+          revenue: quarters(1_891_055_583_000),
+          netIncome: quarters(306_680_247_000),
+          eps: quarters(102.23),
+          freeCashFlow: quarters(250_000_000_000),
+          revenueGrowth1y: year(0.0457),
+          revenueGrowth3y: year(0.0344),
+          netIncomeGrowth1y: year(0.031),
+          netIncomeGrowth3y: year(0.045),
+          equityGrowth1y: year(0.05),
+          grossMargin: year(0.31),
+          operatingMargin: year(0.2028),
+          netMargin: year(0.163),
+          returnOnEquity: year(0.29),
+          returnOnAssets: year(0.18),
+          debt: onDate(85_000_000_000),
+          equity: onDate(1_050_000_000_000),
+          debtToEquity: onDate(0.081),
+          cashFlowToDebt: quarters(3.9),
+          equityToAssets: onDate(0.63),
+          priceToEarnings: quarters(3.9129),
+          priceToSales: quarters(0.6346),
+          priceToFreeCashFlow: quarters(4.8),
+          priceToBook: onDate(1.1429),
+        },
+        {
+          price: 'A',
+          growth: 'C',
+          profitability: 'A',
+          health: 'A',
+          overall: 'A',
+        },
+        'USD',
+      ),
+      company(
+        'ETA',
+        'Healthcare',
+        'company',
+        { marketValue: onDate(16_000_000_000) },
+        {},
+      ),
+    ],
+  }
+}
+
 export function makeExample() {
   const { past, sessions, entryDate, lastExitDate } = marketDates(SIGNAL)
   const list = rows()
@@ -224,7 +526,7 @@ export function makeExample() {
       breaks: [],
     })),
   }
-  return { latest, prices }
+  return { latest, prices, companies: companies() }
 }
 
 /** A quiet session at `close`, on the tick. */

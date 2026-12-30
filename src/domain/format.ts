@@ -100,3 +100,23 @@ export function formatR(r: number): string {
   const sign = rounded === 0 ? '' : r < 0 ? MINUS : '+'
   return `${sign}${rounded.toFixed(2)}R`
 }
+
+const CRORE = 10_000_000
+
+/** Rupees in crore, whole from 100 crore: 873_050_000_000 -> ₹87,305 crore. */
+export function formatCrore(rupees: number): string {
+  const crore = rupees / CRORE
+  return `${formatMoney(crore, 'INR', Math.abs(crore) >= 100 || crore === 0 ? 0 : 2)} crore`
+}
+
+/** A share or a change with one decimal: 0.0865 -> 8.7%, −0.0344 -> −3.4%. */
+export function formatPercentage(value: number): string {
+  const tenths = Math.round(Math.abs(value) * 1000) / 10
+  return `${value < 0 && tenths > 0 ? MINUS : ''}${tenths.toFixed(1)}%`
+}
+
+/** A ratio with two decimals: 2.1856 -> 2.19. */
+export function formatRatio(value: number): string {
+  const rounded = Math.round(Math.abs(value) * 100) / 100
+  return `${value < 0 && rounded > 0 ? MINUS : ''}${rounded.toFixed(2)}`
+}

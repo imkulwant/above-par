@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { LatestSchema, PricesSchema } from '../src/domain/contract.ts'
+import {
+  CompaniesSchema,
+  LatestSchema,
+  PricesSchema,
+} from '../src/domain/contract.ts'
 import { makeExample, makeLater, UNCHANGED } from './make-example.ts'
 
 const SYMBOLS = [
@@ -47,13 +51,73 @@ test('the example fits the contract and has the values the screens expect', () =
   expect(market.sessions).toHaveLength(315)
 })
 
+test('the example companies show every case the Company tab handles', () => {
+  const example = makeExample()
+  const latest = LatestSchema.parse(example.latest)
+  const c = CompaniesSchema.parse(example.companies)
+  const rows = new Map(c.rows.map((row) => [row.symbol, row]))
+  expect([...rows.keys()]).toEqual([
+    'ALFA',
+    'BETA',
+    'GAMMA',
+    'DELTA',
+    'EPSILON',
+    'ZETA',
+    'ETA',
+  ])
+  const alfa = rows.get('ALFA')!
+  expect(alfa.figures.revenue).toEqual({
+    value: 873_050_000_000,
+    periodEnd: '2026-03-31',
+    period: 'year',
+  })
+  expect(Object.values(alfa.figures).every((f) => 'value' in f)).toBe(true)
+  expect(alfa.grades).toEqual({
+    price: 'B',
+    growth: 'A',
+    profitability: 'B',
+    health: 'D',
+    overall: 'B',
+  })
+  expect(latest.rows.find((r) => r.symbol === 'ALFA')?.news).toHaveLength(2)
+
+  const beta = rows.get('BETA')!.figures
+  expect('value' in beta.netIncome && beta.netIncome.value < 0).toBe(true)
+  expect(beta.priceToEarnings).toEqual({ missing: 'noProfit' })
+  const gamma = Object.values(rows.get('GAMMA')!.figures)
+  expect(
+    gamma.filter((f) => 'missing' in f && f.missing === 'negativeEquity'),
+  ).toHaveLength(3)
+  expect(rows.get('DELTA')).toMatchObject({ kind: 'lender', group: 'Lenders' })
+  expect(rows.get('EPSILON')).toMatchObject({
+    kind: 'insurer',
+    group: 'Financial companies',
+  })
+  expect(rows.get('EPSILON')!.grades.health).toBeUndefined()
+  expect(rows.get('EPSILON')!.grades.overall).toBeDefined()
+  expect(rows.get('ZETA')!.reportedIn).toBe('USD')
+  const eta = rows.get('ETA')!
+  expect(
+    Object.entries(eta.figures)
+      .filter(([, f]) => 'value' in f)
+      .map(([key]) => key),
+  ).toEqual(['marketValue'])
+  expect(eta.grades).toEqual({})
+  // The lender and the insurer are financial companies in the list too.
+  for (const symbol of ['DELTA', 'EPSILON'])
+    expect(latest.rows.find((r) => r.symbol === symbol)?.industry).toBe(
+      'Financial Services',
+    )
+})
+
 test('every run gives the same files, and the committed ones are current', () => {
-  const { latest, prices } = makeExample()
-  expect(makeExample()).toEqual({ latest, prices })
+  const { latest, prices, companies } = makeExample()
+  expect(makeExample()).toEqual({ latest, prices, companies })
   const read = (name: string) =>
     JSON.parse(readFileSync(`fixtures/contract/${name}.json`, 'utf8'))
   expect(read('latest')).toEqual(latest)
   expect(read('prices')).toEqual(prices)
+  expect(read('companies')).toEqual(companies)
 })
 
 test('the later example is four sessions on, with ALFA reaching its target', () => {
