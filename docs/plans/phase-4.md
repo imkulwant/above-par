@@ -283,7 +283,8 @@ Only `no_price` and `mismatch` count towards the 30%. If `sec_list.csv` or `SEKI
 - [ ] **Step 1:** On the Mac, run `rm -rf .data && npm run scan` after 17:00 Indian time, with your passphrase in `.env`. Expected: exit 0, more than 480 stocks published.
 - [ ] **Step 2:** Run `npm run scan` again, with `shasum .data/manifest.json` before and after. Expected: `already published`, and the same sum.
 - [ ] **Step 3:** Run `npm run check:data -- .data-raw`. Expected: every file accepted, and `prices` under 2.5 MB. Write the real size in `docs/PROGRESS.md`.
-- [ ] **Step 4:** Look at each stock in `failed` with `price_break`. Classify it in `engine/data/breaks.json` with its source, as in Phase 2.
+- [x] **Step 4:** Look at each stock in `failed` with `price_break`. Classify it in `engine/data/breaks.json` with its source, as in Phase 2.
+  Done on 2026-12-30 from GitHub's runs, before Steps 1 to 3: the one break was `BOSCHLTD`, found again on the Mac with the scan's own steps. Its 1 Feb 2026, filled from the NSE file, is 4 times too high, because Yahoo lists only the split of 23 Dec 2026 and not the bonus. Both days are cuts, which leaves 224 bars.
 - [ ] **Step 5:** Commit `docs(phase-4): record the first full runs`
 
 ## Phase 4 is done when

@@ -16,7 +16,7 @@ def b(d, o, c):
 class BreaksTest(unittest.TestCase):
     def test_the_file(self):
         kinds = Counter(kind for rows in load_breaks().values() for _, kind in rows)
-        self.assertEqual(kinds, {'cut': 16, 'real': 15})
+        self.assertEqual(kinds, {'cut': 18, 'real': 15})
 
     def test_every_break_is_on_a_session_and_sorted(self):
         cal = Calendar.load()
