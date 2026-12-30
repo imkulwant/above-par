@@ -410,7 +410,7 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
 - Consumes: `rankPlans`, `parNotice`, `isStale`, `staleText`, the data client's `latest`, settings.
 - Produces: `usePlans(): { status: 'loading' | 'ready' | 'error'; plans: PlanView[]; market: MarketInfo; stale: boolean }`, and `<StockList plans selected onOpen />` used by the Watchlist.
 
-- [ ] **Step 1: Write the failing e2e spec**
+- [x] **Step 1: Write the failing e2e spec**
   1. Today shows "Mon 11 Jan" and a market line with Nifty 50, "1 kr = ₹8.83", and the share of stocks above their 200-day average.
   2. Ten rows are listed. The first is ALFA with "49%" and "par is 46%". Every row that shows a chance also shows "par is".
   3. ALFA has the mark "Above par". BETA has not, because its range reaches below par.
@@ -422,10 +422,10 @@ export async function openApp(page: Page, options?: { now?: string; onboarded?: 
   9. With the clock at `2027-01-12T12:00:00+01:00`, Today shows "This list is from Mon 11 Jan. Prices have moved, so do not buy from it."
   10. "No trade today" appears nowhere.
   11. Desktop only: `/` focuses search, arrow down and Enter open the second row in the right pane, and the list stays visible. On the iPhone project the row opens a full screen with a Back button.
-- [ ] **Step 2: Run** `npx playwright test e2e/today.spec.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Plans are recalculated in memory when a setting changes. `freeCash` is the whole account until Task 6.7. A row is a link with an accessible name such as "Alfa Industries, 49 percent, par is 46 percent". `/` is ignored while typing in a field. Show `parNotice(market)` above the list whenever it is not null. Task 6.6 tests it on the screen.
+- [x] **Step 2: Run** `npx playwright test e2e/today.spec.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** Plans are recalculated in memory when a setting changes. `freeCash` is the whole account until Task 6.7. A row is a link with an accessible name such as "Alfa Industries, 49 percent, par is 46 percent". `/` is ignored while typing in a field. Show `parNotice(market)` above the list whenever it is not null. Task 6.6 tests it on the screen.
 - [ ] **Step 4: Run at three projects,** with an axe scan of Today in `a11y.spec.ts`. Expected: PASS, 0 violations.
-- [ ] **Step 5: Commit** `feat(phase-5): add the ranked list`
+- [x] **Step 5: Commit** `feat(phase-5): add the ranked list`
 
 ---
 

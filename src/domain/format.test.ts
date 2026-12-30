@@ -4,6 +4,7 @@ import {
   formatDay,
   formatDayWithYear,
   formatMoney,
+  formatNumber,
   formatPercent,
   formatR,
 } from './format.ts'
@@ -31,6 +32,12 @@ describe('format', () => {
     expect(formatMoney(-3249.69, 'INR')).toBe('−₹3,250')
     expect(formatMoney(-456.2, 'SEK')).toBe('−456 kr')
     expect(formatMoney(-0.2, 'INR')).toBe('₹0')
+  })
+  it('shows a plain number, such as an index, with the same signs', () => {
+    expect(formatNumber(23456.7, 2)).toBe('23,456.70')
+    expect(formatNumber(23456.7)).toBe('23,457')
+    expect(formatNumber(-1.5, 2)).toBe('−1.50')
+    expect(formatNumber(-0.001, 2)).toBe('0.00')
   })
   it('shows a chance and a result in R', () => {
     expect(formatPercent(0.4738)).toBe('47%')

@@ -6,6 +6,8 @@ import { ComingSoonScreen } from '../features/placeholder/ComingSoonScreen'
 import { FirstUseGate } from '../features/onboarding/FirstUseGate'
 import { AccountScreen } from '../features/settings/AccountScreen'
 import { CostsScreen } from '../features/settings/CostsScreen'
+import { StockScreen } from '../features/stock/StockScreen'
+import { NoStockChosen, TodayLayout } from '../features/today/TodayLayout'
 import { UnlockGate } from '../features/unlock/UnlockGate'
 import { EmptyState } from '../ui/EmptyState'
 import { Screen } from '../ui/Screen'
@@ -27,8 +29,8 @@ function NotFoundScreen() {
   )
 }
 
-// Later phases replace the placeholders and add the stock, watchlist and
-// trade addresses.
+// Later phases replace the placeholders and add the watchlist and trade
+// addresses.
 export function AppRoutes() {
   return (
     <Routes>
@@ -36,15 +38,11 @@ export function AppRoutes() {
         {/* The screens with data wait for the passphrase. More does not. */}
         <Route element={<UnlockGate />}>
           <Route element={<FirstUseGate />}>
-            <Route
-              index
-              element={
-                <ComingSoonScreen
-                  title="Today"
-                  description="The ranked list of today's chances arrives here."
-                />
-              }
-            />
+            {/* The list, with a stock beside it from 1024 px. */}
+            <Route element={<TodayLayout />}>
+              <Route index element={<NoStockChosen />} />
+              <Route path="stock/:symbol" element={<StockScreen />} />
+            </Route>
             <Route
               path="trades"
               element={

@@ -5,6 +5,8 @@ export interface ScreenProps {
   title: string
   /** Set on pushed screens: where Back goes when there is no history. */
   back?: string
+  /** Classes for the Back control, such as `lg:hidden` beside a list. */
+  backClassName?: string
   /** A control at the end of the header, such as a Settings button. */
   action?: ReactNode
   children?: ReactNode
@@ -15,12 +17,18 @@ export interface ScreenProps {
  * carries the top safe-area inset, so scrolled content never slides under the
  * iOS status bar.
  */
-export function Screen({ title, back, action, children }: ScreenProps) {
+export function Screen({
+  title,
+  back,
+  backClassName,
+  action,
+  children,
+}: ScreenProps) {
   return (
     <div className="flex flex-col gap-4 px-4 pb-6">
       <header className="pt-safe sticky top-0 z-10 -mx-4 bg-bg px-4">
         <div className="flex items-center gap-2 pt-1 pb-2">
-          {back && <BackButton fallback={back} />}
+          {back && <BackButton fallback={back} className={backClassName} />}
           <h1 className="text-2xl font-bold">{title}</h1>
           {action}
         </div>

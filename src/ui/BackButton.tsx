@@ -5,14 +5,20 @@ import { useGoBack } from './useGoBack'
  * pushed screen needs one. When the screen was opened directly, with nothing
  * to go back to, it goes to `fallback` instead.
  */
-export function BackButton({ fallback }: { fallback: string }) {
+export function BackButton({
+  fallback,
+  className = '',
+}: {
+  fallback: string
+  className?: string
+}) {
   const goBack = useGoBack(fallback)
 
   return (
     <button
       type="button"
       aria-label="Back"
-      className="tap-target -ml-2 flex items-center gap-1 rounded-control px-2 text-accent-fg active:bg-surface-2"
+      className={`tap-target -ml-2 flex items-center gap-1 rounded-control px-2 text-accent-fg active:bg-surface-2 ${className}`}
       onClick={goBack}
     >
       <svg

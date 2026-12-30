@@ -27,3 +27,16 @@ for (const [theme, name] of [
     })
   }
 }
+
+test('Today with every row and the stale notice has no automatically detectable accessibility problems', async ({
+  page,
+}) => {
+  await openApp(page, { now: '2027-01-12T12:00:00+01:00' })
+  await page.getByRole('button', { name: 'Show all' }).click()
+  await expect(
+    page.getByRole('list', { name: 'Stocks' }).getByRole('link'),
+  ).toHaveCount(12)
+  await expect(page.getByText(/Prices have moved/)).toBeVisible()
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+})

@@ -59,16 +59,27 @@ const CENTS = new Intl.NumberFormat('en-GB', {
   maximumFractionDigits: 2,
 })
 
+/** The sign and the digits apart, so a currency sign can go between them. */
+function signAndDigits(value: number, decimals: 0 | 2): [string, string] {
+  const step = decimals === 2 ? 100 : 1
+  const rounded = Math.round(Math.abs(value) * step) / step
+  const text = (decimals === 2 ? CENTS : WHOLE).format(rounded)
+  return [value < 0 && rounded > 0 ? MINUS : '', text]
+}
+
+/** A plain number, such as an index: 23,456.70. No minus on a value that rounds to 0. */
+export function formatNumber(value: number, decimals: 0 | 2 = 0): string {
+  const [sign, text] = signAndDigits(value, decimals)
+  return `${sign}${text}`
+}
+
 /** Money in rupees or kronor: ₹62,000, 5,400 kr, −₹3,250. No minus on a sum that rounds to 0. */
 export function formatMoney(
   amount: number,
   currency: 'INR' | 'SEK',
   decimals: 0 | 2 = 0,
 ): string {
-  const step = decimals === 2 ? 100 : 1
-  const rounded = Math.round(Math.abs(amount) * step) / step
-  const text = (decimals === 2 ? CENTS : WHOLE).format(rounded)
-  const sign = amount < 0 && rounded > 0 ? MINUS : ''
+  const [sign, text] = signAndDigits(amount, decimals)
   return currency === 'INR' ? `${sign}₹${text}` : `${sign}${text} kr`
 }
 
