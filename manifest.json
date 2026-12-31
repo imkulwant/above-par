@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T11:29:40.105Z",
+  "generatedAt": "2026-12-31T19:16:04.839Z",
   "salt": "CIOcMt+eRHnxvB02CsS99g==",
   "iterations": 600000,
   "files": {
     "companies": "companies.c74f2f15da36e1a2.bin",
-    "latest": "latest.d0c2c148dace6dfc.bin",
-    "prices": "prices.29d5926a3fc99377.bin",
-    "record-2026-12": "record-2026-12.5cf154026e7b05f5.bin"
+    "latest": "latest.b9cfa1fb3607e3bc.bin",
+    "prices": "prices.465e197c3335b254.bin",
+    "record-2026-12": "record-2026-12.dec15f121029248d.bin"
   }
 }
